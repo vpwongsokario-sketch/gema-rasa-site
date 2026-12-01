@@ -31,7 +31,39 @@ const {
  */
 const cmsSeo = taal === 'nl' ? seo : null;
 const ruweTitel = cmsSeo?.titel || title || t(taal, 'home.titel');
-const paginaOmschrijving = cmsSeo?.beschrijving || description || t(taal, 'home.omschrijving');
+const volleOmschrijving = cmsSeo?.beschrijving || description || t(taal, 'home.omschrijving');
+
+/**
+ * De omschrijving die Google toont, afgekapt op een nette grens.
+ *
+ * De omschrijving komt uit het CMS en is daar geschreven om op de pagina
+ * zelf te lezen -- een intro van een nieuwsbericht, de begeleidende tekst
+ * van een fotoalbum. Die ging ongewijzigd de meta-tag in, en dan telt
+ * Google ongeveer 160 tekens en kapt de rest af. Van de 226 pagina's zaten
+ * er 129 erboven; de langste, het album van het Cara Jawa-symposium, was
+ * 573 tekens. Wat de zoeker te zien kreeg hield midden in een zin op.
+ *
+ * Afkappen gebeurt liefst op een punt, zodat er een hele zin staat en geen
+ * half afgebroken regel. Zit er geen punt op een bruikbare plek, dan valt
+ * de knip op een woordgrens met een beletselteken erachter.
+ *
+ * Alleen voor Google. Bij delen op social en WhatsApp blijft de volle tekst
+ * staan: die kaarten tonen meer regels, en daar leest de hele intro beter.
+ */
+const SNIPPET_MAX = 160;
+const SNIPPET_MIN = 90;
+
+function snippet(tekst: string): string {
+  const t = (tekst || '').replace(/\s+/g, ' ').trim();
+  if (t.length <= SNIPPET_MAX) return t;
+  const ruimte = t.slice(0, SNIPPET_MAX + 1);
+  const zin = Math.max(ruimte.lastIndexOf('. '), ruimte.lastIndexOf('! '), ruimte.lastIndexOf('? '));
+  if (zin >= SNIPPET_MIN) return t.slice(0, zin + 1);
+  const woord = t.slice(0, SNIPPET_MAX - 1).lastIndexOf(' ');
+  return t.slice(0, woord > SNIPPET_MIN ? woord : SNIPPET_MAX - 1).replace(/[\s,;:\u2013\u2014-]+$/, '') + '\u2026';
+}
+
+const paginaOmschrijving = snippet(volleOmschrijving);
 
 /**
  * Bij een lange kop valt de naam van de stichting weg.
@@ -164,7 +196,7 @@ const actief = (u) => huidigPad === u || huidigPad.startsWith(u + '/');
   {/* Open Graph — mooie voorvertoning bij delen op social/WhatsApp */}
   <meta property="og:type" content={ogType} />
   <meta property="og:title" content={paginaTitel} />
-  <meta property="og:description" content={paginaOmschrijving} />
+  <meta property="og:description" content={volleOmschrijving} />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={deelAfbeelding} />
   <meta property="og:site_name" content="Stichting Gema Rasa" />
@@ -173,7 +205,7 @@ const actief = (u) => huidigPad === u || huidigPad.startsWith(u + '/');
   {/* Twitter/X */}
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={paginaTitel} />
-  <meta name="twitter:description" content={paginaOmschrijving} />
+  <meta name="twitter:description" content={volleOmschrijving} />
   <meta name="twitter:image" content={deelAfbeelding} />
 
   {/* Structured data: wie we zijn (voor Google + AI-zoekmachines) */}
