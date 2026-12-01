@@ -189,3 +189,20 @@ export const koppels = [
 ];
 
 export const bijSlug = (slug) => portretten.find((p) => p.slug === slug);
+
+/**
+ * Wie het project maakten, en waar we te gast waren.
+ *
+ * De rollen staan hier als sleutel en niet als tekst, omdat de pagina in drie
+ * talen bestaat. De namen zelf worden niet vertaald: die blijven zoals iemand
+ * zelf geschreven wordt. De schrijfwijze volgt de bestuurslijst in
+ * content.js, zodat één persoon op de hele site hetzelfde heet.
+ */
+export const makers = [
+  { naam: 'Virgil Wongsokario', rol: 'ov.rolProjectleiding' },
+  { naam: 'Fedora Jadi', rol: 'ov.rolFotografie' },
+  { naam: 'Ference Wongsokario-Nojotaroeno', rol: 'ov.rolGesprekken' },
+];
+
+/** De drie plekken die de avonden ontvingen, in volgorde van de avonden. */
+export const plekken = ['Museum Sophiahof', 'De Boomhuttenclub', 'Zuiderpark'];

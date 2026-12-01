@@ -4,7 +4,7 @@ export const getStaticPaths = taalPaden;
 const { taal } = Astro.props;
 import Base from '../../layouts/Base.astro';
 import { getPaginaSeo } from '../../lib/sanity.ts';
-import { portretten, bijSlug } from '../../data/onzichtbare-verhalen.js';
+import { portretten, bijSlug, makers, plekken } from '../../data/onzichtbare-verhalen.js';
 
 const paginaSeo = await getPaginaSeo('haagse-onzichtbare-verhalen');
 const banner = '/assets/onzichtbare_verhalen_banner.png';
@@ -175,6 +175,49 @@ const programma = [
     </div>
   </section>
 
+  <!-- WIE ERAAN MEEWERKTEN -->
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">{t(taal, "ov.dankEyebrow")}</span>
+        <h2>{t(taal, "ov.dankKop")}</h2>
+      </div>
+      <p class="prose">{t(taal, "ov.dankTekst")}</p>
+
+      <div class="hv-dank">
+        <div class="hv-dank-groep">
+          <h3>{t(taal, "ov.dankVertellers")}</h3>
+          <ul>
+            {portretten.map((p) => (
+              <li>
+                <a href={pad(taal, `/haagse-onzichtbare-verhalen/${p.slug}`)}>{p.naam}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="hv-dank-groep">
+          <h3>{t(taal, "ov.dankTeam")}</h3>
+          <ul>
+            {makers.map((m) => (
+              <li>
+                <span class="hv-dank-naam">{m.naam}</span>
+                <span class="hv-dank-rol">{t(taal, m.rol)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="hv-dank-groep">
+          <h3>{t(taal, "ov.dankPlekken")}</h3>
+          <ul>
+            {plekken.map((plek) => <li>{plek}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- CONTACT -->
   <section class="cta soft">
     <div class="cta-inner">
@@ -305,5 +348,44 @@ const programma = [
     line-height: 1.6;
     padding: 8px 20px 40px;
     margin: 0;
+  }
+
+  /* ---------- wie eraan meewerkten ---------- */
+
+  /* Drie kolommen die op een telefoon onder elkaar vallen. Geen kaders:
+     dit is een dankwoord, geen tabel. */
+  .hv-dank {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 30px 40px;
+    margin-top: 34px;
+  }
+  .hv-dank-groep h3 {
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--orange-ink, #a84e18);
+    font-weight: 600;
+    margin: 0 0 14px;
+  }
+  .hv-dank-groep ul { list-style: none; margin: 0; padding: 0; }
+  .hv-dank-groep li {
+    margin: 0 0 11px;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  .hv-dank-groep li:last-child { margin-bottom: 0; }
+  .hv-dank-groep a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--gold, #efc83e); }
+  .hv-dank-groep a:hover { border-bottom-width: 2px; }
+  .hv-dank-naam { display: block; }
+  /* De rol staat eronder en niet erachter: zo blijven de namen een lijst om
+     langs te lezen en wordt de regel niet twee keer zo lang. */
+  .hv-dank-rol {
+    display: block;
+    font-size: 14px;
+    line-height: 1.5;
+    opacity: 0.7;
+    margin-top: 1px;
   }
 </style>
