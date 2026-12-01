@@ -193,15 +193,20 @@ export const bijSlug = (slug) => portretten.find((p) => p.slug === slug);
 /**
  * Wie het project maakten, en waar we te gast waren.
  *
- * De rollen staan hier als sleutel en niet als tekst, omdat de pagina in drie
- * talen bestaat. De namen zelf worden niet vertaald: die blijven zoals iemand
- * zelf geschreven wordt. De schrijfwijze volgt de bestuurslijst in
- * content.js, zodat één persoon op de hele site hetzelfde heet.
+ * De namen en rollen komen uit het nieuwsbericht van 26 november 2026, dat
+ * beschrijft wie wat heeft gedaan toen de films af waren. Dat is iets anders
+ * dan het projectbericht van mei: dat was de planning vooraf, en onderweg is
+ * het team veranderd. Wie er werkelijk aan heeft gewerkt staat hier.
+ *
+ * De rollen staan als vertaalsleutel en niet als tekst, omdat de pagina in
+ * drie talen bestaat. De namen zelf worden niet vertaald.
  */
 export const makers = [
+  { naam: 'Jessica Warsosemito', rol: 'ov.rolGesprekken' },
   { naam: 'Virgil Wongsokario', rol: 'ov.rolProjectleiding' },
   { naam: 'Fedora Jadi', rol: 'ov.rolFotografie' },
-  { naam: 'Ference Wongsokario-Nojotaroeno', rol: 'ov.rolGesprekken' },
+  { naam: 'Jean-Tristan Wongsokario', rol: 'ov.rolAssistentie' },
+  { naam: 'Bob Dragman', rol: 'ov.rolHost' },
 ];
 
 /** De drie plekken die de avonden ontvingen, in volgorde van de avonden. */
