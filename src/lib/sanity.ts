@@ -261,17 +261,38 @@ async function getPlatformEvents(taal: string) {
   }
 }
 
+/** De evenementen uit Sanity, in de gevraagde taal en in het vorm van een agendakaart. */
+async function eigenEvenementen(taal: string) {
+  const docs = await safe<any[]>('*[_type == "evenement"] | order(datum desc){ titel, titel_en, titel_id, locatie, locatie_en, locatie_id, datum, link, foto }');
+  if (!docs || !docs.length) return null;
+  return docs.map((d) => ({
+    titel: vertaald(d, 'titel', taal) ?? '',
+    locatie: vertaald(d, 'locatie', taal) ?? '',
+    datum: d.datum,
+    datumLabel: datumLabel(d.datum, taal),
+    ...dagMaand(d.datum, taal),
+    foto: beeld(d.foto, 800), cat: '', gratis: false, prijs: '', ticketUrl: d.link ?? '',
+  }));
+}
+
+/**
+ * Wat is geweest, nieuwste eerst.
+ *
+ * Alleen uit onze eigen agenda: het platform levert bewust alleen wat nog
+ * komt, en een archief van andermans evenementen zegt niets over ons.
+ */
+export async function getAgendaGeweest(taal: string = 'nl') {
+  const eigen = (await eigenEvenementen(taal)) ?? [];
+  const vandaag = new Date().toISOString().slice(0, 10);
+  return eigen
+    .filter((e) => e.datum && e.datum < vandaag)
+    .sort((a, b) => String(b.datum || '').localeCompare(String(a.datum || '')));
+}
+
 export async function getAgenda(taal: string = 'nl') {
-  const docs = await safe<any[]>('*[_type == "evenement"] | order(datum desc){ titel, titel_en, titel_id, locatie, locatie_en, locatie_id, datum }');
-  const eigen = (docs && docs.length)
-    ? docs.map((d) => ({
-        titel: vertaald(d, 'titel', taal) ?? '',
-        locatie: vertaald(d, 'locatie', taal) ?? '',
-        datum: d.datum,
-        datumLabel: datumLabel(d.datum, taal),
-        ...dagMaand(d.datum, taal),
-        foto: '', cat: '', gratis: false, prijs: '', ticketUrl: '',
-      }))
+  const docs = await eigenEvenementen(taal);
+  const eigen = docs
+    ? docs
     : (local.agenda as any[]).map((e: any) => ({ ...e, ...dagMaand(e.datum, taal), foto: '', cat: '', gratis: false, prijs: '', ticketUrl: '' }));
   // Community-events uit de platform-API erbij; ontdubbelen op titel+datum
   // (eigen/ondersteunde events uit Sanity hebben voorrang).

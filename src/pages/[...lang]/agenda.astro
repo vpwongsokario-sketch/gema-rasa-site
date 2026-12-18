@@ -1,0 +1,146 @@
+---
+/**
+ * De agenda: waar we binnenkort staan, en waar we eerder stonden.
+ *
+ * De kaarten zijn dezelfde als in het agendablok op de voorpagina
+ * (.evgrid/.evkaart in global.css), zodat een bezoeker die doorklikt
+ * hetzelfde ziet, alleen volledig in plaats van de eerste zes.
+ *
+ * Twee bronnen lopen hier samen: onze eigen evenementen uit Sanity en de
+ * bredere community-agenda van het Echo's van Java-platform. Dat gebeurt in
+ * getAgenda(); hier wordt alleen getoond.
+ */
+import { taalPaden, t, pad } from '../../i18n/index.ts';
+export const getStaticPaths = taalPaden;
+const { taal } = Astro.props;
+
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { getAgenda, getAgendaGeweest, getPaginaSeo } from '../../lib/sanity.ts';
+
+const paginaSeo = await getPaginaSeo('agenda');
+const komend = await getAgenda(taal);
+const geweest = (await getAgendaGeweest(taal)).slice(0, 12);
+---
+<Base
+  taal={taal}
+  seo={paginaSeo}
+  description={t(taal, 'ag.intro')}
+  title={`${t(taal, 'ag.titel')} — Stichting Gema Rasa`}
+>
+  <PageHero
+    sleutel="agenda"
+    eyebrow={t(taal, 'ag.eyebrow')}
+    titel={t(taal, 'ag.titel')}
+    tekst={t(taal, 'ag.intro')}
+    foto="/assets/perf2.jpg"
+  />
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{t(taal, 'ag.komendTitel')}</h2>
+      </div>
+
+      {komend.length > 0 ? (
+        <div class="evgrid">
+          {komend.map((e) => (
+            <div class="evkaart">
+              <div class={`evkaart-media${e.foto ? ' met-foto' : ''}`} style={e.foto ? `background-image:url('${e.foto}')` : undefined}>
+                {!e.foto && <span class="evkaart-ic" aria-hidden="true">✦</span>}
+                <div class="evkaart-badge"><span class="d">{e.dag}</span><span class="m">{e.maand}</span></div>
+              </div>
+              <div class="evkaart-body">
+                <h3>{e.titel}</h3>
+                {e.locatie
+                  ? <div class="evkaart-loc">◎ {e.locatie}</div>
+                  : <div class="evkaart-loc stil">{t(taal, 'ag.binnenkortMeer')}</div>}
+              </div>
+              <div class="evkaart-foot">
+                <span>{e.cat && <span class="evchip cat">{e.cat}</span>}</span>
+                {e.ticketUrl
+                  ? <a class="evkaart-link" href={e.ticketUrl} target="_blank" rel="noopener">{t(taal, 'ag.meerInfo')} →</a>
+                  : (e.gratis
+                      ? <span class="evchip gratis">{t(taal, 'home.gratis')}</span>
+                      : (e.prijs ? <span class="evchip prijs">{e.prijs}</span> : <span></span>))}
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <p class="ens-leeg">{t(taal, 'ag.leeg')}</p>
+      )}
+    </div>
+  </section>
+
+  {geweest.length > 0 && (
+    <section class="block agarchief">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>{t(taal, 'ag.geweestTitel')}</h2>
+          <p>{t(taal, 'ag.geweestTekst')}</p>
+        </div>
+        <ul class="aglijst">
+          {geweest.map((e) => (
+            <li>
+              <span class="agdatum">{e.datumLabel}</span>
+              <span class="agtitel">{e.titel}</span>
+              {e.locatie && <span class="agloc">{e.locatie}</span>}
+            </li>
+          ))}
+        </ul>
+        <p style="margin-top:20px">
+          <a class="btn ghost" href={pad(taal, '/albums')}>{t(taal, 'ag.naarAlbums')} →</a>
+        </p>
+      </div>
+    </section>
+  )}
+
+  <section class="block">
+    <div class="wrap">
+      <div class="agduo">
+        <div class="agkaart">
+          <h3>{t(taal, 'ag.boekenTitel')}</h3>
+          <p>{t(taal, 'ag.boekenTekst')}</p>
+          <a class="btn gold" href={pad(taal, '/menukaart')}>{t(taal, 'ag.boekenKnop')}</a>
+        </div>
+        <div class="agkaart">
+          <h3>{t(taal, 'ag.communityTitel')}</h3>
+          <p>{t(taal, 'ag.communityTekst')}</p>
+          <a class="btn ghost" href="https://echosvanjava.nl" target="_blank" rel="noopener">{t(taal, 'ag.communityKnop')} →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Een datum zonder locatie krijgt een zachte regel in plaats van een gat. */
+  .evkaart-loc.stil { color: var(--gray); opacity: .7; font-style: italic; }
+  .evkaart-link { font-family: 'Poppins'; font-size: 13px; font-weight: 600; color: var(--primary-dark); text-decoration: none; }
+  .evkaart-link:hover { text-decoration: underline; }
+
+  /* Het archief krijgt een eigen crèmeband, zodat het zichtbaar naslag is
+     en niet nog een rij uitnodigingen. */
+  .agarchief { background: var(--cream); }
+
+  /* Het archief: een lijst, geen kaarten — het is naslag, geen uitnodiging. */
+  .aglijst { list-style: none; margin: 8px 0 0; padding: 0; }
+  .aglijst li {
+    display: grid; grid-template-columns: 130px 1fr auto; gap: 8px 18px;
+    align-items: baseline; padding: 13px 0; border-top: 1px solid var(--line);
+  }
+  .aglijst li:last-child { border-bottom: 1px solid var(--line); }
+  .agdatum { font-family: 'Poppins'; font-size: 13px; font-weight: 600; color: var(--orange-ink); text-transform: uppercase; letter-spacing: .5px; }
+  .agtitel { font-family: 'Bricolage Grotesque', serif; font-size: 18px; color: var(--primary-dark); }
+  .agloc { font-family: 'Poppins'; font-size: 13px; color: var(--gray); }
+
+  .agduo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px; }
+  .agkaart { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 26px 24px; }
+  .agkaart h3 { font-family: 'Bricolage Grotesque', serif; font-size: 22px; color: var(--primary-dark); margin: 0 0 10px; }
+  .agkaart p { margin: 0 0 18px; }
+
+  @media (max-width: 640px) {
+    .aglijst li { grid-template-columns: 1fr; gap: 3px; padding: 14px 0; }
+  }
+</style>
