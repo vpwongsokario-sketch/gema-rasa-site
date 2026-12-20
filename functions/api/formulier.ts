@@ -216,6 +216,52 @@ export const onRequestPost = async (context: any): Promise<Response> => {
       ontvangen: new Date().toISOString(),
       verwerkt: false,
     };
+  } else if (soort === 'standhouder') {
+    /**
+     * Aanmelding als standhouder voor Gema Batik (14 maart 2027, pagina
+     * /gema-batik). Bewaard als gewoon bericht, net als een boeking, zodat
+     * het zonder schemawijziging in de Studio onder Berichten staat en daar
+     * afgevinkt kan worden. Een aanmelding is nog geen plek: SGR kiest de
+     * kramen zelf uit en laat het in januari weten.
+     */
+    const aanbod = kort(data.aanbod, 3000);
+    if (!aanbod) return json({ ok: false, fout: 'Vertel kort wat je verkoopt.' }, 400);
+    const standsoort = kort(data.standsoort, 20) === 'food' ? 'Foodstand (€ 125)' : 'Marktkraam (€ 75)';
+    const regels = [
+      ['Soort stand', standsoort],
+      ['Kraam of bedrijf', kort(data.bedrijf, 160)],
+      ['Telefoon', kort(data.telefoon, 40)],
+      ['Website of Instagram', kort(data.link, 200)],
+    ]
+      .filter(([, v]) => v)
+      .map(([k, v]) => `${k}: ${v}`)
+      .join('\n');
+    doc = {
+      _type: 'bericht',
+      naam: kort(data.naam, 120),
+      email,
+      onderwerp: `Standhouder Gema Batik: ${standsoort}`,
+      bericht: `${regels}\n\nAanbod:\n${aanbod}`,
+      ontvangen: new Date().toISOString(),
+      afgehandeld: false,
+    };
+  } else if (soort === 'gemabatik') {
+    // 'Houd me op de hoogte' voor Gema Batik. Een eigen soort, zodat deze
+    // mensen apart te mailen zijn als de kaartverkoop opengaat. Wie ook de
+    // nieuwsbrief aanvinkt, gaat verderop door naar de nieuwsbrieflijst.
+    if (!isWaar(data.toestemming)) {
+      return json({ ok: false, fout: 'Zet een vinkje bij de toestemming om door te gaan.' }, 400);
+    }
+    doc = {
+      _type: 'aanmelding',
+      naam: kort(data.naam, 120),
+      email,
+      soort: 'gema-batik',
+      toelichting: `Updates over Gema Batik (14 maart 2027)${isWaar(data.nieuwsbrief) ? ' + nieuwsbrief' : ''}`,
+      toestemming: true,
+      ontvangen: new Date().toISOString(),
+      verwerkt: false,
+    };
   } else if (soort === 'nieuwsbrief' || soort === 'vrijwilliger') {
     // AVG: zonder expliciete toestemming slaan we niets op
     if (!isWaar(data.toestemming)) {
@@ -267,7 +313,7 @@ export const onRequestPost = async (context: any): Promise<Response> => {
    * Lukt het niet, dan gaat er niets verloren: de aanmelding staat hierboven
    * al in het CMS, met datum en toestemming. De bezoeker merkt er niets van.
    */
-  if (soort === 'nieuwsbrief') {
+  if (soort === 'nieuwsbrief' || (soort === 'gemabatik' && isWaar(data.nieuwsbrief))) {
     try {
       const basis = env?.MAILINGTOOL_URL || 'https://www.suwarajawa.nl';
       await fetch(`${basis}/api/nieuwsbrief/aanmelden`, {
@@ -298,6 +344,8 @@ export const onRequestPost = async (context: any): Promise<Response> => {
     vertegenwoordiger: 'website-vertegenwoordiger',
     verhaal: 'website-verhaal',
     boeking: 'website-aanvraag',
+    standhouder: 'gema-batik-standhouder',
+    gemabatik: 'gema-batik-updates',
   };
   if (soort !== 'presentatie' && env?.GHL_API_TOKEN && env?.GHL_LOCATION_ID) {
     try {
@@ -347,14 +395,14 @@ export const onRequestPost = async (context: any): Promise<Response> => {
    */
   const meldAan = (env?.CONTACT_EMAIL as string) || 'info@stichtinggemarasa.com';
   const meldenOver =
-    soort === 'contact' || soort === 'vrijwilliger' || soort === 'verhaal' || soort === 'boeking';
+    soort === 'contact' || soort === 'vrijwilliger' || soort === 'verhaal' || soort === 'boeking' || soort === 'standhouder';
   if (meldenOver && env?.RESEND_API_KEY && geldigEmail(meldAan)) {
     const naam = kort(data.naam, 120) || 'Onbekend';
     // Bij een verhaal en een aanvraag staan de ingevulde antwoorden al netjes
     // onder elkaar in het bewaarde bericht; die moeten mee, niet alleen het
     // vrije tekstvak.
     const tekst =
-      soort === 'verhaal' || soort === 'boeking'
+      soort === 'verhaal' || soort === 'boeking' || soort === 'standhouder'
         ? String(doc.bericht)
         : kort(data.bericht, 5000) || kort(data.toelichting, 2000);
     const onderwerp =
@@ -364,6 +412,8 @@ export const onRequestPost = async (context: any): Promise<Response> => {
           ? `Nieuw verhaal voor het boek van Murwin — ${naam}`
           : soort === 'boeking'
             ? `AANVRAAG: ${kort(data.programma, 120)} — ${naam}`
+            : soort === 'standhouder'
+              ? `STANDHOUDER Gema Batik: ${kort(data.bedrijf, 120) || naam}`
             : `Nieuw bericht via de website — ${kort(data.onderwerp, 120) || naam}`;
     try {
       await fetch('https://api.resend.com/emails', {
