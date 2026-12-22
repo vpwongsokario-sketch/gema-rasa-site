@@ -13,9 +13,8 @@
  * - "standhouder": aanmelding voor een kraam (bericht in de Studio + mail naar info@).
  *
  * Alleen Nederlands; /en/ en /id/ bestaan wel maar staan op noindex.
- * Nog zonder ticketknop: de prijs volgt na overleg met Sophiahof. Gaat de
- * verkoop open, dan komt er een knop naar TICKETS (tickets/gema-batik in de
- * winkel) in de kaart bovenaan en bij Praktisch, plus offers in de jsonld.
+ * De ticketknop wijst naar de kaartverkoop in de winkel (tickets/gema-batik),
+ * open sinds 22 december 2026.
  */
 import { taalPaden } from '../../i18n/index.ts';
 export const getStaticPaths = taalPaden;
@@ -41,6 +40,7 @@ const jsonld = {
     address: { '@type': 'PostalAddress', streetAddress: 'Sophialaan 10', addressLocality: 'Den Haag', addressCountry: 'NL' },
   },
   organizer: { '@type': 'Organization', name: 'Stichting Gema Rasa', url: 'https://www.stichtinggemarasa.com' },
+  offers: { '@type': 'Offer', price: '7.50', priceCurrency: 'EUR', url: TICKETS, availability: 'https://schema.org/InStock' },
 };
 ---
 <Base
@@ -65,9 +65,10 @@ const jsonld = {
         <div class="gb-eyebrow">Save the date</div>
         <div class="gb-date">Zondag 14 maart 2027<br />12.00 – 18.00 uur</div>
         <p><strong>Museum Sophiahof</strong>, Den Haag</p>
-        <p>De kaartverkoop start binnenkort. Meld je aan en je hoort het als eerste.</p>
+        <p>Entree € 7,50, workshops inbegrepen. Kinderen tot 12 jaar gratis (wel een kaartje aanvragen).</p>
         <div class="gb-knoppen">
-          <a class="gb-btn" href="#updates">Houd me op de hoogte</a>
+          <a class="gb-btn" href={TICKETS}>Koop je tickets</a>
+          <a class="gb-btn gb-btn-licht" href="#updates">Houd me op de hoogte</a>
         </div>
       </div>
     </div>
@@ -110,7 +111,7 @@ const jsonld = {
       <div class="gb-info">
         <div><strong>Wanneer</strong>Zondag 14 maart 2027, van 12.00 tot 18.00 uur</div>
         <div><strong>Waar</strong>Museum Sophiahof, Sophialaan 10, Den Haag. Op loopafstand van station Den Haag Centraal.</div>
-        <div><strong>Tickets</strong>De kaartverkoop start binnenkort. <a href="#updates">Meld je aan</a> en je hoort het als eerste.</div>
+        <div><strong>Tickets</strong>€ 7,50, workshops inbegrepen. Kinderen tot 12 jaar gratis, maar vraag wel een kaartje aan. <a href={TICKETS}>Koop je tickets</a></div>
       </div>
     </div>
   </section>
@@ -120,7 +121,7 @@ const jsonld = {
       <div>
         <div class="gb-eyebrow gb-goud">Blijf op de hoogte</div>
         <h2>Hoor het als eerste</h2>
-        <p>Ontvang een bericht zodra de kaartverkoop start en het programma met tijden rond is.</p>
+        <p>Ontvang een bericht zodra het programma met tijden rond is en de workshops open zijn.</p>
         <p>Heb je een batikkraam of foodstand? <a class="gb-goud" href="#standhouders">Meld je aan als standhouder</a>.</p>
       </div>
       <form class="cform gb-form" data-formulier="gemabatik"
