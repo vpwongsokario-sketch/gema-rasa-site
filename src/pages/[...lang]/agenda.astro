@@ -59,7 +59,7 @@ const geweest = (await getAgendaGeweest(taal)).slice(0, 12);
               <div class="evkaart-foot">
                 <span>{e.cat && <span class="evchip cat">{e.cat}</span>}</span>
                 {e.ticketUrl
-                  ? <a class="evkaart-link" href={e.ticketUrl} target="_blank" rel="noopener">{t(taal, 'ag.meerInfo')} →</a>
+                  ? <a class="evkaart-link" href={e.ticketUrl} {...(e.internLink ? {} : { target: '_blank', rel: 'noopener' })}>{t(taal, 'ag.meerInfo')} →</a>
                   : (e.gratis
                       ? <span class="evchip gratis">{t(taal, 'home.gratis')}</span>
                       : (e.prijs ? <span class="evchip prijs">{e.prijs}</span> : <span></span>))}

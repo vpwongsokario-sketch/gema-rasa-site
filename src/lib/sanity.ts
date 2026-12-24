@@ -1,6 +1,7 @@
 import { sanityClient } from 'sanity:client';
 import { createImageUrlBuilder } from '@sanity/image-url';
 import * as local from '../data/content.js';
+import { pad } from '../i18n/index.ts';
 import { programmas as localProgrammas, metKorteNamen } from '../data/programmas.js';
 
 const builder = createImageUrlBuilder({ projectId: '6q1rydes', dataset: 'production' });
@@ -271,7 +272,15 @@ async function eigenEvenementen(taal: string) {
     datum: d.datum,
     datumLabel: datumLabel(d.datum, taal),
     ...dagMaand(d.datum, taal),
-    foto: beeld(d.foto, 800), cat: '', gratis: false, prijs: '', ticketUrl: d.link ?? '',
+    foto: beeld(d.foto, 800), cat: '', gratis: false, prijs: '',
+    /*
+      Een link die met een / begint wijst naar onze eigen site. Die moet door
+      pad() heen, anders stuurt de Engelse agenda je naar de Nederlandse
+      pagina. En een eigen pagina opent in hetzelfde tabblad: een nieuw
+      tabblad is voor het verlaten van de site, niet voor doorklikken.
+    */
+    ticketUrl: d.link ? (String(d.link).startsWith('/') ? pad(taal as any, String(d.link)) : String(d.link)) : '',
+    internLink: typeof d.link === 'string' && d.link.startsWith('/'),
   }));
 }
 
