@@ -151,6 +151,10 @@ const menu = [
       { sleutel: 'nav.gamelan', url: '/de-gamelan-groep' },
       { sleutel: 'nav.dans', url: '/de-dansgroep' },
       { sleutel: 'nav.festival', url: '/echos-van-java' },
+      /* Gema Batik staat onder het festival: het is er een onderdeel van, en
+         zonder menu-item was de pagina alleen te vinden door het adres te
+         kennen. */
+      { sleutel: 'nav.batik', url: '/gema-batik' },
       { sleutel: 'nav.cursus', url: '/gamelancursus' },
       { sleutel: 'nav.boeken', url: '/menukaart' },
   ] },
@@ -360,6 +364,9 @@ const actief = (u) => huidigPad === u || huidigPad.startsWith(u + '/');
           <a href={pad(taal, '/videos')}>{t(taal, 'nav.videos')}</a>
           <a href={pad(taal, '/suwara-jawa')}>{t(taal, 'nav.magazine')}</a>
           <a href={pad(taal, '/de-vrienden-van')}>{t(taal, 'nav.vrienden')}</a>
+          {/* Zolang de kaartverkoop loopt staat Gema Batik ook hier: de
+              voetregel is op elke pagina de laatste plek waar iemand zoekt. */}
+          <a href={pad(taal, '/gema-batik')}>{t(taal, 'nav.batik')}</a>
           {/* Eigen platform op een eigen domein. Staat hier omdat het nieuwe
               domein nog geen gezag heeft en dit het sterkste signaal is dat
               we kunnen geven: een link vanaf elke pagina van een site die

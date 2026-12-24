@@ -59,6 +59,23 @@ const [voorAccent, naAccent] = hero.titelAccent && hero.titel.includes(hero.tite
   />
 
   {/*
+    GEMA BATIK -- 14 maart 2027, Museum Sophiahof.
+
+    De pagina bestond al en de kaartverkoop liep, maar er stond nergens op
+    de site een link naartoe: je kwam er alleen als je het adres kende.
+    Staat hier tot de middag zelf voorbij is (18:00 CET), daarna haalt het
+    blok zichzelf weg.
+  */}
+  <Aankondiging
+    kicker={t(taal, 'batik.kicker')}
+    titel={t(taal, 'batik.titel')}
+    tekst={t(taal, 'batik.tekst')}
+    knopLabel={t(taal, 'batik.knop')}
+    knopUrl={pad(taal, '/gema-batik')}
+    tot="2027-03-14T17:00:00Z"
+  />
+
+  {/*
     ONZICHTBARE VERHALEN
 
     Hoog op de pagina, direct onder de hero, en dat is met opzet. In Suwara
