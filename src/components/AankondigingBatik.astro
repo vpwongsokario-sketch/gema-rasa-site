@@ -1,0 +1,225 @@
+---
+/*
+  De aankondiging van Gema Batik op de voorpagina.
+
+  Waarom een eigen blok en niet het gewone <Aankondiging>: dat is een strook
+  tekst in het groen van de stichting, en daar liep je langs. Gema Batik
+  heeft een eigen gezicht -- indigo, goud, kawung-patroon, Fraunces -- en
+  dat gezicht doet het werk. Je ziet aan de kleur al dat dit iets anders is
+  dan de rest van de pagina, en dan lees je pas de woorden.
+
+  Dezelfde twee sloten als het gewone blok: bij het bouwen weggelaten als de
+  middag voorbij is, en een scriptje haalt hem alsnog weg als er een oude
+  build op Cloudflare staat.
+
+  Het kawung-patroon is hetzelfde dat op de pagina zelf staat, als data-URI
+  zodat het geen extra verzoek kost.
+*/
+interface Props {
+  kicker: string;
+  titelGoud: string;
+  titelWit: string;
+  motto: string;
+  tekst: string;
+  datum: string;
+  tijd: string;
+  plaats: string;
+  prijs: string;
+  knopLabel: string;
+  knopUrl: string;
+  fotoAlt: string;
+  /** Tot wanneer hij te zien is, als ISO-tijd met zone. */
+  tot: string;
+}
+const {
+  kicker, titelGoud, titelWit, motto, tekst,
+  datum, tijd, plaats, prijs, knopLabel, knopUrl, fotoAlt, tot,
+} = Astro.props;
+const voorbij = Number.isFinite(Date.parse(tot)) && Date.now() > Date.parse(tot);
+---
+{!voorbij && (
+  <aside class="gbaank" data-tot={tot}>
+    {/*
+      Fraunces staat alleen op de Gema Batik-pagina zelf, niet in de layout.
+      Zonder deze regel valt het blok terug op Georgia en lijkt het nergens
+      op de pagina waar het naartoe wijst. Alleen de twee snedes die hier
+      echt gebruikt worden: cursief 500 en vet 700.
+    */}
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,500&display=swap"
+    />
+    <div class="wrap gbaank-binnen">
+      <div class="gbaank-tekst">
+        <span class="gbaank-kicker">{kicker}</span>
+        <h2 class="gbaank-titel">
+          <span class="gbaank-goud">{titelGoud}</span>
+          <span class="gbaank-wit">{titelWit}</span>
+        </h2>
+        <p class="gbaank-motto">{motto}</p>
+        <p class="gbaank-body">{tekst}</p>
+      </div>
+
+      <div class="gbaank-kaart">
+        {/* De foto van Dani: een gezicht nodigt uit waar een opsomming dat niet doet. */}
+        <img
+          class="gbaank-foto"
+          src="/assets/mooch-dani.jpg"
+          alt={fotoAlt}
+          loading="lazy"
+          decoding="async"
+          width="1000"
+          height="1331"
+        />
+        <div class="gbaank-kaart-tekst">
+          <strong class="gbaank-datum">{datum}</strong>
+          <span class="gbaank-tijd">{tijd}</span>
+          <span class="gbaank-plaats">{plaats}</span>
+          <span class="gbaank-prijs">{prijs}</span>
+          <a class="gbaank-knop" href={knopUrl}>{knopLabel}</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+)}
+
+<script>
+  /* Het tweede slot: weghalen als de middag voorbij is. */
+  for (const el of document.querySelectorAll<HTMLElement>('.gbaank[data-tot]')) {
+    const tot = Date.parse(el.dataset.tot || '');
+    if (Number.isFinite(tot) && Date.now() > tot) el.remove();
+  }
+</script>
+
+<style>
+  /* Het eigen palet van Gema Batik, gelijk aan de pagina zelf. */
+  .gbaank {
+    --indigo: #22305A;
+    --soga: #8B4A22;
+    --goud: #C8963E;
+    --mori: #F4ECDD;
+    background-color: var(--indigo);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg transform='rotate(45 30 30)' fill='none' stroke='%23C8963E' stroke-width='1.6' opacity='.22'%3E%3Cellipse cx='30' cy='13' rx='8.5' ry='14'/%3E%3Cellipse cx='30' cy='47' rx='8.5' ry='14'/%3E%3Cellipse cx='13' cy='30' rx='14' ry='8.5'/%3E%3Cellipse cx='47' cy='30' rx='14' ry='8.5'/%3E%3C/g%3E%3Ccircle cx='30' cy='30' r='3' fill='%23C8963E' opacity='.22'/%3E%3C/svg%3E");
+    color: var(--mori);
+    padding: 44px 0;
+    border-bottom: 4px solid var(--goud);
+  }
+  .gbaank-binnen {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 36px;
+  }
+  .gbaank-tekst { flex: 1 1 380px; min-width: 0; }
+
+  .gbaank-kicker {
+    display: block;
+    font-size: 12px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--goud);
+    margin-bottom: 10px;
+  }
+  .gbaank-titel {
+    font-family: 'Fraunces', Georgia, serif;
+    margin: 0;
+    line-height: .95;
+    letter-spacing: normal;
+  }
+  .gbaank-goud {
+    display: block;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(26px, 4.4vw, 38px);
+    color: var(--goud);
+  }
+  .gbaank-wit {
+    display: block;
+    font-weight: 700;
+    font-size: clamp(40px, 7vw, 62px);
+    color: #fff;
+  }
+  .gbaank-motto {
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-size: clamp(17px, 2.2vw, 21px);
+    color: var(--goud);
+    margin: 12px 0 0;
+  }
+  .gbaank-body {
+    margin: 16px 0 0;
+    max-width: 48ch;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--mori);
+    opacity: .92;
+  }
+
+  /* De kaart: het deelbeeld van Gema Batik, maar dan klikbaar. */
+  .gbaank-kaart {
+    flex: 0 1 452px;
+    display: flex;
+    align-items: stretch;
+    background: var(--mori);
+    border-radius: 14px;
+    overflow: hidden;
+    color: #1C2333;
+  }
+  .gbaank-foto {
+    width: 168px;
+    flex: 0 0 168px;
+    object-fit: cover;
+    object-position: 50% 32%;
+    height: auto;
+    align-self: stretch;
+    display: block;
+  }
+  .gbaank-kaart-tekst {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 22px 22px 22px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .gbaank-datum {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--indigo);
+  }
+  .gbaank-tijd { font-size: 15px; color: #1C2333; }
+  .gbaank-plaats { font-size: 15px; color: #1C2333; }
+  .gbaank-prijs { font-size: 14px; color: var(--soga); margin-top: 2px; margin-bottom: 16px; }
+
+  .gbaank-knop {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 999px;
+    background: var(--soga);
+    color: #fff;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    margin-top: auto;
+  }
+  .gbaank-knop:hover { background: var(--indigo); }
+
+  @media (max-width: 760px) {
+    .gbaank { padding: 32px 0; }
+    .gbaank-kaart { flex: 1 1 100%; }
+    .gbaank-foto { width: 128px; flex: 0 0 128px; }
+    .gbaank-kaart-tekst { padding: 18px; }
+  }
+  /* Heel smal: de foto boven de tekst, anders blijft er niets van over. */
+  @media (max-width: 420px) {
+    .gbaank-kaart { flex-direction: column; }
+    /* Hoger dan je zou denken: in een lage strook uit een staand portret
+       valt de batik blouse weg, en juist die gaat de middag over. */
+    .gbaank-foto { width: 100%; flex: 0 0 262px; height: 262px; object-position: 50% 33%; }
+  }
+</style>
