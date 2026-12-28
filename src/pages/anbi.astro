@@ -49,22 +49,52 @@ const alineas = (tekst) =>
     .filter(Boolean);
 
 const naam = anbi?.naam || 'Stichting Gema Rasa';
+
+/**
+ * Is de stichting door de Belastingdienst aangewezen als ANBI?
+ *
+ * Op 28 december 2026 stond ze niet in het register, niet op naam en niet op
+ * RSIN. Zolang dat zo is mag deze pagina niet de indruk wekken dat giften als
+ * ANBI-gift aftrekbaar zijn. Zet dit pas op true als de beschikking binnen is.
+ */
+const erkend = false;
 ---
 
 <Base
-  title={`ANBI — ${naam}`}
-  description={`De verplichte ANBI-gegevens van ${naam}: doelstelling, beleid, bestuur, beloningsbeleid en de vastgestelde jaarcijfers.`}
+  title={erkend ? `ANBI — ${naam}` : `ANBI-status in voorbereiding — ${naam}`}
+  description={
+    erkend
+      ? `De verplichte ANBI-gegevens van ${naam}: doelstelling, beleid, bestuur, beloningsbeleid en de vastgestelde jaarcijfers.`
+      : `${naam} bereidt de aanvraag van de culturele ANBI-status voor. Hier staan de gegevens van de stichting.`
+  }
 >
   <section class="block">
     <div class="wrap">
       <div class="prose anbi">
-        <span class="eyebrow">Algemeen nut beogende instelling</span>
-        <h1>ANBI-gegevens</h1>
-        <p class="lead">
-          Op deze pagina staan de gegevens die {naam} als algemeen nut beogende instelling
-          openbaar moet maken. De opbouw volgt het standaardformulier publicatieplicht van de
-          Belastingdienst.
-        </p>
+        {erkend ? (
+          <>
+            <span class="eyebrow">Algemeen nut beogende instelling</span>
+            <h1>ANBI-gegevens</h1>
+            <p class="lead">
+              Op deze pagina staan de gegevens die {naam} als algemeen nut beogende instelling
+              openbaar moet maken. De opbouw volgt het standaardformulier publicatieplicht van
+              de Belastingdienst.
+            </p>
+          </>
+        ) : (
+          <>
+            <span class="eyebrow">Aanvraag in voorbereiding</span>
+            <h1>ANBI-status</h1>
+            <p class="lead">
+              {naam} is nog geen ANBI. Wij bereiden de aanvraag voor en willen vanaf januari 2027
+              de status van culturele ANBI aanvragen bij de Belastingdienst.
+            </p>
+            <p>
+              Giften aan de stichting zijn van harte welkom, maar op dit moment nog niet als
+              ANBI-gift aftrekbaar. Zodra de Belastingdienst heeft beslist, staat het hier.
+            </p>
+          </>
+        )}
 
         {!anbi && (
           <p class="anbi-leeg">
