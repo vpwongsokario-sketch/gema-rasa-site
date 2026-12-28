@@ -255,6 +255,7 @@ async function getPlatformEvents(taal: string) {
         gratis: !!e.free,
         prijs: e.price || '',
         ticketUrl: e.ticketUrl || '',
+        eigen: false,
       }))
       .filter((e: any) => e.titel && e.datum);
   } catch {
@@ -281,6 +282,9 @@ async function eigenEvenementen(taal: string) {
     */
     ticketUrl: d.link ? (String(d.link).startsWith('/') ? pad(taal as any, String(d.link)) : String(d.link)) : '',
     internLink: typeof d.link === 'string' && d.link.startsWith('/'),
+    /* Alleen onze eigen evenementen krijgen Event-opmaak mee: andermans
+       evenementen op onze agenda markeren als de onze zou onwaar zijn. */
+    eigen: true,
   }));
 }
 
@@ -302,7 +306,7 @@ export async function getAgenda(taal: string = 'nl') {
   const docs = await eigenEvenementen(taal);
   const eigen = docs
     ? docs
-    : (local.agenda as any[]).map((e: any) => ({ ...e, ...dagMaand(e.datum, taal), foto: '', cat: '', gratis: false, prijs: '', ticketUrl: '' }));
+    : (local.agenda as any[]).map((e: any) => ({ ...e, ...dagMaand(e.datum, taal), foto: '', cat: '', gratis: false, prijs: '', ticketUrl: '', eigen: true }));
   // Community-events uit de platform-API erbij; ontdubbelen op titel+datum
   // (eigen/ondersteunde events uit Sanity hebben voorrang).
   const community = await getPlatformEvents(taal);

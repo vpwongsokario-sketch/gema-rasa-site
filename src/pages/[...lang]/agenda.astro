@@ -21,12 +21,65 @@ import { getAgenda, getAgendaGeweest, getPaginaSeo } from '../../lib/sanity.ts';
 const paginaSeo = await getPaginaSeo('agenda');
 const komend = await getAgenda(taal);
 const geweest = (await getAgendaGeweest(taal)).slice(0, 12);
+
+/*
+  Evenement-opmaak voor Google en voor AI-assistenten.
+
+  Tot nu toe stond hier alleen leesbare tekst: een mens ziet "27 FEB,
+  Museum Sophiahof", een machine ziet een reeks woorden. Daardoor kwamen
+  onze optredens niet in de evenementenresultaten van Google, en kon niemand
+  de vraag "wanneer treedt Gema Rasa op" beantwoorden zonder de pagina zelf
+  te lezen.
+
+  Alleen onze eigen evenementen krijgen deze opmaak mee. De agenda toont ook
+  wat anderen organiseren, via het platform van Echo's van Java; die als de
+  onze markeren zou onwaar zijn, en Google rekent het de site aan.
+
+  Het adres gaat er als tekst in en niet als losse velden. Schema.org staat
+  dat toe, en onze locaties staan in Sanity als een vrij veld ("Museum
+  Sophiahof, Den Haag", maar ook "Rotterdam Ahoy"). Dat uit elkaar trekken
+  zou raden zijn, en een verzonnen postcode is erger dan geen postcode.
+
+  Evenementen met een eigen pagina wijzen daarheen. Staat er geen link bij
+  het evenement in de Studio, dan wijst het naar de agenda zelf.
+*/
+const ORGANISATIE = {
+  '@type': 'Organization',
+  name: 'Stichting Gema Rasa',
+  url: 'https://stichtinggemarasa.com',
+};
+
+const agendaUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://stichtinggemarasa.com').toString();
+
+const evenementen = komend
+  .filter((e: any) => e.eigen && e.titel && e.datum)
+  .map((e: any) => {
+    const plek = String(e.locatie || '').trim();
+    const naam = plek.includes(',') ? plek.slice(0, plek.indexOf(',')).trim() : plek;
+    const eigenPagina = e.ticketUrl && e.internLink
+      ? new URL(String(e.ticketUrl), Astro.site ?? 'https://stichtinggemarasa.com').toString()
+      : '';
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'Event',
+      name: e.titel,
+      startDate: e.datum,
+      eventStatus: 'https://schema.org/EventScheduled',
+      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      ...(plek && { location: { '@type': 'Place', name: naam || plek, address: plek } }),
+      ...(e.foto && { image: [e.foto] }),
+      url: eigenPagina || agendaUrl,
+      organizer: ORGANISATIE,
+      performer: ORGANISATIE,
+    };
+  });
 ---
 <Base
   taal={taal}
   seo={paginaSeo}
   description={t(taal, 'ag.intro')}
   title={`${t(taal, 'ag.titel')} — Stichting Gema Rasa`}
+  jsonld={evenementen.length > 0 ? evenementen : undefined}
 >
   <PageHero
     sleutel="agenda"

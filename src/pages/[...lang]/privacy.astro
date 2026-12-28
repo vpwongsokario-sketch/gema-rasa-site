@@ -1,0 +1,219 @@
+---
+/*
+  Privacyverklaring.
+
+  Nederlands op alle drie de taalpaden, net als /weton: de verklaring gaat
+  over een Nederlandse stichting die onder de Nederlandse toezichthouder
+  valt, en een vertaling die op een punt afwijkt van het origineel is erger
+  dan geen vertaling. Komt er een Engelse versie, dan moet die woord voor
+  woord nagekeken worden.
+
+  Alles wat hier staat is nagelopen in de code, niet aangenomen:
+
+  - bezoek:      functions/api/formulier.ts (geen cookies), Base.astro r.243
+                 (Umami, cookieloos) en Cloudflare als host
+  - formulieren: contact, boeking, verhalen-gezocht, steun, nieuwsbrief —
+                 ze gaan allemaal door /api/formulier heen en komen als
+                 'bericht' of 'aanmelding' in Sanity te staan
+  - melding:     Resend stuurt een seintje naar de stichting
+  - winkel:      winkel.stichtinggemarasa.com vraagt naam, e-mail, telefoon
+                 en adres; Mollie doet de betaling, PostNL de bezorging
+
+  NOG NA TE GAAN DOOR DE STICHTING: of GoHighLevel nog aangesloten is.
+  De code zet een contactpersoon daar neer zodra GHL_API_TOKEN en
+  GHL_LOCATION_ID in Cloudflare staan (formulier.ts r.350). Staat die
+  koppeling uit, dan moet de regel hieronder weg; staat ze aan, dan moet
+  ze blijven staan. Dit is niet uit de code te zien.
+*/
+import { taalPaden, pad } from '../../i18n/index.ts';
+export const getStaticPaths = taalPaden;
+const { taal } = Astro.props;
+
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { contact } from '../../data/content.js';
+
+const BIJGEWERKT = '29 december 2026';
+---
+<Base
+  taal={taal}
+  title="Privacyverklaring — Stichting Gema Rasa"
+  description="Welke gegevens Stichting Gema Rasa van je bewaart, waarom, hoe lang, en wat je rechten zijn."
+>
+  <PageHero
+    eyebrow="Privacy"
+    titel="Wat we van je bewaren"
+    tekst="Zo min mogelijk, en nooit zonder reden. Hieronder staat per geval wat we vragen, waarom, en hoe lang we het houden."
+    foto="/assets/perf3.jpg"
+  />
+
+  <section class="block">
+    <div class="wrap">
+      <div class="prose pv">
+        <p class="pv-datum">Laatst bijgewerkt op {BIJGEWERKT}.</p>
+
+        <h2>Wie wij zijn</h2>
+        <p>
+          Stichting Gema Rasa, {contact.adres}, ingeschreven bij de Kamer van Koophandel
+          onder nummer {contact.kvk}. Wij zijn verantwoordelijk voor de gegevens die
+          hieronder beschreven staan. Heb je een vraag of wil je iets laten verwijderen,
+          mail dan naar <a href={`mailto:${contact.email}`}>{contact.email}</a>.
+        </p>
+
+        <h2>Als je alleen rondkijkt op de site</h2>
+        <p>
+          Dan hoef je niets achter te laten. Deze site zet geen cookies en vraagt daarom
+          ook niet om toestemming: er is niets om toestemming voor te geven.
+        </p>
+        <p>
+          We tellen wel hoeveel mensen welke pagina lezen, met <strong>Umami</strong>. Dat
+          programma werkt zonder cookies en zonder je over websites heen te volgen. Het
+          bewaart geen IP-adres dat naar jou te herleiden is: er wordt een onherkenbare
+          code van gemaakt die elke dag verandert. Wij zien daardoor wel dát een pagina
+          honderd keer gelezen is, maar niet door wie.
+        </p>
+        <p>
+          De site zelf draait bij <strong>Cloudflare</strong>. Die ziet, zoals elke
+          internetaanbieder, het IP-adres van de bezoeker langskomen en houdt dat kort bij
+          om de site werkend en veilig te houden.
+        </p>
+
+        <h2>Als je ons een bericht stuurt</h2>
+        <p>
+          Op de site staan verschillende formulieren: het contactformulier, het
+          aanvraagformulier om ons te boeken, het formulier om je verhaal aan te melden,
+          en het formulier om vriend van de stichting te worden. Wat je daar invult —
+          je naam, je e-mailadres, en wat je er zelf bij schrijft — komt in onze eigen
+          administratie terecht, en we krijgen er een seintje van per e-mail.
+        </p>
+        <p>
+          We gebruiken het om je vraag te beantwoorden, en daarna om terug te kunnen
+          zoeken wat er is afgesproken. Niet om je ongevraagd te benaderen. Een
+          aanvraag om ons te boeken bewaren we zeven jaar, omdat daar een factuur
+          achteraan kan komen en de Belastingdienst dat van ons verlangt. De rest
+          bewaren we twee jaar en gooien we daarna weg.
+        </p>
+        <p>
+          Bij het formulier voor verhalen vragen we apart om toestemming voordat we er
+          iets mee doen. Die toestemming kun je altijd weer intrekken, ook als je hem
+          eerder gegeven hebt.
+        </p>
+
+        <h2>Als je je aanmeldt voor de nieuwsbrief</h2>
+        <p>
+          Dan bewaren we je e-mailadres en je naam zolang je ingeschreven staat. Onder
+          elke nieuwsbrief staat een link om je uit te schrijven; daarna halen we je
+          gegevens uit de lijst. Je hoeft ons daar niet voor te mailen.
+        </p>
+
+        <h2>Als je iets bij ons bestelt</h2>
+        <p>
+          Voor een bestelling in onze winkel hebben we je naam, e-mailadres,
+          telefoonnummer en bezorgadres nodig. Zonder die gegevens kunnen we niets
+          opsturen.
+        </p>
+        <p>
+          De betaling loopt via <strong>Mollie</strong>. Wij zien of er betaald is, niet
+          je rekeningnummer of je kaartgegevens: die geef je rechtstreeks aan Mollie en
+          die komen nooit bij ons terecht. Het pakket gaat via <strong>PostNL</strong>,
+          en daarvoor geven we je naam en adres aan hen door. Een bestelling bewaren we
+          zeven jaar, want een verkoop is een factuur en die hoort in de boekhouding.
+        </p>
+
+        <h2>Als je lid of donateur bent</h2>
+        <p>
+          Dan houden we bij wie je bent, hoe we je kunnen bereiken en wat je betaald
+          hebt. Dat hoort bij een ledenadministratie en bij onze boekhouding. Ook die
+          gegevens bewaren we zeven jaar na afloop van je lidmaatschap.
+        </p>
+
+        <h2>Wie het nog meer ziet</h2>
+        <p>
+          Zo weinig mogelijk partijen, en alleen die we nodig hebben om te kunnen
+          werken. Dit zijn ze, en waarvoor:
+        </p>
+        <ul>
+          <li><strong>Cloudflare</strong> — de site draaien en beschermen</li>
+          <li><strong>Sanity</strong> — de plek waar onze eigen gegevens staan opgeslagen</li>
+          <li><strong>Resend</strong> — de e-mail waarmee we een bericht doorkrijgen en antwoorden</li>
+          <li><strong>Umami</strong> — de bezoekersteller</li>
+          <li><strong>Mollie</strong> — betalingen in de winkel</li>
+          <li><strong>PostNL</strong> — bestellingen bezorgen</li>
+          <li><strong>Supabase</strong> — accounts en voortgang in onze app</li>
+        </ul>
+        <p>
+          We verkopen je gegevens niet, en we geven ze niet door voor reclame van
+          anderen. Als wij wettelijk iets moeten afstaan, bijvoorbeeld aan de
+          Belastingdienst, dan doen we dat, en alleen dat.
+        </p>
+
+        <h2>Onze app</h2>
+        <p>
+          In onze app kun je oefenen met Javaanse woorden en spelletjes doen. Zolang je
+          niet inlogt blijft alles op je eigen telefoon staan en krijgen wij er niets
+          van te zien.
+        </p>
+        <p>
+          Log je wel in — met een e-mailadres en wachtwoord, of met je Google-account —
+          dan bewaren we je e-mailadres, welke woorden je geoefend hebt, hoe het ging,
+          op welke dagen je geoefend hebt en of je een abonnement hebt. Dat is nodig om
+          je voortgang terug te kunnen zien op een ander toestel. Logt je in met Google,
+          dan krijgen we van Google alleen je e-mailadres en je naam, niet je
+          wachtwoord.
+        </p>
+        <p>
+          Die gegevens staan bij <strong>Supabase</strong>, binnen de Europese Unie. Wil
+          je je account en alles wat erbij hoort laten weghalen, mail dan naar
+          <a href={`mailto:${contact.email}`}>{contact.email}</a> — dan is het binnen een
+          maand weg.
+        </p>
+
+        <h2>Wat je kunt vragen</h2>
+        <p>
+          Je mag op elk moment opvragen wat wij van je hebben, het laten verbeteren als
+          het niet klopt, het laten weghalen, of bezwaar maken tegen wat we ermee doen.
+          Je kunt ook vragen om een kopie in een gewoon bestand, zodat je het ergens
+          anders kunt gebruiken.
+        </p>
+        <p>
+          Eén mailtje naar <a href={`mailto:${contact.email}`}>{contact.email}</a> is
+          genoeg. We reageren binnen een maand. Zit het je niet lekker, dan kun je
+          klagen bij de <a href="https://autoriteitpersoonsgegevens.nl/klacht-melden"
+          target="_blank" rel="noopener">Autoriteit Persoonsgegevens</a>, de Nederlandse
+          toezichthouder.
+        </p>
+
+        <h2>Als dit verandert</h2>
+        <p>
+          Dan passen we deze pagina aan en zetten we de nieuwe datum bovenaan. Gaat het
+          om iets wezenlijks, dan laten we het weten in de nieuwsbrief.
+        </p>
+
+        <p class="pv-slot">
+          Vragen hierover? Mail <a href={`mailto:${contact.email}`}>{contact.email}</a>
+          of bel {contact.telefoon}. Of kijk op onze <a href={pad(taal, '/contact')}>contactpagina</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .pv { max-width: 72ch; }
+  .pv-datum {
+    font-family: 'Poppins', sans-serif; font-size: 13px; color: var(--gray, #777);
+    text-transform: uppercase; letter-spacing: .06em; margin-bottom: 28px;
+  }
+  .pv h2 {
+    margin-top: 42px; margin-bottom: 10px; font-size: 22px;
+  }
+  .pv h2:first-of-type { margin-top: 0; }
+  .pv ul { margin: 12px 0 0; padding-left: 20px; }
+  .pv li {
+    font-family: 'Poppins', sans-serif; font-weight: 300; font-size: 15.5px;
+    line-height: 1.9; color: #4a4a4a;
+  }
+  .pv-slot {
+    margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--line);
+  }
+</style>

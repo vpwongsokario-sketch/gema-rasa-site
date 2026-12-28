@@ -392,6 +392,10 @@ const actief = (u) => huidigPad === u || huidigPad.startsWith(u + '/');
             Alleen Nederlands: het is een Nederlandse verplichting met
             Nederlandse begrippen, zie src/pages/anbi.astro. */}
         <span><a href="/anbi/">ANBI</a></span>
+        {/* Ook Nederlands, en om dezelfde reden als ANBI hierboven: het is een
+            Nederlandse verklaring onder Nederlands toezicht. Zie de toelichting
+            bovenin src/pages/[...lang]/privacy.astro. */}
+        <span><a href={pad(taal, '/privacy')}>Privacy</a></span>
         <span>{t(taal, 'footer.slogan')}</span>
       </div>
     </div>
