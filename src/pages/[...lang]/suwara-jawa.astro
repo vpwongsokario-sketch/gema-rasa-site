@@ -5,9 +5,10 @@ const { taal } = Astro.props;
 const paginaSeo = await getPaginaSeo('suwara-jawa');
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import { getMagazines , getPaginaSeo} from '../../lib/sanity.ts';
+import { getMagazines , getPaginaSeo, getMagazineVerhalen} from '../../lib/sanity.ts';
 
 const edities = await getMagazines(taal);
+const verhalen = await getMagazineVerhalen(3);
 
 /** Liggen alle verkooppunten in dezelfde stad? Dan hoeft die er maar één keer bij. */
 const eenStad = (punten: Array<{ city?: string }>) =>
@@ -113,6 +114,42 @@ const eenStad = (punten: Array<{ city?: string }>) =>
       )}
     </div>
   </section>
+
+  {/* VERHALEN — wat je zonder te betalen kunt lezen. Stond hier niet, terwijl
+      het juist het best gelezen deel van het magazineplatform is. */}
+  {verhalen.length > 0 && (
+    <section class="block">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">{t(taal, "mg.eyebrow")}</span>
+          <h2>{t(taal, "mg.verhalenKop")}</h2>
+          <p class="lead">{t(taal, "mg.verhalenTekst")}</p>
+        </div>
+
+        <div class="mgverhalen">
+          {verhalen.map((v) => (
+            <a class="mgverhaal" href={v.link} target="_blank" rel="noopener">
+              {v.beeld
+                ? <img class="mgverhaal-beeld" src={v.beeld} alt={v.titel} loading="lazy" />
+                : <div class="mgverhaal-beeld leeg" aria-hidden="true"></div>}
+              <div class="mgverhaal-body">
+                {v.rubriek && <span class="mgverhaal-rubriek">{v.rubriek}</span>}
+                <h3>{v.titel}</h3>
+                {v.tekst && <p>{v.tekst}</p>}
+                <span class="mgverhaal-knop">{t(taal, "mg.verhalenKnop")} &rarr;</span>
+              </div>
+            </a>
+          ))}
+        </div>
+
+        <p class="mgverhalen-alles">
+          <a href="https://www.suwarajawa.nl/verhalen" target="_blank" rel="noopener">
+            {t(taal, "mg.verhalenAlles")} &rarr;
+          </a>
+        </p>
+      </div>
+    </section>
+  )}
 
   <!-- DELEN -->
   <section class="cta soft" style="margin-bottom:24px">

@@ -506,6 +506,53 @@ export async function getMagazines(taal: string = 'nl') {
   });
 }
 
+/* ---------- Verhalen uit het magazine ---------- */
+/**
+ * De gratis verhalen van suwarajawa.nl.
+ *
+ * De cijfers lieten een gat zien: de stichtingssite had in dertig dagen 1.588
+ * bezoekers, maar er klikten er twaalf door naar het magazine. Terwijl juist
+ * de losse portretten gelezen worden -- één ervan was goed voor een derde van
+ * alle paginaweergaven daar. Ze waren alleen nergens te zien voor wie hier
+ * binnenkomt: deze pagina liet wel de edities zien, maar niet wat je zonder
+ * te betalen kunt lezen.
+ *
+ * Dezelfde Sanity, dus geen koppeling nodig. Alleen wat vrij te lezen is en
+ * al gepubliceerd: een verhaal dat alleen in de gedrukte editie staat of
+ * achter het Sahabat-slot zit, stuurt iemand naar een dichte deur.
+ */
+export async function getMagazineVerhalen(aantal: number = 3) {
+  const docs = await safe<any[]>(
+    `*[_type == "article" && defined(slug.current) && publishedAt <= now()
+       && accessLevel == "free" && inEditionOnly != true]
+     | order(publishedAt desc)[0...${Math.max(1, Math.min(12, aantal))}]{
+       title, subtitle, "slug": slug.current, publishedAt, coverImage,
+       "rubriek": category->title
+     }`,
+  );
+  if (!docs) return [];
+
+  return docs.map((d) => ({
+    titel: d.title ?? '',
+    /* De ondertitel is op het platform een hele inleiding. Hier staat hij in
+       een kaartje naast twee andere, dus korter. Afkappen op een spatie en
+       met een beletselteken, zodat het niet midden in een woord stopt. */
+    tekst: kort(d.subtitle ?? '', 150),
+    rubriek: d.rubriek ?? '',
+    beeld: beeld(d.coverImage, 640),
+    link: `https://www.suwarajawa.nl/verhalen/${d.slug}`,
+  }));
+}
+
+/** Tekst inkorten op een woordgrens. */
+function kort(tekst: string, max: number): string {
+  const t = String(tekst).trim();
+  if (t.length <= max) return t;
+  const snee = t.slice(0, max);
+  const spatie = snee.lastIndexOf(' ');
+  return (spatie > 40 ? snee.slice(0, spatie) : snee).replace(/[\s,.;:]+$/, '') + '\u2026';
+}
+
 /* ---------- Fotoalbums ---------- */
 /** Bouwt een afbeeldings-URL op maat; scheelt bezoekers veel dataverbruik. */
 function beeld(bron: any, breedte: number) {
