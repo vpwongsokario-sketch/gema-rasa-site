@@ -60,6 +60,22 @@ const [voorAccent, naAccent] = hero.titelAccent && hero.titel.includes(hero.tite
   />
 
   {/*
+    GEMA WAYANG -- 27 februari 2027, Museum Sophiahof.
+
+    Staat boven Gema Batik omdat het twee weken eerder is. De gewone strook
+    in het groen van de stichting, want de pagina zelf is ook in dat groen.
+    Tot de middag voorbij is (16:30 CET), daarna haalt het blok zichzelf weg.
+  */}
+  <Aankondiging
+    kicker={t(taal, 'wayang.kicker')}
+    titel={t(taal, 'wayang.titel')}
+    tekst={t(taal, 'wayang.tekst')}
+    knopLabel={t(taal, 'wayang.knop')}
+    knopUrl={pad(taal, '/gema-wayang')}
+    tot="2027-02-27T15:30:00Z"
+  />
+
+  {/*
     GEMA BATIK -- 14 maart 2027, Museum Sophiahof.
 
     De pagina bestond al en de kaartverkoop liep, maar er stond nergens op
