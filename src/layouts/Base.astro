@@ -151,6 +151,9 @@ const menu = [
       { sleutel: 'nav.gamelan', url: '/de-gamelan-groep' },
       { sleutel: 'nav.dans', url: '/de-dansgroep' },
       { sleutel: 'nav.festival', url: '/echos-van-java' },
+      /* Gema Wayang (27 februari 2027) staat boven Gema Batik: twee middagen
+         in Museum Sophiahof, in de volgorde waarin ze komen. */
+      { sleutel: 'nav.wayang', url: '/gema-wayang' },
       /* Gema Batik staat onder het festival: het is er een onderdeel van, en
          zonder menu-item was de pagina alleen te vinden door het adres te
          kennen. */
@@ -366,6 +369,7 @@ const actief = (u) => huidigPad === u || huidigPad.startsWith(u + '/');
           <a href={pad(taal, '/de-vrienden-van')}>{t(taal, 'nav.vrienden')}</a>
           {/* Zolang de kaartverkoop loopt staat Gema Batik ook hier: de
               voetregel is op elke pagina de laatste plek waar iemand zoekt. */}
+          <a href={pad(taal, '/gema-wayang')}>{t(taal, 'nav.wayang')}</a>
           <a href={pad(taal, '/gema-batik')}>{t(taal, 'nav.batik')}</a>
           {/* Eigen platform op een eigen domein. Staat hier omdat het nieuwe
               domein nog geen gezag heeft en dit het sterkste signaal is dat
