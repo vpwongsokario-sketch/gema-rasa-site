@@ -51,9 +51,15 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Vragen from '../../components/Vragen.astro';
 import { taalPaden, pad } from '../../i18n/index.ts';
+import { getMagazineVerhalen } from '../../lib/sanity.ts';
 
 export const getStaticPaths = taalPaden;
 const { taal } = Astro.props;
+
+/* Drie gratis verhalen uit het magazine. Deze pagina trekt mensen die
+   iets van de traditie willen weten; het magazine is waar diezelfde
+   traditie door mensen zelf wordt verteld. Zie /suwara-jawa. */
+const verhalen = await getMagazineVerhalen(3);
 
 const KALENDER = 'https://winkel.stichtinggemarasa.com/kalender';
 
@@ -317,6 +323,43 @@ const vragen = [
   </section>
 
   <Vragen kicker="Veelgestelde vragen" titel="Over weton, neptu en petungan" vragen={vragen} />
+
+  {verhalen.length > 0 && (
+    <section class="block vervolg">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Ons magazine</span>
+          <h2>Verder lezen</h2>
+          <p class="lead">
+            Weton, slametan, de kalender aan de muur &mdash; in Suwara Jawa vertellen mensen wat
+            ze van huis uit meekregen. Deze verhalen lees je zonder te betalen.
+          </p>
+        </div>
+
+        <div class="mgverhalen">
+          {verhalen.map((v) => (
+            <a class="mgverhaal" href={v.link} target="_blank" rel="noopener">
+              {v.beeld
+                ? <img class="mgverhaal-beeld" src={v.beeld} alt={v.titel} loading="lazy" />
+                : <div class="mgverhaal-beeld leeg" aria-hidden="true"></div>}
+              <div class="mgverhaal-body">
+                {v.rubriek && <span class="mgverhaal-rubriek">{v.rubriek}</span>}
+                <h3>{v.titel}</h3>
+                {v.tekst && <p>{v.tekst}</p>}
+                <span class="mgverhaal-knop">Lees dit verhaal &rarr;</span>
+              </div>
+            </a>
+          ))}
+        </div>
+
+        <p class="mgverhalen-alles">
+          <a href="https://www.suwarajawa.nl/verhalen" target="_blank" rel="noopener">
+            Alle verhalen bekijken &rarr;
+          </a>
+        </p>
+      </div>
+    </section>
+  )}
 
   <section class="block vervolg">
     <div class="wrap">
