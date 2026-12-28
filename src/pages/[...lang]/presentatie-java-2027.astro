@@ -15,6 +15,7 @@ export const getStaticPaths = taalPaden;
 const { taal } = Astro.props;
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
+import VerderLezen from '../../components/VerderLezen.astro';
 
 const omschrijving =
   'Online presentatie over de Educatiereis Java 2027 van Stichting Gema Rasa: Wati van Budaya Jivana Yasa vertelt over het programma. Zaterdag 14 november, 09.00 uur. Meld je aan en ontvang de link.';
@@ -101,6 +102,8 @@ const omschrijving =
       </div>
     </div>
   </section>
+
+  <VerderLezen taal={taal} naar={['educatiereis-java-2027', 'de-stichting', 'contact']} />
 </Base>
 
 <style>

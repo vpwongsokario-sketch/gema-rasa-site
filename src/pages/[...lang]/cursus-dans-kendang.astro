@@ -5,6 +5,7 @@ const { taal } = Astro.props;
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import { getPaginaSeo } from '../../lib/sanity.ts';
+import VerderLezen from '../../components/VerderLezen.astro';
 
 const paginaSeo = await getPaginaSeo('cursus-dans-kendang');
 const hero = '/assets/cursus-hero.jpg';
@@ -390,6 +391,8 @@ const cursusSchema = [
       <a class="btn" href={pad(taal, '/contact')}>{t(taal, 'cur.ctaKnop')}</a>
     </div>
   </section>
+
+  <VerderLezen taal={taal} naar={['de-dansgroep', 'leden', 'agenda']} />
 </Base>
 
 <style>

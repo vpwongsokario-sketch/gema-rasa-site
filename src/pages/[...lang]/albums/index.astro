@@ -6,6 +6,7 @@ const paginaSeo = await getPaginaSeo('albums');
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
 import { getAlbums , getPaginaSeo} from '../../../lib/sanity.ts';
+import VerderLezen from '../../../components/VerderLezen.astro';
 
 const albums = await getAlbums(taal);
 ---
@@ -41,4 +42,6 @@ const albums = await getAlbums(taal);
       )}
     </div>
   </section>
+
+  <VerderLezen taal={taal} naar={['videos', 'agenda', 'echos-van-java']} />
 </Base>

@@ -12,6 +12,7 @@ const {
   jsonld,            // extra structured data voor deze pagina (Article, Event…)
   noindex = false,
   seo,               // CMS-override {titel, beschrijving, afbeelding} — leeg = gewone tekst
+  eentalig = false,  // pagina bestaat alleen in het Nederlands (zie hieronder)
 } = Astro.props;
 
 /**
@@ -85,6 +86,19 @@ const deelBron = seo?.afbeelding || ogImage;
 // Het huidige pad zonder taalvoorvoegsel, zodat de taalwisselaar naar
 // dezelfde pagina in een andere taal kan verwijzen.
 const huidigPad = Astro.url.pathname.replace(/^\/(en|id)(?=\/|$)/, '') || '/';
+
+/*
+  Een paar pagina's bestaan met opzet alleen in het Nederlands -- /anbi is er
+  zo een: dat is een publicatieplicht van de Belastingdienst met Nederlandse
+  begrippen, en een vertaling daarvan is geen publicatie.
+
+  Zonder `eentalig` deed de kop van zo'n pagina toch alsof er een Engelse en
+  Indonesische versie waren. Google kreeg hreflang-regels naar /en/anbi/ en
+  /id/anbi/ te zien, en wie op EN klikte kwam op een 404. Nu krijgt Google
+  geen vertaalregels, en de taalknop stuurt je naar de voorpagina in die taal
+  in plaats van naar een pagina die er niet is.
+*/
+const taalDoel = (andere) => (eentalig ? pad(andere, '/') : pad(andere, huidigPad));
 
 // Basis-URL voor canonical, sitemap en Open Graph
 const siteURL = Astro.site ?? new URL('https://gema-rasa-site.pages.dev');
@@ -196,10 +210,12 @@ const actief = (u) => huidigPad === u || huidigPad.startsWith(u + '/');
   <link rel="canonical" href={canonical} />
 
   {/* Talen: verwijzingen naar dezelfde pagina in andere talen */}
-  {talen.map((andere) => (
+  {!eentalig && talen.map((andere) => (
     <link rel="alternate" hreflang={andere} href={new URL(pad(andere, huidigPad), siteURL).toString()} />
   ))}
-  <link rel="alternate" hreflang="x-default" href={new URL(pad('nl', huidigPad), siteURL).toString()} />
+  {!eentalig && (
+    <link rel="alternate" hreflang="x-default" href={new URL(pad('nl', huidigPad), siteURL).toString()} />
+  )}
 
   {/* Open Graph — mooie voorvertoning bij delen op social/WhatsApp */}
   <meta property="og:type" content={ogType} />
@@ -283,7 +299,7 @@ const actief = (u) => huidigPad === u || huidigPad.startsWith(u + '/');
               <>
                 {i > 0 && <span class="scheider">·</span>}
                 <a
-                  href={pad(andere, huidigPad)}
+                  href={taalDoel(andere)}
                   hreflang={andere}
                   title={taalNamen[andere]}
                   aria-current={andere === taal ? 'true' : undefined}
@@ -324,7 +340,7 @@ const actief = (u) => huidigPad === u || huidigPad.startsWith(u + '/');
         <h4>{t(taal, 'nav.taal')}</h4>
         <div class="mobiel-talen">
           {talen.map((andere) => (
-            <a href={pad(andere, huidigPad)} hreflang={andere}
+            <a href={taalDoel(andere)} hreflang={andere}
                class={andere === taal ? 'actief' : undefined}>{taalNamen[andere]}</a>
           ))}
         </div>

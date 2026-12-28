@@ -5,6 +5,7 @@ const { taal } = Astro.props;
 import Base from '../../layouts/Base.astro';
 import { getPaginaSeo } from '../../lib/sanity.ts';
 import { portretten, bijSlug, makers, plekken } from '../../data/onzichtbare-verhalen.js';
+import VerderLezen from '../../components/VerderLezen.astro';
 
 const paginaSeo = await getPaginaSeo('haagse-onzichtbare-verhalen');
 const banner = '/assets/onzichtbare_verhalen_banner.png';
@@ -229,6 +230,8 @@ const programma = [
 
   <!-- SUBSIDIEVERMELDING -->
   <p class="hv-subsidie">{t(taal, "hv.subsidie")}</p>
+
+  <VerderLezen taal={taal} naar={['surinaams-javaans', 'verhalen-gezocht', 'suwara-jawa']} />
 </Base>
 
 <style>

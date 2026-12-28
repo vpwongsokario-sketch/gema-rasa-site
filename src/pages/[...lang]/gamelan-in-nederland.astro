@@ -32,6 +32,7 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Vragen from '../../components/Vragen.astro';
 import { taalPaden, pad } from '../../i18n/index.ts';
+import VerderLezen from '../../components/VerderLezen.astro';
 
 export const getStaticPaths = taalPaden;
 const { taal } = Astro.props;
@@ -457,6 +458,8 @@ const bronHtml = c.bron
       </div>
     </div>
   </section>
+
+  <VerderLezen taal={taal} naar={['de-gamelan-groep', 'gamelancursus', 'agenda']} />
 </Base>
 
 <style>

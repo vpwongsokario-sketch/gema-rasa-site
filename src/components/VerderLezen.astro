@@ -1,0 +1,128 @@
+---
+/*
+  Een blokje interne doorverwijzingen onderaan een pagina.
+
+  Gebruik:
+    <VerderLezen taal={taal} naar={['weton', 'javaans-leren', 'suwara-jawa']} />
+
+  De sleutels komen uit src/i18n/doorverwijzingen.ts; daar staan de titel en
+  de zin per taal. Hier staat alleen hoe het eruitziet.
+
+  Waarom dit bestaat: onze best bekeken pagina's kregen elk precies één
+  interne link. Google leidt uit links af welke pagina's bij elkaar horen,
+  en een bezoeker die net gelezen heeft wat gamelan is, wil daarna meestal
+  weten waar hij het kan horen. Dat stond er niet.
+
+  Twee regels bij het kiezen van doorverwijzingen:
+  - Hooguit drie. Zes links onderaan is geen doorverwijzing meer maar een
+    tweede menu, en dan klikt niemand meer iets aan.
+  - Alleen waar de bezoeker na déze pagina echt naartoe wil. Niet overal
+    /steun eronder plakken: dat is wat wij willen, niet wat hij zoekt.
+*/
+import { pad, type Taal } from '../i18n/index.ts';
+import {
+  doorverwijzingen,
+  verderLezenKop,
+  type DoorverwijzingSleutel,
+} from '../i18n/doorverwijzingen.ts';
+
+type Props = {
+  taal: Taal;
+  naar: DoorverwijzingSleutel[];
+  /** Eigen kop, als 'Verder lezen' niet past. */
+  kop?: string;
+  /** Donkere achtergrond, voor als de pagina erboven licht eindigt. */
+  donker?: boolean;
+};
+
+const { taal, naar, kop, donker = false } = Astro.props as Props;
+
+const items = naar
+  .map((sleutel) => doorverwijzingen[sleutel])
+  .filter(Boolean)
+  .map((d) => ({
+    href: pad(taal, d.pad),
+    titel: d.titel[taal] ?? d.titel.nl,
+    tekst: d.tekst[taal] ?? d.tekst.nl,
+  }));
+---
+{items.length > 0 && (
+  <section class:list={['block', 'vervolg', 'vlblok', { donker }]}>
+    <div class="wrap">
+      <h2 class="vlkop">{kop ?? verderLezenKop[taal] ?? verderLezenKop.nl}</h2>
+      <div class="vlgrid">
+        {items.map((i) => (
+          <a class="vlkaart" href={i.href}>
+            <h3>{i.titel}</h3>
+            <p>{i.tekst}</p>
+            <span class="vlpijl" aria-hidden="true">&rarr;</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .vlblok { padding-top: 40px; }
+  .vlkop {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin: 0 0 20px;
+  }
+  .vlgrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .vlkaart {
+    display: block;
+    position: relative;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px 22px 46px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+  }
+  .vlkaart:hover,
+  .vlkaart:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 34px rgba(9, 53, 31, .11);
+    border-color: rgba(19, 102, 61, .38);
+  }
+  .vlkaart h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    line-height: 1.25;
+  }
+  .vlkaart p {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 300;
+    font-size: 14px;
+    line-height: 1.55;
+    color: #4a4a4a;
+  }
+  .vlpijl {
+    position: absolute;
+    left: 22px;
+    bottom: 18px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    color: var(--secondary);
+    transition: transform .22s ease;
+  }
+  .vlkaart:hover .vlpijl { transform: translateX(4px); }
+
+  /* Op een donkere sectie blijven de kaartjes wit, maar de kop moet mee. */
+  .vlblok.donker { background: var(--primary-dark); }
+  .vlblok.donker .vlkop { color: rgba(255, 255, 255, .62); }
+</style>

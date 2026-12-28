@@ -7,6 +7,7 @@ const paginaSeo = await getPaginaSeo('leden');
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import { getLeden , getPaginaSeo} from '../../lib/sanity.ts';
+import VerderLezen from '../../components/VerderLezen.astro';
 const { bestuur, gamelan, dans, vrijwilligers } = await getLeden(taal);
 ---
 <Base taal={taal} seo={paginaSeo} description={t(taal, "ld.intro")} title={`${t(taal, "ld.titel")} — Stichting Gema Rasa`}>
@@ -146,4 +147,6 @@ const { bestuur, gamelan, dans, vrijwilligers } = await getLeden(taal);
     });
   })();
 </script>
+
+  <VerderLezen taal={taal} naar={['gamelancursus', 'cursus-dans-kendang', 'agenda']} />
 </Base>

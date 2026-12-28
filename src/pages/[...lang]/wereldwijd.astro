@@ -5,6 +5,7 @@ const { taal } = Astro.props;
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import { getVestigingen, getPaginaSeo } from '../../lib/sanity.ts';
+import VerderLezen from '../../components/VerderLezen.astro';
 const paginaSeo = await getPaginaSeo('wereldwijd');
 const vestigingen = await getVestigingen();
 
@@ -101,6 +102,8 @@ const initialen = (naam = '') =>
       <p class="rep-privacy">{t(taal, "ct.privacy")}</p>
     </form>
   </dialog>
+
+  <VerderLezen taal={taal} naar={['surinaams-javaans', 'de-stichting', 'javaans-leren']} />
 </Base>
 
 <style>

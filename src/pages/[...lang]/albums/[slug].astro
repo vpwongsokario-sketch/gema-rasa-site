@@ -2,6 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import { getAlbums } from '../../../lib/sanity.ts';
 import { talen, t, pad } from '../../../i18n/index.ts';
+import VerderLezen from '../../../components/VerderLezen.astro';
 
 // Elk album × elke taal
 export async function getStaticPaths() {
@@ -77,6 +78,8 @@ const alleFotosLabel = album.externeAantal
     </figure>
     <button class="lb-nav lb-volgende" id="lbVolgende" aria-label={t(taal, "al.volgende")}>&#8250;</button>
   </div>
+
+  <VerderLezen taal={taal} naar={['albums', 'videos', 'agenda']} />
 </Base>
 
 <script>

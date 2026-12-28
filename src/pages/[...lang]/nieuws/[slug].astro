@@ -3,6 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import { getNieuwsArtikelen, img } from '../../../lib/sanity.ts';
 import { talen, t, pad } from '../../../i18n/index.ts';
 import { toHTML } from '@portabletext/to-html';
+import VerderLezen from '../../../components/VerderLezen.astro';
 
 // Elk artikel × elke taal
 export async function getStaticPaths() {
@@ -99,4 +100,6 @@ const artikelSchema = {
       </article>
     </div>
   </section>
+
+  <VerderLezen taal={taal} naar={['agenda', 'nieuwsbrief', 'suwara-jawa']} />
 </Base>

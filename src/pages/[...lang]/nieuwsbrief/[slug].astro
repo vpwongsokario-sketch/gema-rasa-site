@@ -10,6 +10,7 @@
 import Base from '../../../layouts/Base.astro';
 import { talen, pad } from '../../../i18n/index.ts';
 import { getNieuwsbrieven } from '../../../lib/sanity.ts';
+import VerderLezen from '../../../components/VerderLezen.astro';
 
 export async function getStaticPaths() {
   const perTaal = await Promise.all(
@@ -56,6 +57,8 @@ const datumLang = brief.datum
   </section>
 
   {brief.stijl && <style is:inline set:html={brief.stijl} />}
+
+  <VerderLezen taal={taal} naar={['nieuwsbrief', 'nieuws', 'agenda']} />
 </Base>
 
 <style>

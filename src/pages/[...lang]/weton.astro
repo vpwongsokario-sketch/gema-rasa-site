@@ -52,6 +52,7 @@ import PageHero from '../../components/PageHero.astro';
 import Vragen from '../../components/Vragen.astro';
 import { taalPaden, pad } from '../../i18n/index.ts';
 import { getMagazineVerhalen } from '../../lib/sanity.ts';
+import VerderLezen from '../../components/VerderLezen.astro';
 
 export const getStaticPaths = taalPaden;
 const { taal } = Astro.props;
@@ -388,6 +389,8 @@ const vragen = [
       </p>
     </div>
   </section>
+
+  <VerderLezen taal={taal} naar={['javaanse-kalender', 'javaans-leren', 'shop']} />
 </Base>
 
 <script>

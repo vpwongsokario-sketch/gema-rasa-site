@@ -20,6 +20,7 @@ import { taalPaden } from '../../i18n/index.ts';
 export const getStaticPaths = taalPaden;
 const { taal } = Astro.props;
 import Base from '../../layouts/Base.astro';
+import VerderLezen from '../../components/VerderLezen.astro';
 
 const TICKETS = 'https://winkel.stichtinggemarasa.com/tickets/gema-batik';
 const omschrijving =
@@ -221,6 +222,8 @@ const moochFoto = '/assets/mooch-dani.jpg';
     </div>
   </section>
 </div>
+
+  <VerderLezen taal={taal} naar={['boeking', 'agenda', 'de-stichting']} />
 </Base>
 
 <style>

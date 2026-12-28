@@ -6,6 +6,7 @@ const paginaSeo = await getPaginaSeo('steun');
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import { getDoneren , getPaginaSeo} from '../../lib/sanity.ts';
+import VerderLezen from '../../components/VerderLezen.astro';
 const doneren = await getDoneren();
 
 const manieren = [
@@ -154,6 +155,8 @@ const manieren = [
       </div>
     </div>
   </section>
+
+  <VerderLezen taal={taal} naar={['leden', 'de-vrienden-van', 'de-stichting']} />
 </Base>
 
 <script>

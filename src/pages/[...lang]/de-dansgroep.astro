@@ -6,6 +6,7 @@ const paginaSeo = await getPaginaSeo('de-dansgroep');
 import { getPaginaSeo } from '../../lib/sanity.ts';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
+import VerderLezen from '../../components/VerderLezen.astro';
 ---
 <Base taal={taal} seo={paginaSeo} description={t(taal, "dg.intro")} title={`${t(taal, "dg.titel")} — Stichting Gema Rasa`}>
   <PageHero
@@ -118,6 +119,8 @@ import PageHero from '../../components/PageHero.astro';
       <a class="btn" href={pad(taal, "/menukaart")}>{t(taal, "dg.ctaKnop")}</a>
     </div>
   </section>
+
+  <VerderLezen taal={taal} naar={['cursus-dans-kendang', 'leden', 'boeking']} />
 </Base>
 
 <style>

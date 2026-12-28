@@ -11,6 +11,7 @@ import PageHero from '../../components/PageHero.astro';
 import Aankondiging from '../../components/Aankondiging.astro';
 import { getPaginaSeo, getReis } from '../../lib/sanity.ts';
 import { PROGRAMMA } from '../../data/java2027-programma.ts';
+import VerderLezen from '../../components/VerderLezen.astro';
 
 export const getStaticPaths = taalPaden;
 const { taal } = Astro.props;
@@ -595,6 +596,8 @@ const vragen = [1, 2, 7, 3, 4, 5, 6].map((i) => ({ vraag: t(taal, `jv.v${i}`), a
       </div>
     </div>
   </section>
+
+  <VerderLezen taal={taal} naar={['presentatie-java-2027', 'wat-is-gamelan', 'gamelancursus']} />
 </Base>
 
 <script>

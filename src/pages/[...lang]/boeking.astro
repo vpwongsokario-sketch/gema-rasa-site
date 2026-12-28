@@ -27,6 +27,7 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import { contact } from '../../data/content.js';
 import { catName, filters } from '../../data/programmas.js';
+import VerderLezen from '../../components/VerderLezen.astro';
 // Uit dezelfde bron als de menukaart, zodat de keuzelijst hier precies de
 // programma's bevat die daar op de kaarten staan -- en met dezelfde korte
 // namen, want daarop zoekt het script hieronder de aangeklikte keuze op.
@@ -243,6 +244,8 @@ const telefoonSchoon = contact.telefoon.replace(/[^+0-9]/g, '');
       </div>
     </div>
   </section>
+
+  <VerderLezen taal={taal} naar={['de-gamelan-groep', 'de-dansgroep', 'gema-wayang']} />
 </Base>
 
 <script>

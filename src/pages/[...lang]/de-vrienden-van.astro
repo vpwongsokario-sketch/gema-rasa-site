@@ -6,6 +6,7 @@ const paginaSeo = await getPaginaSeo('de-vrienden-van');
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import { getVrienden , getPaginaSeo} from '../../lib/sanity.ts';
+import VerderLezen from '../../components/VerderLezen.astro';
 const vrienden = await getVrienden();
 ---
 <Base taal={taal} seo={paginaSeo} description={t(taal, "vr.intro")} title={`${t(taal, "vr.titel")} — Stichting Gema Rasa`}>
@@ -44,4 +45,6 @@ const vrienden = await getVrienden();
       <a class="btn" href={pad(taal, "/contact")}>{t(taal, "vr.ctaKnop")}</a>
     </div>
   </section>
+
+  <VerderLezen taal={taal} naar={['steun', 'leden', 'de-stichting']} />
 </Base>

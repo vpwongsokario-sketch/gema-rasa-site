@@ -18,6 +18,7 @@ export const getStaticPaths = taalPaden;
 const { taal } = Astro.props;
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
+import VerderLezen from '../../components/VerderLezen.astro';
 
 const omschrijving =
   'Hoe kwam jouw familie in Suriname terecht? Voor een nieuw boek zoeken we verhalen over hoe Javanen werden overgehaald om naar Suriname te gaan. Deel jouw verhaal.';
@@ -136,6 +137,8 @@ const omschrijving =
       </div>
     </div>
   </section>
+
+  <VerderLezen taal={taal} naar={['haagse-onzichtbare-verhalen', 'suwara-jawa', 'surinaams-javaans']} />
 </Base>
 
 <style>

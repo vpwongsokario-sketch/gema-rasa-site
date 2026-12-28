@@ -15,6 +15,7 @@
 import { talen, t, pad } from '../../../i18n/index.ts';
 import Base from '../../../layouts/Base.astro';
 import { portretten, naarSeconden } from '../../../data/onzichtbare-verhalen.js';
+import VerderLezen from '../../../components/VerderLezen.astro';
 
 export function getStaticPaths() {
   return talen.flatMap((taal) =>
@@ -127,6 +128,8 @@ const omschrijving = `${portret.samenvatting} ${portret.naam} in Onzichtbare Ver
       <a class="btn gold" href={projectPad}>{t(taal, 'ov.alleZes')}</a>
     </div>
   </section>
+
+  <VerderLezen taal={taal} naar={['haagse-onzichtbare-verhalen', 'surinaams-javaans', 'verhalen-gezocht']} />
 </Base>
 
 <style>

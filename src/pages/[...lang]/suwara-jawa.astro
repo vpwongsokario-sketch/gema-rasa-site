@@ -6,6 +6,7 @@ const paginaSeo = await getPaginaSeo('suwara-jawa');
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import { getMagazines , getPaginaSeo, getMagazineVerhalen} from '../../lib/sanity.ts';
+import VerderLezen from '../../components/VerderLezen.astro';
 
 const edities = await getMagazines(taal);
 const verhalen = await getMagazineVerhalen(3);
@@ -161,6 +162,8 @@ const eenStad = (punten: Array<{ city?: string }>) =>
       </button>
     </div>
   </section>
+
+  <VerderLezen taal={taal} naar={['javaanse-verhalen', 'surinaams-javaans', 'verhalen-gezocht']} />
 </Base>
 
 <script>

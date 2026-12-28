@@ -6,6 +6,7 @@ import { getPaginaSeo, cdnBeeld } from '../../lib/sanity.ts';
 import { getWinkelProducten, euro } from '../../lib/winkel.ts';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
+import VerderLezen from '../../components/VerderLezen.astro';
 
 const paginaSeo = await getPaginaSeo('shop');
 
@@ -85,6 +86,8 @@ const WINKEL = 'https://winkel.stichtinggemarasa.com';
       </div>
     </div>
   </section>
+
+  <VerderLezen taal={taal} naar={['javaanse-kalender', 'weton', 'steun']} />
 </Base>
 
 <style>

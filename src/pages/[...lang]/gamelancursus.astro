@@ -18,6 +18,7 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import { taalPaden, t, pad } from '../../i18n/index.ts';
+import VerderLezen from '../../components/VerderLezen.astro';
 
 export const getStaticPaths = taalPaden;
 const { taal } = Astro.props;
@@ -183,6 +184,8 @@ const schema = {
       </p>
     </div>
   </section>
+
+  <VerderLezen taal={taal} naar={['leden', 'wat-is-gamelan', 'agenda']} />
 </Base>
 
 <style>

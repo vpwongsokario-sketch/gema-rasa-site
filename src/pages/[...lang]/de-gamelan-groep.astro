@@ -6,6 +6,7 @@ const paginaSeo = await getPaginaSeo('de-gamelan-groep');
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import { getLeden , getPaginaSeo} from '../../lib/sanity.ts';
+import VerderLezen from '../../components/VerderLezen.astro';
 const { gamelan, ensembles } = await getLeden(taal);
 
 const initialen = (naam = '') =>
@@ -122,6 +123,8 @@ const alleMusici = gamelan;
       <a class="btn" href={pad(taal, "/menukaart")}>{t(taal, "gg.ctaKnop")}</a>
     </div>
   </section>
+
+  <VerderLezen taal={taal} naar={['gamelancursus', 'leden', 'boeking']} />
 </Base>
 
 <style>
