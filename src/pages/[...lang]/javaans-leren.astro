@@ -8,12 +8,12 @@
   terwijl Cara Jawa gewoon bestaat en werkt.
 
   De cijfers komen uit data.json van dictionary.carajawa.nl zelf, opgehaald
-  op 27 oktober 2026: 889 woorden, negen niveaus, 887 opnames, en tien
+  op 29 december 2026: 1.273 woorden, dertien niveaus, 887 opnames, en tien
   woorden met een krama-vorm erbij. Verandert de app, dan kloppen deze
   getallen niet meer -- bij het bijwerken opnieuw ophalen en niet gokken.
 
   Over Surinaams-Javaans staat hier bewust wat er wél klopt: Cara Jawa leert
-  het Javaans van Java, en in de 889 woorden komt Suriname niet voor. Dat
+  het Javaans van Java, en in de 1.273 woorden komt Suriname niet voor. Dat
   verzwijgen zou iemand met Surinaams-Javaanse wortels op het verkeerde been
   zetten, en juist die mensen zoeken hierop.
 
@@ -53,6 +53,10 @@ const niveaus = [
   { nr: 7, naam: 'Werk & maatschappij',        woorden: 100 },
   { nr: 8, naam: 'Natuur & omgeving',          woorden: 94 },
   { nr: 9, naam: 'Grammatica & spreekwoorden', woorden: 96 },
+  { nr: 10, naam: 'Dagelijks leven in detail',  woorden: 96 },
+  { nr: 11, naam: 'Dorp, landbouw & ambacht',   woorden: 96 },
+  { nr: 12, naam: 'Lichaam & gezondheid',       woorden: 94 },
+  { nr: 13, naam: 'Mensen & gedrag',            woorden: 98 },
 ];
 
 /* De tien woorden in Cara Jawa die een krama-vorm meekrijgen. */
@@ -68,7 +72,7 @@ const beleefd = [
 const vragen = [
   {
     v: 'Waar kun je Javaans leren in Nederland?',
-    a: 'Stichting Gema Rasa heeft Cara Jawa, een Javaans woordenboek met lessen dat je in je browser opent op dictionary.carajawa.nl. Er staan 889 woorden in, verdeeld over negen niveaus van elk tien lessen, met opnames van een Javaanse taaldocent.',
+    a: 'Stichting Gema Rasa heeft Cara Jawa, een Javaans woordenboek met lessen dat je in je browser opent op dictionary.carajawa.nl. Er staan 1.273 woorden in, verdeeld over dertien niveaus van elk tien lessen, met opnames van een Javaanse taaldocent.',
   },
   {
     v: 'Wat kost Cara Jawa?',
@@ -84,7 +88,7 @@ const vragen = [
   },
   {
     v: 'Kan ik horen hoe de woorden klinken?',
-    a: 'Ja. Bij 887 van de 889 woorden zit een opname, ingesproken door onze eigen taaldocent Mas Jadmiko. Dat is geen computerstem: die legde de klemtoon verkeerd en maakte van een Javaanse klank een Nederlandse.',
+    a: 'Ja. Bij 887 woorden zit een opname, ingesproken door onze eigen taaldocent Mas Jadmiko. Dat is geen computerstem: die legde de klemtoon verkeerd en maakte van een Javaanse klank een Nederlandse.',
   },
   {
     v: 'Wat is het verschil tussen ngoko en krama?',
@@ -102,8 +106,8 @@ const vragen = [
 ---
 <Base
   taal={taal}
-  title="Javaans leren — woordenboek met uitspraak en lessen | Stichting Gema Rasa"
-  description="Javaans leren, woord voor woord. Cara Jawa heeft 889 Javaanse woorden in negen niveaus, met opnames van een Javaanse taaldocent, flashcards en een quiz. In je browser, zonder installeren."
+  title="Javaans leren: 1.273 woorden met uitspraak | Stichting Gema Rasa"
+  description="Javaans leren, woord voor woord. Cara Jawa: 1.273 woorden in 130 lessen, ingesproken door een Javaanse taaldocent. In je browser, zonder installeren."
 >
   <PageHero
     sleutel="javaans-leren"
@@ -138,13 +142,13 @@ const vragen = [
     <div class="wrap">
       <div class="section-head">
         <span class="kicker">De opbouw</span>
-        <h2>Negen niveaus, tien woorden per les</h2>
+        <h2>Dertien niveaus, tien woorden per les</h2>
       </div>
       <div class="prose">
         <p>
           Elk niveau heeft tien lessen en elke les tien woorden. Je begint bij begroetingen,
           getallen en familie, en eindigt bij grammatica en spreekwoorden. Op dit moment staan er
-          <strong>889 woorden</strong> in, en elke maand komen er bij.
+          <strong>1.273 woorden</strong> in, en elke maand komen er bij.
         </p>
       </div>
       <div class="tabelwrap">
@@ -159,7 +163,7 @@ const vragen = [
       </div>
       <div class="prose">
         <p>
-          Bij <strong>887 van de 889 woorden</strong> zit een opname. Die zijn ingesproken door
+          Bij <strong>887 woorden</strong> zit een opname. Die zijn ingesproken door
           onze eigen taaldocent Mas Jadmiko, niveau voor niveau, en daarna woord voor woord
           uitgeknipt en nagelopen. Daarvoor stond er een computerstem, en die legde de klemtoon
           net verkeerd en maakte van een Javaanse klank een Nederlandse.
