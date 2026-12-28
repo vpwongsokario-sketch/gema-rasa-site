@@ -1,0 +1,181 @@
+---
+/*
+  De aankondiging van Gema Wayang op de voorpagina.
+
+  Eerst stond hier de gewone strook <Aankondiging>: een regel tekst in het
+  groen van de stichting. Daar liep je langs. Dit blok heeft een foto van het
+  schaduwspel, groot genoeg om te zien wat het is voordat je iets leest, en
+  de datum en prijzen staan er los bij zodat je niet hoeft te zoeken.
+
+  In het groen en goud van de stichting, net als de pagina zelf en de
+  kaartverkoop in de winkel. Het kawung-patroon is hetzelfde als op de pagina.
+
+  Dezelfde twee sloten als de andere aankondigingen: bij het bouwen
+  weggelaten als de middag voorbij is, en een scriptje haalt hem alsnog weg
+  als er een oude build op Cloudflare staat.
+*/
+interface Props {
+  kicker: string;
+  titel: string;
+  motto: string;
+  tekst: string;
+  datum: string;
+  tijd: string;
+  plaats: string;
+  prijs: string;
+  knopLabel: string;
+  knopUrl: string;
+  fotoAlt: string;
+  /** Tot wanneer hij te zien is, als ISO-tijd met zone. */
+  tot: string;
+}
+const { kicker, titel, motto, tekst, datum, tijd, plaats, prijs, knopLabel, knopUrl, fotoAlt, tot } = Astro.props;
+const voorbij = Number.isFinite(Date.parse(tot)) && Date.now() > Date.parse(tot);
+---
+{!voorbij && (
+  <aside class="gwaank" data-tot={tot}>
+    <div class="wrap gwaank-binnen">
+      {/* De hele foto is een link: wie op het beeld tikt, wil erheen. */}
+      <a class="gwaank-foto" href={knopUrl} tabindex="-1" aria-hidden="true">
+        <img
+          src="/assets/gema-wayang-scherm.jpg"
+          alt={fotoAlt}
+          loading="lazy"
+          decoding="async"
+          width="1600"
+          height="1066"
+        />
+      </a>
+      <div class="gwaank-tekst">
+        <span class="gwaank-kicker">{kicker}</span>
+        <h2 class="gwaank-titel">{titel}</h2>
+        <p class="gwaank-motto">{motto}</p>
+        <p class="gwaank-body">{tekst}</p>
+        <ul class="gwaank-feiten">
+          <li>{datum}</li>
+          <li>{tijd}</li>
+          <li>{plaats}</li>
+        </ul>
+        <div class="gwaank-onder">
+          <a class="gwaank-knop" href={knopUrl}>{knopLabel}</a>
+          <span class="gwaank-prijs">{prijs}</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+)}
+
+<script>
+  /* Het tweede slot: weghalen als de middag voorbij is. */
+  for (const el of document.querySelectorAll<HTMLElement>('.gwaank[data-tot]')) {
+    const tot = Date.parse(el.dataset.tot || '');
+    if (Number.isFinite(tot) && Date.now() > tot) el.remove();
+  }
+</script>
+
+<style>
+  .gwaank {
+    --groen: #09351F;
+    --goud: #EFC83E;
+    --creme: #F4F3E8;
+    background-color: var(--groen);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23efc83e' stroke-width='1.1' opacity='.16'%3E%3Cellipse cx='32' cy='19' rx='11.5' ry='7'/%3E%3Cellipse cx='32' cy='45' rx='11.5' ry='7'/%3E%3Cellipse cx='19' cy='32' rx='7' ry='11.5'/%3E%3Cellipse cx='45' cy='32' rx='7' ry='11.5'/%3E%3Cellipse cx='0' cy='0' rx='11.5' ry='7'/%3E%3Cellipse cx='64' cy='0' rx='11.5' ry='7'/%3E%3Cellipse cx='0' cy='64' rx='11.5' ry='7'/%3E%3Cellipse cx='64' cy='64' rx='11.5' ry='7'/%3E%3C/g%3E%3C/svg%3E");
+    color: var(--creme);
+    padding: 48px 0;
+    border-bottom: 4px solid var(--goud);
+  }
+  .gwaank-binnen {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 40px;
+  }
+  .gwaank-foto {
+    flex: 1 1 420px;
+    min-width: 0;
+    display: block;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 0 0 3px var(--goud);
+  }
+  .gwaank-foto img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+  .gwaank-tekst { flex: 1 1 380px; min-width: 0; }
+  .gwaank-kicker {
+    display: block;
+    font-size: 12px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--goud);
+    margin-bottom: 10px;
+  }
+  .gwaank-titel {
+    margin: 0;
+    font-size: clamp(42px, 6.5vw, 68px);
+    line-height: 1;
+    letter-spacing: -.02em;
+    color: var(--creme);
+  }
+  .gwaank-motto {
+    margin: 10px 0 0;
+    font-size: clamp(19px, 2.4vw, 24px);
+    font-weight: 600;
+    color: var(--goud);
+  }
+  .gwaank-body {
+    margin: 14px 0 0;
+    max-width: 46ch;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--creme);
+    opacity: .92;
+  }
+  .gwaank-feiten {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+  }
+  .gwaank-feiten li {
+    border: 1px solid rgba(239, 200, 62, .5);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 15px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  .gwaank-onder {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
+    margin-top: 24px;
+  }
+  .gwaank-knop {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    padding: 0 28px;
+    border-radius: 999px;
+    background: var(--goud);
+    color: var(--groen);
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+  }
+  .gwaank-knop:hover { background: #F6D862; color: var(--groen); }
+  .gwaank-prijs { font-size: 15px; color: var(--goud); }
+
+  @media (max-width: 760px) {
+    .gwaank { padding: 32px 0; }
+    .gwaank-binnen { gap: 24px; }
+  }
+</style>

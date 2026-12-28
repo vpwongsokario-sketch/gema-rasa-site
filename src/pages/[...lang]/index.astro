@@ -6,6 +6,7 @@ import Base from '../../layouts/Base.astro';
 import Vragen from '../../components/Vragen.astro';
 import Aankondiging from '../../components/Aankondiging.astro';
 import AankondigingBatik from '../../components/AankondigingBatik.astro';
+import AankondigingWayang from '../../components/AankondigingWayang.astro';
 import { getHomepage, getNieuws, getAgenda, getGalerij, getInitiatieven, getAanbod } from '../../lib/sanity.ts';
 import { portretten } from '../../data/onzichtbare-verhalen.js';
 
@@ -62,16 +63,22 @@ const [voorAccent, naAccent] = hero.titelAccent && hero.titel.includes(hero.tite
   {/*
     GEMA WAYANG -- 27 februari 2027, Museum Sophiahof.
 
-    Staat boven Gema Batik omdat het twee weken eerder is. De gewone strook
-    in het groen van de stichting, want de pagina zelf is ook in dat groen.
+    Staat boven Gema Batik omdat het twee weken eerder is. Een eigen blok met
+    een foto van het schaduwspel: de gewone strook tekst zag je over het hoofd.
     Tot de middag voorbij is (16:30 CET), daarna haalt het blok zichzelf weg.
   */}
-  <Aankondiging
+  <AankondigingWayang
     kicker={t(taal, 'wayang.kicker')}
     titel={t(taal, 'wayang.titel')}
+    motto={t(taal, 'wayang.motto')}
     tekst={t(taal, 'wayang.tekst')}
+    datum={t(taal, 'wayang.datum')}
+    tijd={t(taal, 'wayang.tijd')}
+    plaats={t(taal, 'wayang.plaats')}
+    prijs={t(taal, 'wayang.prijs')}
     knopLabel={t(taal, 'wayang.knop')}
     knopUrl={pad(taal, '/gema-wayang')}
+    fotoAlt={t(taal, 'wayang.fotoAlt')}
     tot="2027-02-27T15:30:00Z"
   />
 
