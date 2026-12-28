@@ -21,6 +21,21 @@
     aangekondigd.
 
   Schrijfwijze: altijd "Surinaams-Javaans", nooit "Javaans-Surinaams".
+
+  Sinds 29 december 2026 echt in het Engels en Indonesisch. Daarvoor stond
+  hier Nederlands op alle drie de taalpaden. Search Console liet over
+  27 september - 26 december zien dat "javanese surinamese" ons 373 keer
+  liet zien zonder één klik, en "surinaams javaans" 279 keer. De Engelse
+  pagina bestond wel, maar stond vol Nederlands.
+
+  Over de Engelse term: in het Engels wordt zowel "Surinamese Javanese" als
+  "Javanese Surinamese" geschreven; Wikipedia gebruikt het tweede. Wij
+  houden "Surinamese Javanese" aan, dezelfde volgorde als het Nederlands,
+  en noemen de andere schrijfwijze één keer in de tekst zodat wie zo zoekt
+  ons ook vindt.
+
+  Let op bij het instellen van een paginakop in het CMS: die geldt voor alle
+  drie de talen tegelijk.
 */
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
@@ -30,82 +45,354 @@ import { taalPaden, pad } from '../../i18n/index.ts';
 export const getStaticPaths = taalPaden;
 const { taal } = Astro.props;
 
-/* De drie etappes. Jaartallen nagekeken; zie de bronnen onderaan de pagina. */
-const etappes = [
+const MENSEN = 'https://echosvanjava.com/mensen';
+
+/*
+  De drie etappes en de bronnen. Jaartallen nagekeken; de bronnenlijst staat
+  onderaan de pagina en is in elke taal dezelfde -- het zijn Nederlandstalige
+  bronnen, en daar valt niets aan te vertalen zonder ze onvindbaar te maken.
+*/
+const BRONNEN = [
   {
-    jaar: '1890',
-    kop: 'Van Java naar Suriname',
-    tekst:
-      'Op 21 mei 1890 vertrekt uit Batavia een schip met 94 Javaanse contractarbeiders. Op 9 augustus komen ze aan in Paramaribo, en gaan ze aan het werk op plantage Mariënburg.',
+    url: 'https://nl.wikipedia.org/wiki/Javaanse_Surinamers',
+    titel: 'Javaanse Surinamers',
+    waar: 'Wikipedia',
   },
   {
-    jaar: '1890–1939',
-    kop: 'Bijna 33.000 mensen',
-    tekst:
-      'In bijna vijftig jaar worden er zo’n 33.000 Javanen naar Suriname gebracht. Ze komen met een contract, met de belofte van terugkeer. De meesten keren nooit terug.',
+    url: 'https://nl.wikipedia.org/wiki/Geschiedenis_van_de_Surinamers_in_Nederland',
+    titel: 'Geschiedenis van de Surinamers in Nederland',
+    waar: 'Wikipedia',
   },
   {
-    jaar: '1975',
-    kop: 'Van Suriname naar Nederland',
-    tekst:
-      'Rond de onafhankelijkheid van Suriname vertrekken naar schatting 20.000 tot 22.000 Javaanse Surinamers naar Nederland. Vandaag wonen er naar schatting zo’n 25.000 mensen met Surinaams-Javaanse wortels.',
+    url: 'https://www.hindorama.com/de-emigratie-van-javanen-van-indonesie-naar-suriname-chan-e-s-choenni/',
+    titel: 'Chan E.S. Choenni, De emigratie van Javanen van Ind(ones)ië naar Suriname',
+    waar: 'Hindorama',
+  },
+  {
+    url: 'https://werkgroepcaraibischeletteren.nl/beeldvorming-en-feiten-over-de-contractarbeid-van-javanen-in-suriname/',
+    titel: 'Beeldvorming en feiten over de contractarbeid van Javanen in Suriname',
+    waar: 'Werkgroep Caraïbische Letteren',
+  },
+  {
+    url: 'https://www.dbnl.org/tekst/_gid001199001_01/_gid001199001_01_0147.php',
+    titel: 'G.D. van Wengen, 1890–1990: honderd jaar Javanen in Suriname',
+    waar: 'De Gids, via DBNL',
   },
 ];
 
-const vragen = [
-  {
-    v: 'Wat is Surinaams-Javaans?',
-    a: 'Surinaams-Javaans is de cultuur en de taal van de Javaanse gemeenschap in Suriname en, sinds de jaren zeventig, in Nederland. Het gaat terug op de Javaanse contractarbeiders die vanaf 1890 naar Suriname werden gebracht, en het heeft zich daarna meer dan honderddertig jaar apart ontwikkeld.',
+const INHOUD = {
+  nl: {
+    titel: 'Surinaams-Javaans — van Java naar Suriname naar Nederland | Stichting Gema Rasa',
+    omschrijving:
+      'De Surinaams-Javaanse gemeenschap: hoe Javaanse contractarbeiders vanaf 1890 naar Suriname kwamen, hoe hun nazaten naar Nederland trokken, en wat er onderweg veranderde aan de taal en de cultuur.',
+    eyebrow: 'Java · Suriname · Nederland',
+    kop: 'Surinaams-Javaans',
+    heroTekst:
+      'Een cultuur die twee keer verhuisde en allebei de keren veranderde — en die nog steeds van ons is.',
+
+    lead:
+      'Surinaams-Javaans is wat er gebeurde toen Javaanse cultuur twee keer een oceaan overstak. Eerst van Java naar Suriname, vanaf 1890. Daarna van Suriname naar Nederland, rond 1975. Op allebei de reizen veranderde er iets — aan de taal, aan het eten, aan de muziek — en wat overbleef is niet het Javaans van Java en ook niet iets anders. Het is van ons.',
+    intro2:
+      'Stichting Gema Rasa komt uit die gemeenschap. Dit is niet een onderwerp waar we onderzoek naar doen; het is waar onze leden vandaan komen.',
+
+    reisKicker: 'De reis',
+    reisKop: 'Twee oversteken',
+    etappes: [
+      {
+        jaar: '1890',
+        kop: 'Van Java naar Suriname',
+        tekst:
+          'Op 21 mei 1890 vertrekt uit Batavia een schip met 94 Javaanse contractarbeiders. Op 9 augustus komen ze aan in Paramaribo, en gaan ze aan het werk op plantage Mariënburg.',
+      },
+      {
+        jaar: '1890–1939',
+        kop: 'Bijna 33.000 mensen',
+        tekst:
+          'In bijna vijftig jaar worden er zo’n 33.000 Javanen naar Suriname gebracht. Ze komen met een contract, met de belofte van terugkeer. De meesten keren nooit terug.',
+      },
+      {
+        jaar: '1975',
+        kop: 'Van Suriname naar Nederland',
+        tekst:
+          'Rond de onafhankelijkheid van Suriname vertrekken naar schatting 20.000 tot 22.000 Javaanse Surinamers naar Nederland. Vandaag wonen er naar schatting zo’n 25.000 mensen met Surinaams-Javaanse wortels.',
+      },
+    ],
+    etappeNoot:
+      'De getallen hierboven zijn schattingen waar bronnen het grotendeels over eens zijn. Over de naam van het eerste schip zijn ze dat niet, dus die staat er niet bij. Onderaan deze pagina staan de bronnen.',
+
+    taalKicker: 'De taal',
+    taalKop: 'Wat er onderweg veranderde',
+    taal1:
+      'Surinaams-Javaans komt uit het Javaans van Midden-Java, maar het is daar meer dan honderddertig jaar van weg geweest. Het nam woorden op uit het Nederlands en uit het Sranantongo, en woordenschat en grammatica liepen uiteen. Wie met Surinaams-Javaans is opgegroeid en Javaans uit Indonesië hoort, herkent veel — maar niet alles.',
+    taal2:
+      'In Nederland staat de taal onder druk. Jongere generaties spreken haar minder vloeiend dan hun ouders en grootouders. Het is een taal geworden die je hoort en begrijpt, maar steeds minder zelf spreekt.',
+    taal3:
+      'Daar doen we iets aan: met <a href="%LEREN%">Cara Jawa</a> kun je Javaans leren, woord voor woord. Dat is het Javaans van Java — wat er precies anders is aan het Surinaams-Javaans staat op die pagina uitgelegd.',
+
+    doenKicker: 'Wat wij doen',
+    doenKop: 'De verhalen vastleggen nu het nog kan',
+    doen1:
+      'De generatie die de overtocht nog uit de eerste hand kent, wordt kleiner. In <a href="%VERHALEN%">Onzichtbare Verhalen</a> leggen we portretten vast van mensen met Javaanse roots: over identiteit, erbij horen, en wat je meedraagt zonder dat anderen het zien.',
+    doen2:
+      'Daarnaast houden we de cultuur levend door haar te blijven doen. Het gamelanorkest <a href="%GAMELAN%">Jiwa Manunggal</a> en dansgroep <a href="%DANS%">Beksa Laras Ati</a> treden op, het tijdschrift <a href="%MAGAZINE%">Suwara Jawa</a> publiceert wat de gemeenschap zelf schrijft, en één keer per jaar komt alles samen op <a href="%ECHOS%">Echo’s van Java</a>.',
+    doen3:
+      'En omdat veel van dat talent verspreid zit en elkaar niet kent, houden we een open overzicht bij van <a href="%MENSEN%" rel="noopener" target="_blank">Javaanse makers, docenten en ambachtslieden</a> — van Yogyakarta tot Amsterdam. Werk je zelf in de Javaanse cultuur, dan kun je je daar aanmelden.',
+    knopMeedoen: 'Doe mee',
+    knopStichting: 'Over de stichting',
+
+    vragenKicker: 'Veelgestelde vragen',
+    vragenKop: 'Over Surinaams-Javaans',
+    vragen: [
+      {
+        v: 'Wat is Surinaams-Javaans?',
+        a: 'Surinaams-Javaans is de cultuur en de taal van de Javaanse gemeenschap in Suriname en, sinds de jaren zeventig, in Nederland. Het gaat terug op de Javaanse contractarbeiders die vanaf 1890 naar Suriname werden gebracht, en het heeft zich daarna meer dan honderddertig jaar apart ontwikkeld.',
+      },
+      {
+        v: 'Wanneer kwamen de Javanen naar Suriname?',
+        a: 'De eerste groep van 94 contractarbeiders vertrok op 21 mei 1890 uit Batavia en kwam op 9 augustus 1890 aan in Paramaribo. De werving ging door tot 1939; in totaal zijn er ongeveer 33.000 mensen naar Suriname gebracht.',
+      },
+      {
+        v: 'Is Surinaams-Javaans hetzelfde als het Javaans van Java?',
+        a: 'Nee. Het komt daarvandaan, maar het heeft woorden opgenomen uit het Nederlands en het Sranantongo, en de woordenschat en grammatica wijken af van het Javaans dat in Indonesië wordt gesproken. Wie met Surinaams-Javaans is opgegroeid herkent veel van het Javaans van Java, maar niet alles.',
+      },
+      {
+        v: 'Hoeveel Javaanse Surinamers wonen er in Nederland?',
+        a: 'Daar bestaat geen precies cijfer van. Rond de onafhankelijkheid van Suriname in 1975 vertrokken naar schatting 20.000 tot 22.000 mensen naar Nederland; schattingen van het aantal mensen met Surinaams-Javaanse wortels in Nederland vandaag komen uit rond de 25.000.',
+      },
+      {
+        v: 'Wordt Surinaams-Javaans nog gesproken?',
+        a: 'Ja, maar het staat onder druk. In Nederland spreken jongere generaties het minder vloeiend dan hun ouders en grootouders; het is een thuistaal geworden die je hoort maar steeds minder zelf spreekt.',
+      },
+      {
+        v: 'Waar kan ik Surinaams-Javaanse cultuur meemaken in Nederland?',
+        a: 'Stichting Gema Rasa houdt deze cultuur levend met een gamelanorkest, een dansgroep, een tijdschrift, cursussen en het festival Echo’s van Java. Je bent welkom om te komen kijken of mee te doen.',
+      },
+    ],
+
+    bronnenKop: 'Bronnen',
+    bronnenTekst:
+      'De jaartallen en aantallen op deze pagina zijn nagekeken bij meerdere bronnen. Waar die van elkaar verschillen staat er een schatting of een marge.',
+    bronnenTaal: '',
   },
-  {
-    v: 'Wanneer kwamen de Javanen naar Suriname?',
-    a: 'De eerste groep van 94 contractarbeiders vertrok op 21 mei 1890 uit Batavia en kwam op 9 augustus 1890 aan in Paramaribo. De werving ging door tot 1939; in totaal zijn er ongeveer 33.000 mensen naar Suriname gebracht.',
+
+  en: {
+    titel: 'Surinamese Javanese: from Java to Suriname to the Netherlands | Stichting Gema Rasa',
+    omschrijving:
+      'The Surinamese Javanese community: how Javanese indentured labourers were brought to Suriname from 1890, how their descendants moved on to the Netherlands, and what changed to the language and the culture along the way.',
+    eyebrow: 'Java · Suriname · the Netherlands',
+    kop: 'Surinamese Javanese',
+    heroTekst:
+      'A culture that moved twice and changed both times — and that is still ours.',
+
+    lead:
+      'Surinamese Javanese — also written Javanese Surinamese — is what happened when Javanese culture crossed an ocean twice. First from Java to Suriname, from 1890 onwards. Then from Suriname to the Netherlands, around 1975. Both crossings changed something: the language, the food, the music. What came through is not the Javanese of Java, and not something else either. It is ours.',
+    intro2:
+      'Stichting Gema Rasa comes out of that community. This is not a subject we research; it is where our members are from.',
+
+    reisKicker: 'The journey',
+    reisKop: 'Two crossings',
+    etappes: [
+      {
+        jaar: '1890',
+        kop: 'From Java to Suriname',
+        tekst:
+          'On 21 May 1890 a ship leaves Batavia carrying 94 Javanese indentured labourers. They reach Paramaribo on 9 August and start work on the Mariënburg plantation.',
+      },
+      {
+        jaar: '1890–1939',
+        kop: 'Almost 33,000 people',
+        tekst:
+          'In not quite fifty years some 33,000 Javanese are brought to Suriname. They come under contract, promised a passage home. Most never go back.',
+      },
+      {
+        jaar: '1975',
+        kop: 'From Suriname to the Netherlands',
+        tekst:
+          'Around Suriname’s independence an estimated 20,000 to 22,000 Javanese Surinamese leave for the Netherlands. Today an estimated 25,000 people in the Netherlands have Surinamese Javanese roots.',
+      },
+    ],
+    etappeNoot:
+      'The figures above are estimates that the sources largely agree on. They do not agree on the name of the first ship, so it is not given here. The sources are listed at the foot of this page.',
+
+    taalKicker: 'The language',
+    taalKop: 'What changed along the way',
+    taal1:
+      'Surinamese Javanese comes from the Javanese of Central Java, but it has been away from it for more than a hundred and thirty years. It took in words from Dutch and from Sranantongo, and its vocabulary and grammar drifted. Someone who grew up with Surinamese Javanese and hears Javanese from Indonesia recognises a great deal — but not everything.',
+    taal2:
+      'In the Netherlands the language is under pressure. Younger generations speak it less fluently than their parents and grandparents. It has become a language you hear and understand, but speak less and less yourself.',
+    taal3:
+      'We are doing something about that: with <a href="%LEREN%">Cara Jawa</a> you can learn Javanese, word by word. That is the Javanese of Java — what exactly differs in Surinamese Javanese is explained on that page. The lessons are in Dutch.',
+
+    doenKicker: 'What we do',
+    doenKop: 'Recording the stories while we still can',
+    doen1:
+      'The generation that knows the crossing at first hand is getting smaller. In <a href="%VERHALEN%">Onzichtbare Verhalen</a> (Invisible Stories) we record portraits of people with Javanese roots: on identity, belonging, and what you carry that others cannot see.',
+    doen2:
+      'Beyond that we keep the culture alive by going on doing it. The gamelan orchestra <a href="%GAMELAN%">Jiwa Manunggal</a> and the dance group <a href="%DANS%">Beksa Laras Ati</a> perform, the magazine <a href="%MAGAZINE%">Suwara Jawa</a> publishes what the community writes itself, and once a year it all comes together at <a href="%ECHOS%">Echo’s van Java</a>.',
+    doen3:
+      'And because much of that talent is scattered and does not know one another, we keep an open directory of <a href="%MENSEN%" rel="noopener" target="_blank">Javanese makers, teachers and craftspeople</a> — from Yogyakarta to Amsterdam. If you work in Javanese culture yourself, you can add your name there.',
+    knopMeedoen: 'Join us',
+    knopStichting: 'About the foundation',
+
+    vragenKicker: 'Frequently asked questions',
+    vragenKop: 'About Surinamese Javanese',
+    vragen: [
+      {
+        v: 'What is Surinamese Javanese?',
+        a: 'Surinamese Javanese is the culture and the language of the Javanese community in Suriname and, since the 1970s, in the Netherlands. It goes back to the Javanese indentured labourers brought to Suriname from 1890 onwards, and it has developed on its own for more than a hundred and thirty years since. It is also written Javanese Surinamese.',
+      },
+      {
+        v: 'When did the Javanese come to Suriname?',
+        a: 'The first group of 94 indentured labourers left Batavia on 21 May 1890 and reached Paramaribo on 9 August 1890. Recruitment continued until 1939; in all, some 33,000 people were brought to Suriname.',
+      },
+      {
+        v: 'Is Surinamese Javanese the same as the Javanese of Java?',
+        a: 'No. It comes from there, but it has taken in words from Dutch and Sranantongo, and its vocabulary and grammar differ from the Javanese spoken in Indonesia. Someone who grew up with Surinamese Javanese recognises much of the Javanese of Java, but not all of it.',
+      },
+      {
+        v: 'How many Javanese Surinamese live in the Netherlands?',
+        a: 'There is no exact figure. Around Suriname’s independence in 1975 an estimated 20,000 to 22,000 people left for the Netherlands; estimates of the number of people with Surinamese Javanese roots in the Netherlands today come out at around 25,000.',
+      },
+      {
+        v: 'Is Surinamese Javanese still spoken?',
+        a: 'Yes, but it is under pressure. In the Netherlands younger generations speak it less fluently than their parents and grandparents; it has become a home language you hear but speak less and less yourself.',
+      },
+      {
+        v: 'Where can I experience Surinamese Javanese culture in the Netherlands?',
+        a: 'Stichting Gema Rasa keeps this culture alive with a gamelan orchestra, a dance group, a magazine, courses and the festival Echo’s van Java. You are welcome to come and watch, or to join in.',
+      },
+    ],
+
+    bronnenKop: 'Sources',
+    bronnenTekst:
+      'The dates and figures on this page have been checked against several sources. Where those differ, an estimate or a range is given.',
+    bronnenTaal: 'The sources are in Dutch.',
   },
-  {
-    v: 'Is Surinaams-Javaans hetzelfde als het Javaans van Java?',
-    a: 'Nee. Het komt daarvandaan, maar het heeft woorden opgenomen uit het Nederlands en het Sranantongo, en de woordenschat en grammatica wijken af van het Javaans dat in Indonesië wordt gesproken. Wie met Surinaams-Javaans is opgegroeid herkent veel van het Javaans van Java, maar niet alles.',
+
+  id: {
+    titel: 'Jawa Suriname: dari Jawa ke Suriname ke Belanda | Stichting Gema Rasa',
+    omschrijving:
+      'Masyarakat Jawa Suriname: bagaimana buruh kontrak Jawa dibawa ke Suriname sejak 1890, bagaimana keturunan mereka pindah ke Belanda, dan apa yang berubah pada bahasa dan budayanya di perjalanan.',
+    eyebrow: 'Jawa · Suriname · Belanda',
+    kop: 'Jawa Suriname',
+    heroTekst:
+      'Budaya yang dua kali pindah dan dua kali berubah — dan yang sampai kini tetap milik kami.',
+
+    lead:
+      'Jawa Suriname adalah apa yang terjadi ketika budaya Jawa dua kali menyeberangi samudra. Pertama dari Jawa ke Suriname, sejak 1890. Lalu dari Suriname ke Belanda, sekitar 1975. Kedua penyeberangan itu mengubah sesuatu — bahasanya, makanannya, musiknya — dan yang tersisa bukan bahasa Jawa dari Jawa, dan bukan pula sesuatu yang lain. Itu milik kami.',
+    intro2:
+      'Stichting Gema Rasa berasal dari masyarakat itu. Ini bukan topik yang kami teliti; ini asal-usul anggota kami.',
+
+    reisKicker: 'Perjalanan',
+    reisKop: 'Dua penyeberangan',
+    etappes: [
+      {
+        jaar: '1890',
+        kop: 'Dari Jawa ke Suriname',
+        tekst:
+          'Pada 21 Mei 1890 sebuah kapal berangkat dari Batavia membawa 94 buruh kontrak Jawa. Pada 9 Agustus mereka tiba di Paramaribo dan mulai bekerja di perkebunan Mariënburg.',
+      },
+      {
+        jaar: '1890–1939',
+        kop: 'Hampir 33.000 orang',
+        tekst:
+          'Dalam hampir lima puluh tahun sekitar 33.000 orang Jawa dibawa ke Suriname. Mereka datang dengan kontrak dan janji untuk pulang. Sebagian besar tidak pernah kembali.',
+      },
+      {
+        jaar: '1975',
+        kop: 'Dari Suriname ke Belanda',
+        tekst:
+          'Menjelang kemerdekaan Suriname, diperkirakan 20.000 sampai 22.000 orang Jawa Suriname berangkat ke Belanda. Kini diperkirakan sekitar 25.000 orang di Belanda berakar Jawa Suriname.',
+      },
+    ],
+    etappeNoot:
+      'Angka di atas adalah perkiraan yang sebagian besar sumber sepakati. Tentang nama kapal pertama mereka tidak sepakat, jadi nama itu tidak dicantumkan. Sumbernya ada di bagian bawah halaman ini.',
+
+    taalKicker: 'Bahasanya',
+    taalKop: 'Apa yang berubah di perjalanan',
+    taal1:
+      'Bahasa Jawa Suriname berasal dari bahasa Jawa Jawa Tengah, tetapi sudah lebih dari seratus tiga puluh tahun terpisah darinya. Ia menyerap kata dari bahasa Belanda dan Sranantongo, dan kosakata serta tata bahasanya berkembang sendiri. Orang yang tumbuh dengan bahasa Jawa Suriname dan mendengar bahasa Jawa dari Indonesia akan mengenali banyak hal — tetapi tidak semuanya.',
+    taal2:
+      'Di Belanda bahasa ini terdesak. Generasi muda menuturkannya kurang lancar dibanding orang tua dan kakek-neneknya. Ia menjadi bahasa yang didengar dan dimengerti, tetapi makin jarang dituturkan sendiri.',
+    taal3:
+      'Kami berbuat sesuatu untuk itu: dengan <a href="%LEREN%">Cara Jawa</a> Anda bisa belajar bahasa Jawa, kata demi kata. Itu bahasa Jawa dari Jawa — apa persisnya yang berbeda pada bahasa Jawa Suriname dijelaskan di halaman tersebut. Pelajarannya berbahasa Belanda.',
+
+    doenKicker: 'Yang kami lakukan',
+    doenKop: 'Merekam ceritanya selagi masih bisa',
+    doen1:
+      'Generasi yang mengalami penyeberangan itu langsung semakin sedikit. Dalam <a href="%VERHALEN%">Onzichtbare Verhalen</a> (Cerita yang Tak Terlihat) kami merekam potret orang-orang berakar Jawa: tentang jati diri, rasa diterima, dan apa yang dibawa tanpa terlihat orang lain.',
+    doen2:
+      'Selain itu kami menjaga budaya ini tetap hidup dengan terus menjalankannya. Orkes gamelan <a href="%GAMELAN%">Jiwa Manunggal</a> dan kelompok tari <a href="%DANS%">Beksa Laras Ati</a> tampil, majalah <a href="%MAGAZINE%">Suwara Jawa</a> memuat tulisan masyarakat sendiri, dan setahun sekali semuanya berkumpul di <a href="%ECHOS%">Echo’s van Java</a>.',
+    doen3:
+      'Dan karena banyak talenta itu tersebar dan tidak saling mengenal, kami memelihara daftar terbuka <a href="%MENSEN%" rel="noopener" target="_blank">pekerja seni, pengajar dan perajin Jawa</a> — dari Yogyakarta sampai Amsterdam. Jika Anda sendiri berkarya di budaya Jawa, Anda bisa mendaftar di sana.',
+    knopMeedoen: 'Ikut serta',
+    knopStichting: 'Tentang yayasan',
+
+    vragenKicker: 'Pertanyaan yang sering diajukan',
+    vragenKop: 'Tentang Jawa Suriname',
+    vragen: [
+      {
+        v: 'Apa itu Jawa Suriname?',
+        a: 'Jawa Suriname adalah budaya dan bahasa masyarakat Jawa di Suriname dan, sejak tahun 1970-an, di Belanda. Akarnya adalah buruh kontrak Jawa yang dibawa ke Suriname sejak 1890, dan sejak itu budaya ini berkembang sendiri selama lebih dari seratus tiga puluh tahun.',
+      },
+      {
+        v: 'Kapan orang Jawa datang ke Suriname?',
+        a: 'Kelompok pertama yang terdiri dari 94 buruh kontrak berangkat dari Batavia pada 21 Mei 1890 dan tiba di Paramaribo pada 9 Agustus 1890. Perekrutan berlanjut sampai 1939; seluruhnya sekitar 33.000 orang dibawa ke Suriname.',
+      },
+      {
+        v: 'Apakah bahasa Jawa Suriname sama dengan bahasa Jawa di Jawa?',
+        a: 'Tidak. Asalnya memang dari sana, tetapi bahasa ini menyerap kata dari bahasa Belanda dan Sranantongo, dan kosakata serta tata bahasanya berbeda dari bahasa Jawa yang dituturkan di Indonesia. Orang yang tumbuh dengan bahasa Jawa Suriname mengenali banyak bagian bahasa Jawa dari Jawa, tetapi tidak semuanya.',
+      },
+      {
+        v: 'Berapa banyak orang Jawa Suriname yang tinggal di Belanda?',
+        a: 'Tidak ada angka pastinya. Menjelang kemerdekaan Suriname pada 1975 diperkirakan 20.000 sampai 22.000 orang berangkat ke Belanda; perkiraan jumlah orang berakar Jawa Suriname di Belanda saat ini sekitar 25.000.',
+      },
+      {
+        v: 'Apakah bahasa Jawa Suriname masih dituturkan?',
+        a: 'Ya, tetapi terdesak. Di Belanda generasi muda menuturkannya kurang lancar dibanding orang tua dan kakek-neneknya; ia menjadi bahasa rumah yang didengar tetapi makin jarang dituturkan sendiri.',
+      },
+      {
+        v: 'Di mana saya bisa merasakan budaya Jawa Suriname di Belanda?',
+        a: 'Stichting Gema Rasa menjaga budaya ini tetap hidup dengan orkes gamelan, kelompok tari, majalah, kursus dan festival Echo’s van Java. Anda dipersilakan datang menonton atau ikut serta.',
+      },
+    ],
+
+    bronnenKop: 'Sumber',
+    bronnenTekst:
+      'Tahun dan angka di halaman ini sudah diperiksa pada beberapa sumber. Di mana sumber berbeda, kami mencantumkan perkiraan atau rentang.',
+    bronnenTaal: 'Sumber-sumbernya berbahasa Belanda.',
   },
-  {
-    v: 'Hoeveel Javaanse Surinamers wonen er in Nederland?',
-    a: 'Daar bestaat geen precies cijfer van. Rond de onafhankelijkheid van Suriname in 1975 vertrokken naar schatting 20.000 tot 22.000 mensen naar Nederland; schattingen van het aantal mensen met Surinaams-Javaanse wortels in Nederland vandaag komen uit rond de 25.000.',
-  },
-  {
-    v: 'Wordt Surinaams-Javaans nog gesproken?',
-    a: 'Ja, maar het staat onder druk. In Nederland spreken jongere generaties het minder vloeiend dan hun ouders en grootouders; het is een thuistaal geworden die je hoort maar steeds minder zelf spreekt.',
-  },
-  {
-    v: 'Waar kan ik Surinaams-Javaanse cultuur meemaken in Nederland?',
-    a: 'Stichting Gema Rasa houdt deze cultuur levend met een gamelanorkest, een dansgroep, een tijdschrift, cursussen en het festival Echo’s van Java. Je bent welkom om te komen kijken of mee te doen.',
-  },
-];
+};
+
+const c = INHOUD[taal] ?? INHOUD.nl;
+
+/* De links worden hier ingevuld, zodat de vertaalde zinnen geen paden bevatten. */
+const links = {
+  '%LEREN%': pad(taal, '/javaans-leren'),
+  '%VERHALEN%': pad(taal, '/haagse-onzichtbare-verhalen'),
+  '%GAMELAN%': pad(taal, '/de-gamelan-groep'),
+  '%DANS%': pad(taal, '/de-dansgroep'),
+  '%MAGAZINE%': pad(taal, '/suwara-jawa'),
+  '%ECHOS%': pad(taal, '/echos-van-java'),
+  '%MENSEN%': MENSEN,
+};
+const vul = (tekst) =>
+  Object.entries(links).reduce((t, [sleutel, waarde]) => t.split(sleutel).join(waarde), tekst);
 ---
-<Base
-  taal={taal}
-  title="Surinaams-Javaans — van Java naar Suriname naar Nederland | Stichting Gema Rasa"
-  description="De Surinaams-Javaanse gemeenschap: hoe Javaanse contractarbeiders vanaf 1890 naar Suriname kwamen, hoe hun nazaten naar Nederland trokken, en wat er onderweg veranderde aan de taal en de cultuur."
->
+<Base taal={taal} title={c.titel} description={c.omschrijving}>
   <PageHero
     sleutel="surinaams-javaans"
-    eyebrow="Java · Suriname · Nederland"
-    titel="Surinaams-Javaans"
-    tekst="Een cultuur die twee keer verhuisde en allebei de keren veranderde — en die nog steeds van ons is."
+    eyebrow={c.eyebrow}
+    titel={c.kop}
+    tekst={c.heroTekst}
     foto="/assets/perf-wayang.jpg"
   />
 
   <section class="block">
     <div class="wrap">
       <div class="prose">
-        <p class="lead">
-          Surinaams-Javaans is wat er gebeurde toen Javaanse cultuur twee keer een oceaan
-          overstak. Eerst van Java naar Suriname, vanaf 1890. Daarna van Suriname naar Nederland,
-          rond 1975. Op allebei de reizen veranderde er iets — aan de taal, aan het eten, aan de
-          muziek — en wat overbleef is niet het Javaans van Java en ook niet iets anders.
-          Het is van ons.
-        </p>
-        <p>
-          Stichting Gema Rasa komt uit die gemeenschap. Dit is niet een onderwerp waar we
-          onderzoek naar doen; het is waar onze leden vandaan komen.
-        </p>
+        <p class="lead">{c.lead}</p>
+        <p>{c.intro2}</p>
       </div>
     </div>
   </section>
@@ -113,11 +400,11 @@ const vragen = [
   <section class="block vervolg">
     <div class="wrap">
       <div class="section-head">
-        <span class="kicker">De reis</span>
-        <h2>Twee oversteken</h2>
+        <span class="kicker">{c.reisKicker}</span>
+        <h2>{c.reisKop}</h2>
       </div>
       <ol class="etappes">
-        {etappes.map((e) => (
+        {c.etappes.map((e) => (
           <li>
             <span class="jaar">{e.jaar}</span>
             <div>
@@ -128,11 +415,7 @@ const vragen = [
         ))}
       </ol>
       <div class="prose">
-        <p class="klein">
-          De getallen hierboven zijn schattingen waar bronnen het grotendeels over eens zijn. Over
-          de naam van het eerste schip zijn ze dat niet, dus die staat er niet bij. Onderaan deze
-          pagina staan de bronnen.
-        </p>
+        <p class="klein">{c.etappeNoot}</p>
       </div>
     </div>
   </section>
@@ -140,26 +423,13 @@ const vragen = [
   <section class="block vervolg">
     <div class="wrap">
       <div class="section-head">
-        <span class="kicker">De taal</span>
-        <h2>Wat er onderweg veranderde</h2>
+        <span class="kicker">{c.taalKicker}</span>
+        <h2>{c.taalKop}</h2>
       </div>
       <div class="prose">
-        <p>
-          Surinaams-Javaans komt uit het Javaans van Midden-Java, maar het is daar meer dan
-          honderddertig jaar van weg geweest. Het nam woorden op uit het Nederlands en uit het
-          Sranantongo, en woordenschat en grammatica liepen uiteen. Wie met Surinaams-Javaans is
-          opgegroeid en Javaans uit Indonesië hoort, herkent veel — maar niet alles.
-        </p>
-        <p>
-          In Nederland staat de taal onder druk. Jongere generaties spreken haar minder vloeiend
-          dan hun ouders en grootouders. Het is een taal geworden die je hoort en begrijpt, maar
-          steeds minder zelf spreekt.
-        </p>
-        <p>
-          Daar doen we iets aan: met <a href={pad(taal, '/javaans-leren')}>Cara Jawa</a> kun je
-          Javaans leren, woord voor woord. Dat is het Javaans van Java — wat er precies anders is
-          aan het Surinaams-Javaans staat op die pagina uitgelegd.
-        </p>
+        <p>{c.taal1}</p>
+        <p>{c.taal2}</p>
+        <p set:html={vul(c.taal3)} />
       </div>
     </div>
   </section>
@@ -167,71 +437,34 @@ const vragen = [
   <section class="block vervolg">
     <div class="wrap">
       <div class="section-head">
-        <span class="kicker">Wat wij doen</span>
-        <h2>De verhalen vastleggen nu het nog kan</h2>
+        <span class="kicker">{c.doenKicker}</span>
+        <h2>{c.doenKop}</h2>
       </div>
       <div class="prose">
-        <p>
-          De generatie die de overtocht nog uit de eerste hand kent, wordt kleiner. In
-          <a href={pad(taal, '/haagse-onzichtbare-verhalen')}>Onzichtbare Verhalen</a> leggen we
-          portretten vast van mensen met Javaanse roots: over identiteit, erbij horen, en wat je
-          meedraagt zonder dat anderen het zien.
-        </p>
-        <p>
-          Daarnaast houden we de cultuur levend door haar te blijven doen. Het gamelanorkest
-          <a href={pad(taal, '/de-gamelan-groep')}> Jiwa Manunggal</a> en dansgroep
-          <a href={pad(taal, '/de-dansgroep')}> Beksa Laras Ati</a> treden op, het tijdschrift
-          <a href={pad(taal, '/suwara-jawa')}> Suwara Jawa</a> publiceert wat de gemeenschap zelf
-          schrijft, en één keer per jaar komt alles samen op
-          <a href={pad(taal, '/echos-van-java')}> Echo’s van Java</a>.
-        </p>
-        <p>
-          En omdat veel van dat talent verspreid zit en elkaar niet kent, houden we een open
-          overzicht bij van <a href="https://echosvanjava.com/mensen" rel="noopener" target="_blank">Javaanse
-          makers, docenten en ambachtslieden</a> — van Yogyakarta tot Amsterdam. Werk je zelf in de
-          Javaanse cultuur, dan kun je je daar aanmelden.
-        </p>
+        <p set:html={vul(c.doen1)} />
+        <p set:html={vul(c.doen2)} />
+        <p set:html={vul(c.doen3)} />
       </div>
       <p class="sjknoppen">
-        <a class="btn gold" href={pad(taal, '/steun#aanmelden')}>Doe mee</a>
-        <a class="btn" href={pad(taal, '/de-stichting')}>Over de stichting</a>
+        <a class="btn gold" href={pad(taal, '/steun#aanmelden')}>{c.knopMeedoen}</a>
+        <a class="btn" href={pad(taal, '/de-stichting')}>{c.knopStichting}</a>
       </p>
     </div>
   </section>
 
-  <Vragen kicker="Veelgestelde vragen" titel="Over Surinaams-Javaans" vragen={vragen} />
+  <Vragen kicker={c.vragenKicker} titel={c.vragenKop} vragen={c.vragen} />
 
   <section class="block vervolg">
     <div class="wrap">
       <div class="prose bronnen">
-        <h3>Bronnen</h3>
-        <p>
-          De jaartallen en aantallen op deze pagina zijn nagekeken bij meerdere bronnen. Waar die
-          van elkaar verschillen staat er een schatting of een marge.
-        </p>
+        <h3>{c.bronnenKop}</h3>
+        <p>{c.bronnenTekst} {c.bronnenTaal}</p>
         <ul>
-          <li>
-            <a href="https://nl.wikipedia.org/wiki/Javaanse_Surinamers" rel="noopener" target="_blank">
-              Javaanse Surinamers
-            </a> en <a href="https://nl.wikipedia.org/wiki/Geschiedenis_van_de_Surinamers_in_Nederland" rel="noopener" target="_blank">
-              Geschiedenis van de Surinamers in Nederland
-            </a> (Wikipedia)
-          </li>
-          <li>
-            <a href="https://www.hindorama.com/de-emigratie-van-javanen-van-indonesie-naar-suriname-chan-e-s-choenni/" rel="noopener" target="_blank">
-              Chan E.S. Choenni, De emigratie van Javanen van Ind(ones)ië naar Suriname
-            </a> (Hindorama)
-          </li>
-          <li>
-            <a href="https://werkgroepcaraibischeletteren.nl/beeldvorming-en-feiten-over-de-contractarbeid-van-javanen-in-suriname/" rel="noopener" target="_blank">
-              Beeldvorming en feiten over de contractarbeid van Javanen in Suriname
-            </a> (Werkgroep Caraïbische Letteren)
-          </li>
-          <li>
-            <a href="https://www.dbnl.org/tekst/_gid001199001_01/_gid001199001_01_0147.php" rel="noopener" target="_blank">
-              G.D. van Wengen, 1890–1990: honderd jaar Javanen in Suriname
-            </a> (De Gids, via DBNL)
-          </li>
+          {BRONNEN.map((b) => (
+            <li>
+              <a href={b.url} rel="noopener" target="_blank">{b.titel}</a> ({b.waar})
+            </li>
+          ))}
         </ul>
       </div>
     </div>

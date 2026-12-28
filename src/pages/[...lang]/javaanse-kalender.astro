@@ -20,8 +20,22 @@
   telling gecontroleerd is (17-08-1945 = Jumat Legi). Verandert daar iets,
   dan hoort het hier ook te veranderen.
 
-  Nederlands op alle drie de taalpaden, net als de gamelancursus: de
-  zoekvraag is Nederlands en de Javaanse woorden zijn in elke taal gelijk.
+  Sinds 29 december 2026 echt in het Engels en Indonesisch. Daarvoor stond
+  hier Nederlands op alle drie de taalpaden, en dat was duur: Search Console
+  liet over 27 september - 26 december zien dat /en/javaanse-kalender 841
+  keer werd vertoond op "javanese calendar", op gemiddelde positie 4, met
+  nul kliks. Mensen zagen ons staan, klikten, zagen Nederlands en gingen weg
+  -- of klikten niet eens. Dezelfde pagina haalde in het Nederlands 86
+  bezoekers.
+
+  Eén ding om in de gaten te houden bij het bijwerken, net als bij
+  wat-is-gamelan: de weton-rekenaar en de kalender zelf zijn Nederlands.
+  Dat staat er in de Engelse en Indonesische versie met zoveel woorden bij,
+  zodat niemand op een dood spoor klikt.
+
+  Let op bij het instellen van een paginakop in het CMS: die geldt voor alle
+  drie de talen tegelijk. Zet er dus geen Nederlandse titel in, of de
+  Engelse en Indonesische pagina krijgen die ook.
 */
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
@@ -32,85 +46,314 @@ export const getStaticPaths = taalPaden;
 const { taal } = Astro.props;
 
 const WINKEL = 'https://winkel.stichtinggemarasa.com/kalender';
-const WETONTOOL = 'https://winkel.stichtinggemarasa.com/weton';
 
-/* Uit lib/weton.js: keblat papat lima pancer -- vier richtingen, de vijfde in het midden. */
+/*
+  Uit lib/weton.js: keblat papat lima pancer -- vier richtingen, de vijfde in
+  het midden. De namen, de neptu en de Javaanse arah staan hier omdat ze in
+  elke taal hetzelfde zijn; richting en kleur worden vertaald en staan
+  daarom in INHOUD.
+*/
 const pasaran = [
-  { naam: 'Legi',   neptu: 5, richting: 'oost',   arah: 'wetan',  kleur: 'wit' },
-  { naam: 'Pahing', neptu: 9, richting: 'zuid',   arah: 'kidul',  kleur: 'rood' },
-  { naam: 'Pon',    neptu: 7, richting: 'west',   arah: 'kulon',  kleur: 'geel' },
-  { naam: 'Wage',   neptu: 4, richting: 'noord',  arah: 'lor',    kleur: 'zwart' },
-  { naam: 'Kliwon', neptu: 8, richting: 'midden', arah: 'tengah', kleur: 'veelkleurig' },
+  { naam: 'Legi',   neptu: 5, arah: 'wetan' },
+  { naam: 'Pahing', neptu: 9, arah: 'kidul' },
+  { naam: 'Pon',    neptu: 7, arah: 'kulon' },
+  { naam: 'Wage',   neptu: 4, arah: 'lor' },
+  { naam: 'Kliwon', neptu: 8, arah: 'tengah' },
 ];
 
 const dagen = [
-  { naam: 'Minggu', jawa: 'Radite',  neptu: 5, nl: 'zondag' },
-  { naam: 'Senin',  jawa: 'Soma',    neptu: 4, nl: 'maandag' },
-  { naam: 'Selasa', jawa: 'Anggara', neptu: 3, nl: 'dinsdag' },
-  { naam: 'Rabu',   jawa: 'Buda',    neptu: 7, nl: 'woensdag' },
-  { naam: 'Kamis',  jawa: 'Respati', neptu: 8, nl: 'donderdag' },
-  { naam: 'Jumat',  jawa: 'Sukra',   neptu: 6, nl: 'vrijdag' },
-  { naam: 'Sabtu',  jawa: 'Tumpak',  neptu: 9, nl: 'zaterdag' },
+  { naam: 'Minggu', jawa: 'Radite',  neptu: 5 },
+  { naam: 'Senin',  jawa: 'Soma',    neptu: 4 },
+  { naam: 'Selasa', jawa: 'Anggara', neptu: 3 },
+  { naam: 'Rabu',   jawa: 'Buda',    neptu: 7 },
+  { naam: 'Kamis',  jawa: 'Respati', neptu: 8 },
+  { naam: 'Jumat',  jawa: 'Sukra',   neptu: 6 },
+  { naam: 'Sabtu',  jawa: 'Tumpak',  neptu: 9 },
 ];
 
 /*
-  Alleen vragen waarvan het antwoord op deze pagina of in de weton-rekenaar
-  te controleren is. Geen duidingen van karakter of geluk: die staan niet in
-  onze eigen berekening, dus wij zeggen er niets over.
+  Alle tekst van deze pagina, per taal. Zie wat-is-gamelan.astro voor waarom
+  dit hier staat en niet in i18n/paginas.ts: het is paginagebonden proza, geen
+  losse woorden die elders terugkomen.
+
+  Bij de vragen geldt dezelfde regel als in het Nederlands: alleen vragen
+  waarvan het antwoord op deze pagina of in de rekenaar te controleren is.
+  Geen duidingen van karakter of geluk -- die staan niet in onze eigen
+  berekening, dus wij zeggen er niets over, in geen enkele taal.
+
+  In de Indonesische versie staat géén kolom met een vertaling van de
+  dagnamen: Minggu, Senin en de rest zíjn de Indonesische namen. Daarom is
+  dagvertaling daar null en toont de tabel drie kolommen in plaats van vier.
 */
-const vragen = [
-  {
-    v: 'Wat is een weton?',
-    a: 'Je weton is de combinatie van de gewone weekdag en de pasaran-dag waarop je geboren bent, bijvoorbeeld Jumat Legi. Omdat de week van zeven en de week van vijf naast elkaar lopen, keert die combinatie elke 35 dagen terug. Die terugkeer heet de wetonan.',
+const INHOUD = {
+  nl: {
+    titel: 'Weton berekenen — de Javaanse kalender, pasaran en neptu uitgelegd | Stichting Gema Rasa',
+    omschrijving:
+      'Wat is mijn weton? De week van zeven dagen en de pasaran van vijf lopen naast elkaar; samen geven ze je weton. Lees hoe de telling werkt en reken je eigen weton uit.',
+    eyebrow: 'Pananggalan Jawa',
+    kop: 'De Javaanse kalender',
+    heroTekst: 'Twee weken die naast elkaar lopen — en de dagcombinatie die daaruit volgt: je weton.',
+
+    lead:
+      'In de Javaanse kalender lopen twee weken tegelijk: de week van zeven dagen die wij kennen, en de <strong>pasaran</strong>, de marktweek van vijf. Elke dag heeft dus twee namen. Samen vormen ze je <strong>weton</strong>.',
+    intro2:
+      'Omdat vijf en zeven pas na vijfendertig dagen weer samenvallen, keert jouw combinatie elke vijfendertig dagen terug. Die terugkeer heet de <em>wetonan</em>, en voor veel Javaanse families is dat een dag om bij stil te staan.',
+
+    pasaranKicker: 'De marktweek',
+    pasaranKop: 'De vijf pasaran',
+    pasaranTekst:
+      'Elke pasaran hoort bij een windrichting en een kleur — <em>keblat papat lima pancer</em>: vier richtingen, de vijfde in het midden. En bij een getal, de neptu.',
+    kolPasaran: 'Pasaran',
+    kolNeptu: 'Neptu',
+    kolRichting: 'Richting',
+    kolKleur: 'Kleur',
+    richting: { Legi: 'oost', Pahing: 'zuid', Pon: 'west', Wage: 'noord', Kliwon: 'midden' },
+    kleur: { Legi: 'wit', Pahing: 'rood', Pon: 'geel', Wage: 'zwart', Kliwon: 'veelkleurig' },
+
+    weekKicker: 'De gewone week',
+    weekKop: 'De zeven dagen en hun neptu',
+    kolDag: 'Dag',
+    kolJavaans: 'Javaanse naam',
+    kolVertaling: 'In het Nederlands',
+    dagvertaling: {
+      Minggu: 'zondag', Senin: 'maandag', Selasa: 'dinsdag', Rabu: 'woensdag',
+      Kamis: 'donderdag', Jumat: 'vrijdag', Sabtu: 'zaterdag',
+    },
+
+    rekenKicker: 'Rekenen',
+    rekenKop: 'Wat je neptu is',
+    reken1:
+      'De neptu van een dag is de som van de twee getallen. Een voorbeeld dat iedereen kan nazoeken: <strong>17 augustus 1945</strong>, de dag van de Proklamasi, was <strong>Jumat Legi</strong>. Jumat is 6 en Legi is 5, dus de neptu is 11.',
+    reken2:
+      'Nog twee, met dezelfde telling: Soekarno werd geboren op 6 juni 1901, Kamis Pon. Soeharto op 8 juni 1921, Rabu Kliwon. Allebei neptu 15.',
+    zonKop: 'De dag begint bij zonsondergang',
+    zonTekst:
+      'Dit is het stuk dat vaak misgaat. Een Javaanse dag begint niet om middernacht maar bij zonsondergang. Wie op donderdagavond ná zonsondergang geboren is, heeft dus de weton van vrijdag — <em>malam Jumat</em>. In Nederland gaat de zon tussen ongeveer 16.30 en 22.00 onder, afhankelijk van het seizoen, dus een vaste grens van zes uur klopt hier niet.',
+    rekenKnop: 'Reken je eigen weton uit →',
+    naKnop:
+      'En als je je weton kent: op <a href="%WETON%">wat kun je met je weton doen</a> staat waarvoor er in de Javaanse traditie mee gerekend wordt — een dag kiezen, je selapanan elke 35 dagen, en twee wetons bij elkaar.',
+
+    vragenKicker: 'Veelgestelde vragen',
+    vragenKop: 'Over de Javaanse kalender',
+    vragen: [
+      {
+        v: 'Wat is een weton?',
+        a: 'Je weton is de combinatie van de gewone weekdag en de pasaran-dag waarop je geboren bent, bijvoorbeeld Jumat Legi. Omdat de week van zeven en de week van vijf naast elkaar lopen, keert die combinatie elke 35 dagen terug. Die terugkeer heet de wetonan.',
+      },
+      {
+        v: 'Wat zijn de vijf pasaran?',
+        a: 'Legi, Pahing, Pon, Wage en Kliwon. Samen vormen ze de pasaran, de Javaanse marktweek van vijf dagen, die naast de gewone week van zeven dagen doorloopt.',
+      },
+      {
+        v: 'Wat betekent neptu?',
+        a: 'Elke weekdag en elke pasaran heeft een eigen getal. De neptu van een dag is de som van die twee. 17 augustus 1945 was Jumat Legi: Jumat is 6 en Legi is 5, dus de neptu is 11.',
+      },
+      {
+        v: 'Wanneer begint een Javaanse dag?',
+        a: 'Bij zonsondergang, niet om middernacht. Wie op donderdagavond na zonsondergang geboren is, heeft daarom de weton van vrijdag — malam Jumat. Onze rekenaar gebruikt de echte zonsondergang op je geboorteplaats, omdat die in Nederland tussen ongeveer 16.30 en 22.00 ligt.',
+      },
+      {
+        v: 'Hoe reken ik mijn eigen weton uit?',
+        a: 'Dat kan op stichtinggemarasa.com: vul je geboortedatum, -tijd en -plaats in en je ziet direct je dag, pasaran en neptu.',
+      },
+      {
+        v: 'Staat de weton op de kalender van Stichting Gema Rasa?',
+        a: 'Ja. Op Pananggalan Jawa 2027 staat bij elke dag de weton, met de Javaanse maandnamen en de feestdagen. Achterin staat uitgelegd hoe de telling werkt.',
+      },
+    ],
+
+    stichtingKicker: 'Van de stichting',
+    stichtingKop: 'Pananggalan Jawa 2027',
+    stichtingTekst:
+      'Wij geven elk jaar een Javaanse kalender uit. Bij elke dag staat de weton, met de Javaanse maandnamen en de feestdagen, en achterin staat uitgelegd hoe de telling werkt. Wat we eraan overhouden gaat naar het doorgeven van de Javaanse cultuur.',
+    knopWinkel: 'Bekijk de kalender →',
+    knopCursus: 'Gamelan leren',
   },
-  {
-    v: 'Wat zijn de vijf pasaran?',
-    a: 'Legi, Pahing, Pon, Wage en Kliwon. Samen vormen ze de pasaran, de Javaanse marktweek van vijf dagen, die naast de gewone week van zeven dagen doorloopt.',
+
+  en: {
+    titel: 'Javanese calendar: weton, pasaran and neptu explained | Stichting Gema Rasa',
+    omschrijving:
+      'What is my weton? In the Javanese calendar a seven-day week and a five-day pasaran run side by side; together they give your weton. How the count works, with a worked example.',
+    eyebrow: 'Pananggalan Jawa',
+    kop: 'The Javanese calendar',
+    heroTekst: 'Two weeks running side by side — and the day-pair that follows from them: your weton.',
+
+    lead:
+      'In the Javanese calendar two weeks run at the same time: the seven-day week we all know, and the <strong>pasaran</strong>, the market week of five. Every day therefore has two names. Together they make your <strong>weton</strong>.',
+    intro2:
+      'Because five and seven only line up again after thirty-five days, your own combination comes back every thirty-five days. That return is called the <em>wetonan</em>, and for many Javanese families it is a day to mark.',
+
+    pasaranKicker: 'The market week',
+    pasaranKop: 'The five pasaran',
+    pasaranTekst:
+      'Each pasaran belongs to a compass direction and a colour — <em>keblat papat lima pancer</em>: four directions, the fifth in the middle. And to a number, the neptu.',
+    kolPasaran: 'Pasaran',
+    kolNeptu: 'Neptu',
+    kolRichting: 'Direction',
+    kolKleur: 'Colour',
+    richting: { Legi: 'east', Pahing: 'south', Pon: 'west', Wage: 'north', Kliwon: 'centre' },
+    kleur: { Legi: 'white', Pahing: 'red', Pon: 'yellow', Wage: 'black', Kliwon: 'many-coloured' },
+
+    weekKicker: 'The ordinary week',
+    weekKop: 'The seven days and their neptu',
+    kolDag: 'Day',
+    kolJavaans: 'Javanese name',
+    kolVertaling: 'In English',
+    dagvertaling: {
+      Minggu: 'Sunday', Senin: 'Monday', Selasa: 'Tuesday', Rabu: 'Wednesday',
+      Kamis: 'Thursday', Jumat: 'Friday', Sabtu: 'Saturday',
+    },
+
+    rekenKicker: 'Counting',
+    rekenKop: 'What your neptu is',
+    reken1:
+      'The neptu of a day is the sum of the two numbers. An example anyone can check: <strong>17 August 1945</strong>, the day of the Proklamasi, was <strong>Jumat Legi</strong>. Jumat is 6 and Legi is 5, so the neptu is 11.',
+    reken2:
+      'Two more, counted the same way: Sukarno was born on 6 June 1901, Kamis Pon. Suharto on 8 June 1921, Rabu Kliwon. Both neptu 15.',
+    zonKop: 'The day begins at sunset',
+    zonTekst:
+      'This is the part that often goes wrong. A Javanese day does not begin at midnight but at sunset. Anyone born on a Thursday evening <em>after</em> sunset therefore has Friday’s weton — <em>malam Jumat</em>. In the Netherlands the sun sets anywhere between about 4.30 pm and 10 pm depending on the season, so a fixed six o’clock boundary does not work here.',
+    rekenKnop: 'Work out your own weton →',
+    naKnop:
+      'And once you know your weton: <a href="%WETON%">what you can do with your weton</a> sets out what it is used for in the Javanese tradition — choosing a day, your selapanan every 35 days, and two wetons added together. That page and the calculator are in Dutch.',
+
+    vragenKicker: 'Frequently asked questions',
+    vragenKop: 'About the Javanese calendar',
+    vragen: [
+      {
+        v: 'What is a weton?',
+        a: 'Your weton is the combination of the ordinary weekday and the pasaran day you were born on, for example Jumat Legi. Because the week of seven and the week of five run alongside each other, that combination returns every 35 days. The return is called the wetonan.',
+      },
+      {
+        v: 'What are the five pasaran?',
+        a: 'Legi, Pahing, Pon, Wage and Kliwon. Together they form the pasaran, the Javanese market week of five days, which runs alongside the ordinary week of seven.',
+      },
+      {
+        v: 'What does neptu mean?',
+        a: 'Every weekday and every pasaran has a number of its own. The neptu of a day is the sum of those two. 17 August 1945 was Jumat Legi: Jumat is 6 and Legi is 5, so the neptu is 11.',
+      },
+      {
+        v: 'When does a Javanese day begin?',
+        a: 'At sunset, not at midnight. Anyone born on a Thursday evening after sunset therefore has Friday’s weton — malam Jumat. Our calculator uses the real sunset at your place of birth, because in the Netherlands that falls anywhere between about 4.30 pm and 10 pm.',
+      },
+      {
+        v: 'How do I work out my own weton?',
+        a: 'You can do it on stichtinggemarasa.com: enter your date, time and place of birth and you see your day, pasaran and neptu straight away. The calculator is in Dutch.',
+      },
+      {
+        v: 'Is the weton printed on Stichting Gema Rasa’s calendar?',
+        a: 'Yes. Pananggalan Jawa 2027 carries the weton for every day, together with the Javanese month names and the holidays, and the back explains how the count works. The calendar is in Dutch and Javanese.',
+      },
+    ],
+
+    stichtingKicker: 'From the foundation',
+    stichtingKop: 'Pananggalan Jawa 2027',
+    stichtingTekst:
+      'We publish a Javanese calendar every year. Every day carries its weton, with the Javanese month names and the holidays, and the back explains how the count works. What we make from it goes towards passing on Javanese culture. The calendar itself is in Dutch and Javanese, and we ship within the Netherlands.',
+    knopWinkel: 'See the calendar →',
+    knopCursus: 'Learn gamelan',
   },
-  {
-    v: 'Wat betekent neptu?',
-    a: 'Elke weekdag en elke pasaran heeft een eigen getal. De neptu van een dag is de som van die twee. 17 augustus 1945 was Jumat Legi: Jumat is 6 en Legi is 5, dus de neptu is 11.',
+
+  id: {
+    titel: 'Kalender Jawa: weton, pasaran dan neptu dijelaskan | Stichting Gema Rasa',
+    omschrijving:
+      'Apa weton saya? Dalam kalender Jawa, minggu tujuh hari dan pasaran lima hari berjalan berdampingan; keduanya memberi weton Anda. Begini cara hitungannya bekerja.',
+    eyebrow: 'Pananggalan Jawa',
+    kop: 'Kalender Jawa',
+    heroTekst: 'Dua minggu yang berjalan berdampingan — dan pasangan hari yang lahir darinya: weton Anda.',
+
+    lead:
+      'Dalam kalender Jawa ada dua minggu yang berjalan bersamaan: minggu tujuh hari yang kita kenal, dan <strong>pasaran</strong>, minggu pasar lima hari. Jadi setiap hari punya dua nama. Bersama-sama keduanya membentuk <strong>weton</strong> Anda.',
+    intro2:
+      'Karena lima dan tujuh baru bertemu lagi setelah tiga puluh lima hari, kombinasi Anda kembali setiap tiga puluh lima hari. Kembalinya itu disebut <em>wetonan</em>, dan bagi banyak keluarga Jawa itu hari yang diperingati.',
+
+    pasaranKicker: 'Minggu pasar',
+    pasaranKop: 'Lima pasaran',
+    pasaranTekst:
+      'Setiap pasaran berkaitan dengan arah mata angin dan warna — <em>keblat papat lima pancer</em>: empat arah, yang kelima di tengah. Dan dengan sebuah angka, yaitu neptu.',
+    kolPasaran: 'Pasaran',
+    kolNeptu: 'Neptu',
+    kolRichting: 'Arah',
+    kolKleur: 'Warna',
+    richting: { Legi: 'timur', Pahing: 'selatan', Pon: 'barat', Wage: 'utara', Kliwon: 'tengah' },
+    kleur: { Legi: 'putih', Pahing: 'merah', Pon: 'kuning', Wage: 'hitam', Kliwon: 'aneka warna' },
+
+    weekKicker: 'Minggu biasa',
+    weekKop: 'Tujuh hari dan neptunya',
+    kolDag: 'Hari',
+    kolJavaans: 'Nama Jawa',
+    kolVertaling: '',
+    dagvertaling: null,
+
+    rekenKicker: 'Menghitung',
+    rekenKop: 'Berapa neptu Anda',
+    reken1:
+      'Neptu sebuah hari adalah jumlah kedua angka itu. Contoh yang bisa diperiksa siapa pun: <strong>17 Agustus 1945</strong>, hari Proklamasi, jatuh pada <strong>Jumat Legi</strong>. Jumat adalah 6 dan Legi adalah 5, jadi neptunya 11.',
+    reken2:
+      'Dua lagi, dengan hitungan yang sama: Sukarno lahir 6 Juni 1901, Kamis Pon. Suharto 8 Juni 1921, Rabu Kliwon. Keduanya neptu 15.',
+    zonKop: 'Hari dimulai saat matahari terbenam',
+    zonTekst:
+      'Inilah bagian yang sering keliru. Hari Jawa tidak dimulai tengah malam, melainkan saat matahari terbenam. Orang yang lahir Kamis malam <em>setelah</em> matahari terbenam karena itu berweton Jumat — <em>malam Jumat</em>. Di Belanda matahari terbenam antara sekitar pukul 16.30 dan 22.00 tergantung musim, jadi batas tetap pukul enam tidak berlaku di sini.',
+    rekenKnop: 'Hitung weton Anda sendiri →',
+    naKnop:
+      'Dan setelah Anda tahu weton Anda: di <a href="%WETON%">apa yang bisa dilakukan dengan weton</a> dijelaskan untuk apa weton dipakai dalam tradisi Jawa — memilih hari, selapanan setiap 35 hari, dan menjumlahkan dua weton. Halaman itu dan kalkulatornya berbahasa Belanda.',
+
+    vragenKicker: 'Pertanyaan yang sering diajukan',
+    vragenKop: 'Tentang kalender Jawa',
+    vragen: [
+      {
+        v: 'Apa itu weton?',
+        a: 'Weton Anda adalah gabungan hari biasa dan hari pasaran saat Anda lahir, misalnya Jumat Legi. Karena minggu tujuh hari dan minggu lima hari berjalan berdampingan, kombinasi itu kembali setiap 35 hari. Kembalinya disebut wetonan.',
+      },
+      {
+        v: 'Apa saja lima pasaran itu?',
+        a: 'Legi, Pahing, Pon, Wage dan Kliwon. Bersama-sama mereka membentuk pasaran, minggu pasar Jawa yang terdiri dari lima hari dan berjalan berdampingan dengan minggu tujuh hari.',
+      },
+      {
+        v: 'Apa arti neptu?',
+        a: 'Setiap hari dan setiap pasaran punya angkanya sendiri. Neptu sebuah hari adalah jumlah kedua angka itu. 17 Agustus 1945 adalah Jumat Legi: Jumat adalah 6 dan Legi adalah 5, jadi neptunya 11.',
+      },
+      {
+        v: 'Kapan hari Jawa dimulai?',
+        a: 'Saat matahari terbenam, bukan tengah malam. Orang yang lahir Kamis malam setelah matahari terbenam karena itu berweton Jumat — malam Jumat. Kalkulator kami memakai waktu terbenam yang sebenarnya di tempat kelahiran Anda, karena di Belanda waktu itu jatuh antara sekitar pukul 16.30 dan 22.00.',
+      },
+      {
+        v: 'Bagaimana cara menghitung weton saya sendiri?',
+        a: 'Bisa di stichtinggemarasa.com: masukkan tanggal, waktu dan tempat lahir Anda, lalu hari, pasaran dan neptu Anda langsung terlihat. Kalkulatornya berbahasa Belanda.',
+      },
+      {
+        v: 'Apakah weton tercantum di kalender Stichting Gema Rasa?',
+        a: 'Ya. Di Pananggalan Jawa 2027 setiap hari mencantumkan wetonnya, lengkap dengan nama bulan Jawa dan hari raya, dan di bagian belakang dijelaskan cara hitungannya. Kalendernya berbahasa Belanda dan Jawa.',
+      },
+    ],
+
+    stichtingKicker: 'Dari yayasan',
+    stichtingKop: 'Pananggalan Jawa 2027',
+    stichtingTekst:
+      'Setiap tahun kami menerbitkan kalender Jawa. Setiap hari mencantumkan wetonnya, lengkap dengan nama bulan Jawa dan hari raya, dan di bagian belakang dijelaskan cara hitungannya. Hasilnya kami pakai untuk meneruskan budaya Jawa. Kalendernya sendiri berbahasa Belanda dan Jawa, dan kami kirim di dalam Belanda.',
+    knopWinkel: 'Lihat kalendernya →',
+    knopCursus: 'Belajar gamelan',
   },
-  {
-    v: 'Wanneer begint een Javaanse dag?',
-    a: 'Bij zonsondergang, niet om middernacht. Wie op donderdagavond na zonsondergang geboren is, heeft daarom de weton van vrijdag — malam Jumat. Onze rekenaar gebruikt de echte zonsondergang op je geboorteplaats, omdat die in Nederland tussen ongeveer 16.30 en 22.00 ligt.',
-  },
-  {
-    v: 'Hoe reken ik mijn eigen weton uit?',
-    a: 'Dat kan op stichtinggemarasa.com: vul je geboortedatum, -tijd en -plaats in en je ziet direct je dag, pasaran en neptu.',
-  },
-  {
-    v: 'Staat de weton op de kalender van Stichting Gema Rasa?',
-    a: 'Ja. Op Pananggalan Jawa 2027 staat bij elke dag de weton, met de Javaanse maandnamen en de feestdagen. Achterin staat uitgelegd hoe de telling werkt.',
-  },
-];
+};
+
+const c = INHOUD[taal] ?? INHOUD.nl;
+const wetonPad = pad(taal, '/weton');
+const naKnopHtml = c.naKnop.replace('%WETON%', wetonPad);
 ---
-<Base
-  taal={taal}
-  title="Weton berekenen — de Javaanse kalender, pasaran en neptu uitgelegd | Stichting Gema Rasa"
-  description="Wat is mijn weton? De week van zeven dagen en de pasaran van vijf lopen naast elkaar; samen geven ze je weton. Lees hoe de telling werkt en reken je eigen weton uit."
->
+<Base taal={taal} title={c.titel} description={c.omschrijving}>
   <PageHero
     sleutel="javaanse-kalender"
-    eyebrow="Pananggalan Jawa"
-    titel="De Javaanse kalender"
-    tekst="Twee weken die naast elkaar lopen — en de dagcombinatie die daaruit volgt: je weton."
+    eyebrow={c.eyebrow}
+    titel={c.kop}
+    tekst={c.heroTekst}
     foto="/assets/perf-gamelan.jpg"
   />
 
   <section class="block">
     <div class="wrap">
       <div class="prose">
-        <p class="lead">
-          In de Javaanse kalender lopen twee weken tegelijk: de week van zeven dagen die wij
-          kennen, en de <strong>pasaran</strong>, de marktweek van vijf. Elke dag heeft dus twee
-          namen. Samen vormen ze je <strong>weton</strong>.
-        </p>
-        <p>
-          Omdat vijf en zeven pas na vijfendertig dagen weer samenvallen, keert jouw combinatie
-          elke vijfendertig dagen terug. Die terugkeer heet de <em>wetonan</em>, en voor veel
-          Javaanse families is dat een dag om bij stil te staan.
-        </p>
+        <p class="lead" set:html={c.lead} />
+        <p set:html={c.intro2} />
       </div>
     </div>
   </section>
@@ -118,27 +361,27 @@ const vragen = [
   <section class="block vervolg">
     <div class="wrap">
       <div class="section-head">
-        <span class="kicker">De marktweek</span>
-        <h2>De vijf pasaran</h2>
+        <span class="kicker">{c.pasaranKicker}</span>
+        <h2>{c.pasaranKop}</h2>
       </div>
       <div class="prose">
-        <p>
-          Elke pasaran hoort bij een windrichting en een kleur — <em>keblat papat lima pancer</em>:
-          vier richtingen, de vijfde in het midden. En bij een getal, de neptu.
-        </p>
+        <p set:html={c.pasaranTekst} />
       </div>
       <div class="tabelwrap">
         <table class="kaltabel">
           <thead>
-            <tr><th>Pasaran</th><th>Neptu</th><th>Richting</th><th>Kleur</th></tr>
+            <tr>
+              <th>{c.kolPasaran}</th><th>{c.kolNeptu}</th>
+              <th>{c.kolRichting}</th><th>{c.kolKleur}</th>
+            </tr>
           </thead>
           <tbody>
             {pasaran.map((p) => (
               <tr>
                 <td><strong>{p.naam}</strong></td>
                 <td>{p.neptu}</td>
-                <td>{p.richting} <span class="jw">({p.arah})</span></td>
-                <td>{p.kleur}</td>
+                <td>{c.richting[p.naam]} <span class="jw">({p.arah})</span></td>
+                <td>{c.kleur[p.naam]}</td>
               </tr>
             ))}
           </tbody>
@@ -150,13 +393,16 @@ const vragen = [
   <section class="block vervolg">
     <div class="wrap">
       <div class="section-head">
-        <span class="kicker">De gewone week</span>
-        <h2>De zeven dagen en hun neptu</h2>
+        <span class="kicker">{c.weekKicker}</span>
+        <h2>{c.weekKop}</h2>
       </div>
       <div class="tabelwrap">
         <table class="kaltabel">
           <thead>
-            <tr><th>Dag</th><th>Javaanse naam</th><th>Neptu</th><th>In het Nederlands</th></tr>
+            <tr>
+              <th>{c.kolDag}</th><th>{c.kolJavaans}</th><th>{c.kolNeptu}</th>
+              {c.dagvertaling && <th>{c.kolVertaling}</th>}
+            </tr>
           </thead>
           <tbody>
             {dagen.map((d) => (
@@ -164,7 +410,7 @@ const vragen = [
                 <td><strong>{d.naam}</strong></td>
                 <td class="jw">{d.jawa}</td>
                 <td>{d.neptu}</td>
-                <td>{d.nl}</td>
+                {c.dagvertaling && <td>{c.dagvertaling[d.naam]}</td>}
               </tr>
             ))}
           </tbody>
@@ -176,58 +422,38 @@ const vragen = [
   <section class="block vervolg">
     <div class="wrap">
       <div class="section-head">
-        <span class="kicker">Rekenen</span>
-        <h2>Wat je neptu is</h2>
+        <span class="kicker">{c.rekenKicker}</span>
+        <h2>{c.rekenKop}</h2>
       </div>
       <div class="prose">
-        <p>
-          De neptu van een dag is de som van de twee getallen. Een voorbeeld dat iedereen kan
-          nazoeken: <strong>17 augustus 1945</strong>, de dag van de Proklamasi, was
-          <strong>Jumat Legi</strong>. Jumat is 6 en Legi is 5, dus de neptu is 11.
-        </p>
-        <p>
-          Nog twee, met dezelfde telling: Soekarno werd geboren op 6 juni 1901, Kamis Pon.
-          Soeharto op 8 juni 1921, Rabu Kliwon. Allebei neptu 15.
-        </p>
-        <h3>De dag begint bij zonsondergang</h3>
-        <p>
-          Dit is het stuk dat vaak misgaat. Een Javaanse dag begint niet om middernacht maar bij
-          zonsondergang. Wie op donderdagavond ná zonsondergang geboren is, heeft dus de weton van
-          vrijdag — <em>malam Jumat</em>. In Nederland gaat de zon tussen ongeveer 16.30 en 22.00
-          onder, afhankelijk van het seizoen, dus een vaste grens van zes uur klopt hier niet.
-        </p>
+        <p set:html={c.reken1} />
+        <p set:html={c.reken2} />
+        <h3>{c.zonKop}</h3>
+        <p set:html={c.zonTekst} />
       </div>
       <p class="kalknoppen">
-        <a class="btn gold" href={pad(taal, '/weton')}>Reken je eigen weton uit →</a>
+        <a class="btn gold" href={wetonPad}>{c.rekenKnop}</a>
       </p>
       <div class="prose" style="margin-top:26px">
-        <p>
-          En als je je weton kent: op <a href={pad(taal, '/weton')}>wat kun je met je weton
-          doen</a> staat waarvoor er in de Javaanse traditie mee gerekend wordt — een dag kiezen,
-          je selapanan elke 35 dagen, en twee wetons bij elkaar.
-        </p>
+        <p set:html={naKnopHtml} />
       </div>
     </div>
   </section>
 
-  <Vragen kicker="Veelgestelde vragen" titel="Over de Javaanse kalender" vragen={vragen} />
+  <Vragen kicker={c.vragenKicker} titel={c.vragenKop} vragen={c.vragen} />
 
   <section class="block vervolg">
     <div class="wrap">
       <div class="section-head">
-        <span class="kicker">Van de stichting</span>
-        <h2>Pananggalan Jawa 2027</h2>
+        <span class="kicker">{c.stichtingKicker}</span>
+        <h2>{c.stichtingKop}</h2>
       </div>
       <div class="prose">
-        <p>
-          Wij geven elk jaar een Javaanse kalender uit. Bij elke dag staat de weton, met de
-          Javaanse maandnamen en de feestdagen, en achterin staat uitgelegd hoe de telling werkt.
-          Wat we eraan overhouden gaat naar het doorgeven van de Javaanse cultuur.
-        </p>
+        <p>{c.stichtingTekst}</p>
       </div>
       <p class="kalknoppen">
-        <a class="btn gold" href={WINKEL}>Bekijk de kalender →</a>
-        <a class="btn" href={pad(taal, '/gamelancursus')}>Gamelan leren</a>
+        <a class="btn gold" href={WINKEL}>{c.knopWinkel}</a>
+        <a class="btn" href={pad(taal, '/gamelancursus')}>{c.knopCursus}</a>
       </p>
     </div>
   </section>

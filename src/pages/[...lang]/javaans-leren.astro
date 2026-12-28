@@ -8,9 +8,9 @@
   terwijl Cara Jawa gewoon bestaat en werkt.
 
   De cijfers komen uit data.json van dictionary.carajawa.nl zelf, opgehaald
-  op 29 december 2026: 1.273 woorden, dertien niveaus, 887 opnames, en tien
-  woorden met een krama-vorm erbij. Verandert de app, dan kloppen deze
-  getallen niet meer -- bij het bijwerken opnieuw ophalen en niet gokken.
+  op 29 december 2026: 1.273 woorden, dertien niveaus, 130 lessen en 887
+  opnames. Verandert de app, dan kloppen deze getallen niet meer -- bij het
+  bijwerken opnieuw ophalen en niet gokken.
 
   Over Surinaams-Javaans staat hier bewust wat er wél klopt: Cara Jawa leert
   het Javaans van Java, en in de 1.273 woorden komt Suriname niet voor. Dat
@@ -20,6 +20,21 @@
   Het woordenboek uit 1936 staat er bewust NIET bij: dat is een MVP op de
   laptop, niet openbaar, en het auteursrecht is nog niet nagekeken. Zodra
   dat wel zo is hoort het hier thuis.
+
+  Sinds 29 december 2026 in het Engels en Indonesisch. Deze pagina is met
+  1.539 vertoningen tegen 19 bezoekers de pagina met het grootste gat tussen
+  gezien en geklikt; een deel daarvan is Engelstalig zoekverkeer dat op een
+  Nederlandse pagina terechtkwam.
+
+  Twee dingen die in de vertaling eerlijk benoemd moeten blijven:
+  - De app zelf is Nederlands, Engels en Javaans. Voor een Engelstalige
+    bezoeker werkt hij dus; voor een Indonesische niet, en dat staat er in
+    de Indonesische versie bij.
+  - De gratisperiode liep tot en met 31 oktober 2026 en is voorbij. De
+    regel in de vragenlijst zei dat nog wel; die is nu rechtgezet.
+
+  Let op bij het instellen van een paginakop in het CMS: die geldt voor alle
+  drie de talen tegelijk.
 */
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
@@ -36,104 +51,363 @@ const APP = 'https://dictionary.carajawa.nl/';
    lezen valt -- en omdat iemand die twijfelt eerst wil zien wat hij krijgt. */
 const WOORDEN = 'https://dictionary.carajawa.nl/woorden/';
 
-/* Tot en met deze dag is Cara Jawa gratis; daarna € 3 per maand. Na die
-   datum verdwijnt de gratis-regel vanzelf, zodat er niets blijft staan dat
-   niet meer waar is. */
-const GRATIS_TOT = '2026-10-31';
-const nogGratis = new Date() <= new Date(`${GRATIS_TOT}T23:59:59`);
-
-/* Uit data.json van de app, 27 oktober 2026. */
+/* Uit data.json van de app, 29 december 2026. Het aantal woorden per niveau
+   is in elke taal gelijk; alleen de naam van het niveau wordt vertaald en
+   staat daarom in INHOUD. */
 const niveaus = [
-  { nr: 1, naam: 'De basis',                   woorden: 102 },
-  { nr: 2, naam: 'Dagelijks leven',            woorden: 100 },
-  { nr: 3, naam: 'Communicatie',               woorden: 100 },
-  { nr: 4, naam: 'Activiteiten',               woorden: 98 },
-  { nr: 5, naam: 'Natuur, cultuur & gesprek',  woorden: 99 },
-  { nr: 6, naam: 'Gesprekken & zinnetjes',     woorden: 100 },
-  { nr: 7, naam: 'Werk & maatschappij',        woorden: 100 },
-  { nr: 8, naam: 'Natuur & omgeving',          woorden: 94 },
-  { nr: 9, naam: 'Grammatica & spreekwoorden', woorden: 96 },
-  { nr: 10, naam: 'Dagelijks leven in detail',  woorden: 96 },
-  { nr: 11, naam: 'Dorp, landbouw & ambacht',   woorden: 96 },
-  { nr: 12, naam: 'Lichaam & gezondheid',       woorden: 94 },
-  { nr: 13, naam: 'Mensen & gedrag',            woorden: 98 },
+  { nr: 1,  woorden: 102 },
+  { nr: 2,  woorden: 100 },
+  { nr: 3,  woorden: 100 },
+  { nr: 4,  woorden: 98 },
+  { nr: 5,  woorden: 99 },
+  { nr: 6,  woorden: 100 },
+  { nr: 7,  woorden: 100 },
+  { nr: 8,  woorden: 94 },
+  { nr: 9,  woorden: 96 },
+  { nr: 10, woorden: 96 },
+  { nr: 11, woorden: 96 },
+  { nr: 12, woorden: 94 },
+  { nr: 13, woorden: 98 },
 ];
 
-/* De tien woorden in Cara Jawa die een krama-vorm meekrijgen. */
+/* Woorden die in Cara Jawa een krama-vorm meekrijgen. Ngoko en krama zijn
+   in elke taal gelijk; alleen de betekenis wordt vertaald. */
 const beleefd = [
-  { nl: 'eten',    ngoko: 'mangan',  krama: 'dhahar' },
-  { nl: 'drinken', ngoko: 'ngombe',  krama: 'ngunjuk' },
-  { nl: 'slapen',  ngoko: 'turu',    krama: 'sare' },
-  { nl: 'komen',   ngoko: 'teka',    krama: 'rawuh' },
-  { nl: 'gaan',    ngoko: 'lunga',   krama: 'kesah' },
-  { nl: 'zeggen',  ngoko: 'kandha',  krama: 'matur' },
+  { sleutel: 'eten',    ngoko: 'mangan', krama: 'dhahar' },
+  { sleutel: 'drinken', ngoko: 'ngombe', krama: 'ngunjuk' },
+  { sleutel: 'slapen',  ngoko: 'turu',   krama: 'sare' },
+  { sleutel: 'komen',   ngoko: 'teka',   krama: 'rawuh' },
+  { sleutel: 'gaan',    ngoko: 'lunga',  krama: 'kesah' },
+  { sleutel: 'zeggen',  ngoko: 'kandha', krama: 'matur' },
 ];
 
-const vragen = [
-  {
-    v: 'Waar kun je Javaans leren in Nederland?',
-    a: 'Stichting Gema Rasa heeft Cara Jawa, een Javaans woordenboek met lessen dat je in je browser opent op dictionary.carajawa.nl. Er staan 1.273 woorden in, verdeeld over dertien niveaus van elk tien lessen, met opnames van een Javaanse taaldocent.',
+const INHOUD = {
+  nl: {
+    titel: 'Javaans leren: 1.273 woorden met uitspraak | Stichting Gema Rasa',
+    omschrijving:
+      'Javaans leren, woord voor woord. Cara Jawa: 1.273 woorden in 130 lessen, ingesproken door een Javaanse taaldocent. In je browser, zonder installeren.',
+    eyebrow: 'Cara Jawa',
+    kop: 'Javaans leren',
+    heroTekst: 'Woord voor woord terug naar de taal van je oma en opa.',
+
+    lead:
+      'Veel mensen met Javaanse wortels kennen het gevoel: je hoort de taal van je oma en opa, je begrijpt er stukjes van, maar zelf spreken lukt niet meer. Het zijn losse woorden geworden.',
+    intro2:
+      'Daar begint het ook weer. Wij maakten <strong>Cara Jawa</strong>, een Javaans woordenboek met lessen dat je gewoon in je browser opent — op je telefoon net zo goed als op je laptop. Niets installeren. Elk woord staat er in het Nederlands, het Engels en het Javaans, en je kunt in alle drie zoeken.',
+    knopApp: 'Open Cara Jawa →',
+
+    opbouwKicker: 'De opbouw',
+    opbouwKop: 'Dertien niveaus, tien woorden per les',
+    opbouw1:
+      'Elk niveau heeft tien lessen en elke les tien woorden. Je begint bij begroetingen, getallen en familie, en eindigt bij grammatica en spreekwoorden. Op dit moment staan er <strong>1.273 woorden</strong> in, en elke maand komen er bij.',
+    kolNiveau: 'Niveau',
+    kolWaarover: 'Waarover',
+    kolWoorden: 'Woorden',
+    niveaunamen: [
+      'De basis', 'Dagelijks leven', 'Communicatie', 'Activiteiten',
+      'Natuur, cultuur & gesprek', 'Gesprekken & zinnetjes', 'Werk & maatschappij',
+      'Natuur & omgeving', 'Grammatica & spreekwoorden', 'Dagelijks leven in detail',
+      'Dorp, landbouw & ambacht', 'Lichaam & gezondheid', 'Mensen & gedrag',
+    ],
+    opname:
+      'Bij <strong>887 woorden</strong> zit een opname. Die zijn ingesproken door onze eigen taaldocent Mas Jadmiko, niveau voor niveau, en daarna woord voor woord uitgeknipt en nagelopen. Daarvoor stond er een computerstem, en die legde de klemtoon net verkeerd en maakte van een Javaanse klank een Nederlandse.',
+    overhoren:
+      'Heb je een les doorgenomen, dan overhoor je hem met kaartjes of met een quiz. Een balk bovenaan laat zien hoever je bent.',
+    gratislijst:
+      'Wil je eerst zien wat je krijgt? De <a href="%WOORDEN%" rel="noopener" target="_blank">102 woorden van niveau 1</a> staan gratis online, met de uitspraak erbij — van begroetingen en getallen tot eten en drinken.',
+    knopWoorden: 'Bekijk de gratis woordenlijst →',
+
+    kramaKicker: 'Wat Javaans anders maakt',
+    kramaKop: 'Ngoko en krama',
+    krama1:
+      'Dit verrast bijna iedereen die begint. Javaans heeft <strong>spreekniveaus</strong>: met wie je praat bepaalt welk woord je kiest. <em>Ngoko</em> gebruik je onder elkaar, tegen vrienden en kinderen. <em>Krama</em> is de beleefde vorm, tegen ouderen en tegen mensen die je met respect aanspreekt.',
+    krama2:
+      'Het gaat niet om een uitgang of een beleefd woordje erbij. Het zijn vaak compleet andere woorden:',
+    kolBetekenis: 'Nederlands',
+    betekenis: {
+      eten: 'eten', drinken: 'drinken', slapen: 'slapen',
+      komen: 'komen', gaan: 'gaan', zeggen: 'zeggen',
+    },
+
+    sjKicker: 'Eerlijk antwoord',
+    sjKop: 'En Surinaams-Javaans?',
+    sj1:
+      'Hierop wordt veel gezocht, dus het verdient een duidelijk antwoord: Cara Jawa leert het Javaans <strong>zoals het op Java gesproken wordt</strong>.',
+    sj2:
+      'Surinaams-Javaans komt daarvandaan. Het ging in 1890 mee met de eerste contractarbeiders die vanuit Batavia naar Suriname vertrokken, en heeft zich daarna ruim honderddertig jaar apart ontwikkeld — met woorden uit het Nederlands en het Sranantongo, en met een eigen klank. Wie met Surinaams-Javaans is opgegroeid herkent in Cara Jawa veel, maar niet alles.',
+    sj3:
+      'Dat verschil is geen probleem om weg te poetsen; het is een deel van het verhaal. Voor ons allebei: wij zijn een Surinaams-Javaanse gemeenschap die de taal van Java terugleert. Meer daarover staat op <a href="%SJ%">Surinaams-Javaans</a>.',
+
+    prijsKicker: 'Wat het kost',
+    prijsKop: 'Prijs',
+    prijs1: 'Cara Jawa kost <strong>€ 3 per maand</strong>.',
+    prijs2:
+      'De woorden worden aangedragen door de Javaanse taaldocent waarmee we samenwerken en door cursisten die tijdens de lessen vragen wat iets ook alweer was. Zo groeit de lijst elke maand.',
+    knopContact: 'Vraag naar de lessen',
+
+    vragenKicker: 'Veelgestelde vragen',
+    vragenKop: 'Over Javaans leren',
+    vragen: [
+      {
+        v: 'Waar kun je Javaans leren in Nederland?',
+        a: 'Stichting Gema Rasa heeft Cara Jawa, een Javaans woordenboek met lessen dat je in je browser opent op dictionary.carajawa.nl. Er staan 1.273 woorden in, verdeeld over dertien niveaus van elk tien lessen, met opnames van een Javaanse taaldocent.',
+      },
+      {
+        v: 'Wat kost Cara Jawa?',
+        a: 'Cara Jawa kost € 3 per maand. De woordenlijst van niveau 1 is gratis te lezen, zonder account.',
+      },
+      {
+        v: 'Moet ik iets installeren?',
+        a: 'Nee. Cara Jawa opent in je browser, op je telefoon net zo goed als op je laptop.',
+      },
+      {
+        v: 'Kan ik Javaanse woorden gratis bekijken?',
+        a: 'Ja. De 102 woorden van niveau 1 staan vrij te lezen op dictionary.carajawa.nl/woorden, met de Nederlandse en Engelse vertaling en een opname van de uitspraak. Daar heb je geen account voor nodig.',
+      },
+      {
+        v: 'Kan ik horen hoe de woorden klinken?',
+        a: 'Ja. Bij 887 woorden zit een opname, ingesproken door onze eigen taaldocent Mas Jadmiko. Dat is geen computerstem: die legde de klemtoon verkeerd en maakte van een Javaanse klank een Nederlandse.',
+      },
+      {
+        v: 'Wat is het verschil tussen ngoko en krama?',
+        a: 'Javaans heeft spreekniveaus. Ngoko gebruik je onder elkaar, tegen vrienden en kinderen; krama is de beleefde vorm, tegen ouderen en mensen die je met respect aanspreekt. Het zijn vaak compleet andere woorden: eten is mangan in ngoko en dhahar in krama.',
+      },
+      {
+        v: 'Leer ik hiermee Surinaams-Javaans?',
+        a: 'Niet precies. Cara Jawa leert het Javaans zoals het op Java gesproken wordt. Surinaams-Javaans komt daarvandaan — het ging in 1890 mee met de eerste contractarbeiders — maar heeft zich sindsdien apart ontwikkeld, met woorden uit het Nederlands en het Sranantongo. Wie met Surinaams-Javaans is opgegroeid herkent veel, maar niet alles.',
+      },
+      {
+        v: 'Hoeveel woorden moet ik kennen om iets te kunnen zeggen?',
+        a: 'Niveau 1 is daarvoor gemaakt: ruim honderd woorden met begroetingen, getallen, familie, tijd en eten. Daarmee kun je een gesprek openen en afsluiten.',
+      },
+    ],
   },
-  {
-    v: 'Wat kost Cara Jawa?',
-    a: `Cara Jawa kost € 3 per maand. Tot en met 31 oktober 2026 is het gratis te gebruiken.`,
+
+  en: {
+    titel: 'Learn Javanese: 1,273 words with pronunciation | Stichting Gema Rasa',
+    omschrijving:
+      'Learn Javanese, word by word. Cara Jawa: 1,273 words across 130 lessons, recorded by a Javanese language teacher. Runs in your browser, nothing to install.',
+    eyebrow: 'Cara Jawa',
+    kop: 'Learn Javanese',
+    heroTekst: 'Word by word, back to the language of your grandparents.',
+
+    lead:
+      'Many people with Javanese roots know the feeling: you hear your grandparents’ language, you catch pieces of it, but speaking it yourself no longer works. It has become a handful of loose words.',
+    intro2:
+      'That is also where it starts again. We built <strong>Cara Jawa</strong>, a Javanese dictionary with lessons that opens straight in your browser — on your phone as readily as on your laptop. Nothing to install. Every word is given in Dutch, English and Javanese, and you can search in all three.',
+    knopApp: 'Open Cara Jawa →',
+
+    opbouwKicker: 'How it is built',
+    opbouwKop: 'Thirteen levels, ten words a lesson',
+    opbouw1:
+      'Each level has ten lessons and each lesson ten words. You start with greetings, numbers and family, and end at grammar and proverbs. At the moment it holds <strong>1,273 words</strong>, and more are added every month.',
+    kolNiveau: 'Level',
+    kolWaarover: 'About',
+    kolWoorden: 'Words',
+    niveaunamen: [
+      'The basics', 'Everyday life', 'Communication', 'Activities',
+      'Nature, culture & conversation', 'Conversations & phrases', 'Work & society',
+      'Nature & surroundings', 'Grammar & proverbs', 'Everyday life in detail',
+      'Village, farming & crafts', 'Body & health', 'People & behaviour',
+    ],
+    opname:
+      '<strong>887 words</strong> come with a recording. They were spoken by our own language teacher Mas Jadmiko, level by level, then cut word by word and checked. Before that there was a computer voice, and it put the stress slightly wrong and turned a Javanese sound into a Dutch one.',
+    overhoren:
+      'Once you have worked through a lesson you test yourself on it with cards or a quiz. A bar at the top shows how far along you are.',
+    gratislijst:
+      'Want to see what you get first? The <a href="%WOORDEN%" rel="noopener" target="_blank">102 words of level 1</a> are online free, with the pronunciation — from greetings and numbers to food and drink.',
+    knopWoorden: 'See the free word list →',
+
+    kramaKicker: 'What makes Javanese different',
+    kramaKop: 'Ngoko and krama',
+    krama1:
+      'This surprises almost everyone who starts. Javanese has <strong>speech levels</strong>: who you are talking to decides which word you pick. <em>Ngoko</em> is what you use among equals, with friends and children. <em>Krama</em> is the polite form, for elders and for people you address with respect.',
+    krama2:
+      'It is not a matter of an ending or an added polite word. They are often completely different words:',
+    kolBetekenis: 'English',
+    betekenis: {
+      eten: 'to eat', drinken: 'to drink', slapen: 'to sleep',
+      komen: 'to come', gaan: 'to go', zeggen: 'to say',
+    },
+
+    sjKicker: 'A straight answer',
+    sjKop: 'And Surinamese Javanese?',
+    sj1:
+      'This gets asked a lot, so it deserves a clear answer: Cara Jawa teaches Javanese <strong>as it is spoken on Java</strong>.',
+    sj2:
+      'Surinamese Javanese comes from there. It travelled in 1890 with the first indentured labourers who left Batavia for Suriname, and has developed on its own for more than a hundred and thirty years since — taking in words from Dutch and Sranantongo, and gaining a sound of its own. Someone who grew up with Surinamese Javanese will recognise much of Cara Jawa, but not all of it.',
+    sj3:
+      'That difference is not a flaw to paper over; it is part of the story. For both of us: we are a Surinamese Javanese community relearning the language of Java. There is more about it on <a href="%SJ%">Surinamese Javanese</a>.',
+
+    prijsKicker: 'What it costs',
+    prijsKop: 'Price',
+    prijs1: 'Cara Jawa costs <strong>€ 3 a month</strong>.',
+    prijs2:
+      'The words are put forward by the Javanese language teacher we work with and by course members who ask, mid-lesson, what something was again. That is how the list grows each month.',
+    knopContact: 'Ask about the lessons',
+
+    vragenKicker: 'Frequently asked questions',
+    vragenKop: 'About learning Javanese',
+    vragen: [
+      {
+        v: 'Where can you learn Javanese in the Netherlands?',
+        a: 'Stichting Gema Rasa runs Cara Jawa, a Javanese dictionary with lessons that opens in your browser at dictionary.carajawa.nl. It holds 1,273 words across thirteen levels of ten lessons each, with recordings by a Javanese language teacher. Every word is given in Dutch, English and Javanese.',
+      },
+      {
+        v: 'What does Cara Jawa cost?',
+        a: 'Cara Jawa costs € 3 a month. The word list of level 1 is free to read, without an account.',
+      },
+      {
+        v: 'Do I have to install anything?',
+        a: 'No. Cara Jawa opens in your browser, on your phone as readily as on your laptop.',
+      },
+      {
+        v: 'Can I look at Javanese words for free?',
+        a: 'Yes. The 102 words of level 1 are free to read at dictionary.carajawa.nl/woorden, with the Dutch and English translation and a recording of the pronunciation. You need no account for that.',
+      },
+      {
+        v: 'Can I hear how the words sound?',
+        a: 'Yes. 887 words come with a recording, spoken by our own language teacher Mas Jadmiko. It is not a computer voice: that put the stress wrong and turned a Javanese sound into a Dutch one.',
+      },
+      {
+        v: 'What is the difference between ngoko and krama?',
+        a: 'Javanese has speech levels. Ngoko is what you use among equals, with friends and children; krama is the polite form, for elders and people you address with respect. They are often completely different words: to eat is mangan in ngoko and dhahar in krama.',
+      },
+      {
+        v: 'Will this teach me Surinamese Javanese?',
+        a: 'Not exactly. Cara Jawa teaches Javanese as it is spoken on Java. Surinamese Javanese comes from there — it travelled in 1890 with the first indentured labourers — but has developed on its own since, taking in words from Dutch and Sranantongo. Someone who grew up with Surinamese Javanese recognises much of it, but not all.',
+      },
+      {
+        v: 'How many words do I need to say something?',
+        a: 'Level 1 is built for exactly that: a hundred-odd words covering greetings, numbers, family, time and food. Enough to open and close a conversation.',
+      },
+    ],
   },
-  {
-    v: 'Moet ik iets installeren?',
-    a: 'Nee. Cara Jawa opent in je browser, op je telefoon net zo goed als op je laptop.',
+
+  id: {
+    titel: 'Belajar bahasa Jawa: 1.273 kata dengan lafalnya | Stichting Gema Rasa',
+    omschrijving:
+      'Belajar bahasa Jawa, kata demi kata. Cara Jawa: 1.273 kata dalam 130 pelajaran, direkam oleh guru bahasa Jawa. Jalan di peramban, tanpa pemasangan.',
+    eyebrow: 'Cara Jawa',
+    kop: 'Belajar bahasa Jawa',
+    heroTekst: 'Kata demi kata, kembali ke bahasa nenek dan kakek Anda.',
+
+    lead:
+      'Banyak orang berakar Jawa mengenal perasaan ini: Anda mendengar bahasa nenek dan kakek Anda, Anda menangkap sebagian, tetapi menuturkannya sendiri tidak lagi bisa. Yang tersisa hanya kata-kata lepas.',
+    intro2:
+      'Dari situ pula semuanya bisa dimulai lagi. Kami membuat <strong>Cara Jawa</strong>, kamus bahasa Jawa berisi pelajaran yang langsung terbuka di peramban Anda — di ponsel sama baiknya seperti di laptop. Tidak ada yang perlu dipasang. Setiap kata tercantum dalam bahasa Belanda, Inggris dan Jawa; bahasa Indonesia belum ada.',
+    knopApp: 'Buka Cara Jawa →',
+
+    opbouwKicker: 'Susunannya',
+    opbouwKop: 'Tiga belas tingkat, sepuluh kata per pelajaran',
+    opbouw1:
+      'Setiap tingkat berisi sepuluh pelajaran dan setiap pelajaran sepuluh kata. Anda mulai dari sapaan, angka dan keluarga, dan berakhir pada tata bahasa dan peribahasa. Saat ini tersedia <strong>1.273 kata</strong>, dan setiap bulan bertambah.',
+    kolNiveau: 'Tingkat',
+    kolWaarover: 'Tentang',
+    kolWoorden: 'Kata',
+    niveaunamen: [
+      'Dasar', 'Kehidupan sehari-hari', 'Komunikasi', 'Kegiatan',
+      'Alam, budaya & percakapan', 'Percakapan & kalimat', 'Kerja & masyarakat',
+      'Alam & lingkungan', 'Tata bahasa & peribahasa', 'Kehidupan sehari-hari lebih rinci',
+      'Desa, pertanian & kerajinan', 'Tubuh & kesehatan', 'Manusia & perilaku',
+    ],
+    opname:
+      'Sebanyak <strong>887 kata</strong> disertai rekaman. Rekaman itu dituturkan guru bahasa kami sendiri, Mas Jadmiko, tingkat demi tingkat, lalu dipotong kata demi kata dan diperiksa. Sebelumnya dipakai suara komputer, dan suara itu menaruh tekanan sedikit keliru serta mengubah bunyi Jawa menjadi bunyi Belanda.',
+    overhoren:
+      'Setelah menyelesaikan satu pelajaran, Anda mengujinya dengan kartu atau kuis. Sebuah bilah di atas menunjukkan sudah sejauh mana Anda.',
+    gratislijst:
+      'Ingin melihat dulu apa yang Anda dapat? <a href="%WOORDEN%" rel="noopener" target="_blank">102 kata tingkat 1</a> tersedia gratis daring, lengkap dengan lafalnya — dari sapaan dan angka sampai makanan dan minuman.',
+    knopWoorden: 'Lihat daftar kata gratis →',
+
+    kramaKicker: 'Yang membuat bahasa Jawa berbeda',
+    kramaKop: 'Ngoko dan krama',
+    krama1:
+      'Hal ini mengejutkan hampir semua orang yang baru mulai. Bahasa Jawa punya <strong>tingkat tutur</strong>: dengan siapa Anda berbicara menentukan kata mana yang Anda pilih. <em>Ngoko</em> dipakai di antara sesama, kepada teman dan anak-anak. <em>Krama</em> adalah bentuk halus, untuk orang yang lebih tua dan orang yang Anda hormati.',
+    krama2:
+      'Ini bukan soal akhiran atau tambahan kata sopan. Sering kali kata-katanya benar-benar berbeda:',
+    kolBetekenis: 'Indonesia',
+    betekenis: {
+      eten: 'makan', drinken: 'minum', slapen: 'tidur',
+      komen: 'datang', gaan: 'pergi', zeggen: 'berkata',
+    },
+
+    sjKicker: 'Jawaban jujur',
+    sjKop: 'Dan bahasa Jawa Suriname?',
+    sj1:
+      'Pertanyaan ini sering muncul, jadi pantas dijawab dengan jelas: Cara Jawa mengajarkan bahasa Jawa <strong>seperti yang dituturkan di Jawa</strong>.',
+    sj2:
+      'Bahasa Jawa Suriname berasal dari sana. Ia ikut berlayar pada 1890 bersama buruh kontrak pertama yang berangkat dari Batavia ke Suriname, dan sejak itu berkembang sendiri lebih dari seratus tiga puluh tahun — menyerap kata dari bahasa Belanda dan Sranantongo, dan memperoleh bunyinya sendiri. Orang yang tumbuh dengan bahasa Jawa Suriname akan mengenali banyak bagian Cara Jawa, tetapi tidak semuanya.',
+    sj3:
+      'Perbedaan itu bukan cacat yang perlu ditutupi; itu bagian dari ceritanya. Bagi kami berdua: kami masyarakat Jawa Suriname yang sedang belajar kembali bahasa Jawa dari Jawa. Selengkapnya ada di <a href="%SJ%">Jawa Suriname</a>.',
+
+    prijsKicker: 'Biayanya',
+    prijsKop: 'Harga',
+    prijs1: 'Cara Jawa berbiaya <strong>€ 3 per bulan</strong>.',
+    prijs2:
+      'Kata-katanya diusulkan oleh guru bahasa Jawa yang bekerja sama dengan kami dan oleh peserta kursus yang di tengah pelajaran bertanya apa lagi sebuah kata. Begitulah daftarnya bertambah setiap bulan.',
+    knopContact: 'Tanya tentang pelajarannya',
+
+    vragenKicker: 'Pertanyaan yang sering diajukan',
+    vragenKop: 'Tentang belajar bahasa Jawa',
+    vragen: [
+      {
+        v: 'Di mana bisa belajar bahasa Jawa di Belanda?',
+        a: 'Stichting Gema Rasa punya Cara Jawa, kamus bahasa Jawa berisi pelajaran yang terbuka di peramban Anda di dictionary.carajawa.nl. Berisi 1.273 kata dalam tiga belas tingkat yang masing-masing sepuluh pelajaran, dengan rekaman dari guru bahasa Jawa. Setiap kata tercantum dalam bahasa Belanda, Inggris dan Jawa.',
+      },
+      {
+        v: 'Berapa biaya Cara Jawa?',
+        a: 'Cara Jawa berbiaya € 3 per bulan. Daftar kata tingkat 1 bisa dibaca gratis, tanpa akun.',
+      },
+      {
+        v: 'Apakah saya perlu memasang sesuatu?',
+        a: 'Tidak. Cara Jawa terbuka di peramban Anda, di ponsel sama baiknya seperti di laptop.',
+      },
+      {
+        v: 'Bisakah saya melihat kata-kata Jawa secara gratis?',
+        a: 'Bisa. 102 kata tingkat 1 bebas dibaca di dictionary.carajawa.nl/woorden, lengkap dengan terjemahan Belanda dan Inggris serta rekaman lafalnya. Untuk itu Anda tidak perlu akun.',
+      },
+      {
+        v: 'Bisakah saya mendengar bunyi kata-katanya?',
+        a: 'Bisa. Sebanyak 887 kata disertai rekaman yang dituturkan guru bahasa kami sendiri, Mas Jadmiko. Itu bukan suara komputer: suara komputer menaruh tekanan keliru dan mengubah bunyi Jawa menjadi bunyi Belanda.',
+      },
+      {
+        v: 'Apa bedanya ngoko dan krama?',
+        a: 'Bahasa Jawa punya tingkat tutur. Ngoko dipakai di antara sesama, kepada teman dan anak-anak; krama adalah bentuk halus, untuk orang yang lebih tua dan orang yang Anda hormati. Sering kali kata-katanya benar-benar berbeda: makan adalah mangan dalam ngoko dan dhahar dalam krama.',
+      },
+      {
+        v: 'Apakah dengan ini saya belajar bahasa Jawa Suriname?',
+        a: 'Tidak persis. Cara Jawa mengajarkan bahasa Jawa seperti yang dituturkan di Jawa. Bahasa Jawa Suriname berasal dari sana — ia ikut pada 1890 bersama buruh kontrak pertama — tetapi sejak itu berkembang sendiri, dengan kata-kata dari bahasa Belanda dan Sranantongo. Orang yang tumbuh dengannya mengenali banyak, tetapi tidak semuanya.',
+      },
+      {
+        v: 'Berapa kata yang perlu saya kuasai untuk bisa berbicara?',
+        a: 'Tingkat 1 dibuat persis untuk itu: seratus kata lebih berisi sapaan, angka, keluarga, waktu dan makanan. Cukup untuk membuka dan menutup percakapan.',
+      },
+    ],
   },
-  {
-    v: 'Kan ik Javaanse woorden gratis bekijken?',
-    a: 'Ja. De 102 woorden van niveau 1 staan vrij te lezen op dictionary.carajawa.nl/woorden, met de Nederlandse en Engelse vertaling en een opname van de uitspraak. Daar heb je geen account voor nodig.',
-  },
-  {
-    v: 'Kan ik horen hoe de woorden klinken?',
-    a: 'Ja. Bij 887 woorden zit een opname, ingesproken door onze eigen taaldocent Mas Jadmiko. Dat is geen computerstem: die legde de klemtoon verkeerd en maakte van een Javaanse klank een Nederlandse.',
-  },
-  {
-    v: 'Wat is het verschil tussen ngoko en krama?',
-    a: 'Javaans heeft spreekniveaus. Ngoko gebruik je onder elkaar, tegen vrienden en kinderen; krama is de beleefde vorm, tegen ouderen en mensen die je met respect aanspreekt. Het zijn vaak compleet andere woorden: eten is mangan in ngoko en dhahar in krama.',
-  },
-  {
-    v: 'Leer ik hiermee Surinaams-Javaans?',
-    a: 'Niet precies. Cara Jawa leert het Javaans zoals het op Java gesproken wordt. Surinaams-Javaans komt daarvandaan — het ging in 1890 mee met de eerste contractarbeiders — maar heeft zich sindsdien apart ontwikkeld, met woorden uit het Nederlands en het Sranantongo. Wie met Surinaams-Javaans is opgegroeid herkent veel, maar niet alles.',
-  },
-  {
-    v: 'Hoeveel woorden moet ik kennen om iets te kunnen zeggen?',
-    a: 'Niveau 1 is daarvoor gemaakt: ruim honderd woorden met begroetingen, getallen, familie, tijd en eten. Daarmee kun je een gesprek openen en afsluiten.',
-  },
-];
+};
+
+const c = INHOUD[taal] ?? INHOUD.nl;
+const links = { '%WOORDEN%': WOORDEN, '%SJ%': pad(taal, '/surinaams-javaans') };
+const vul = (tekst) =>
+  Object.entries(links).reduce((t, [sleutel, waarde]) => t.split(sleutel).join(waarde), tekst);
 ---
-<Base
-  taal={taal}
-  title="Javaans leren: 1.273 woorden met uitspraak | Stichting Gema Rasa"
-  description="Javaans leren, woord voor woord. Cara Jawa: 1.273 woorden in 130 lessen, ingesproken door een Javaanse taaldocent. In je browser, zonder installeren."
->
+<Base taal={taal} title={c.titel} description={c.omschrijving}>
   <PageHero
     sleutel="javaans-leren"
-    eyebrow="Cara Jawa"
-    titel="Javaans leren"
-    tekst="Woord voor woord terug naar de taal van je oma en opa."
+    eyebrow={c.eyebrow}
+    titel={c.kop}
+    tekst={c.heroTekst}
     foto="/assets/perf3.jpg"
   />
 
   <section class="block">
     <div class="wrap">
       <div class="prose">
-        <p class="lead">
-          Veel mensen met Javaanse wortels kennen het gevoel: je hoort de taal van je oma en opa,
-          je begrijpt er stukjes van, maar zelf spreken lukt niet meer. Het zijn losse woorden
-          geworden.
-        </p>
-        <p>
-          Daar begint het ook weer. Wij maakten <strong>Cara Jawa</strong>, een Javaans
-          woordenboek met lessen dat je gewoon in je browser opent — op je telefoon net zo goed
-          als op je laptop. Niets installeren. Elk woord staat er in het Nederlands, het Engels en
-          het Javaans, en je kunt in alle drie zoeken.
-        </p>
+        <p class="lead">{c.lead}</p>
+        <p set:html={c.intro2} />
       </div>
       <p class="jlknoppen">
-        <a class="btn gold" href={APP} rel="noopener" target="_blank">Open Cara Jawa →</a>
+        <a class="btn gold" href={APP} rel="noopener" target="_blank">{c.knopApp}</a>
       </p>
     </div>
   </section>
@@ -141,45 +415,33 @@ const vragen = [
   <section class="block vervolg">
     <div class="wrap">
       <div class="section-head">
-        <span class="kicker">De opbouw</span>
-        <h2>Dertien niveaus, tien woorden per les</h2>
+        <span class="kicker">{c.opbouwKicker}</span>
+        <h2>{c.opbouwKop}</h2>
       </div>
       <div class="prose">
-        <p>
-          Elk niveau heeft tien lessen en elke les tien woorden. Je begint bij begroetingen,
-          getallen en familie, en eindigt bij grammatica en spreekwoorden. Op dit moment staan er
-          <strong>1.273 woorden</strong> in, en elke maand komen er bij.
-        </p>
+        <p set:html={c.opbouw1} />
       </div>
       <div class="tabelwrap">
         <table class="jltabel">
-          <thead><tr><th>Niveau</th><th>Waarover</th><th>Woorden</th></tr></thead>
+          <thead><tr><th>{c.kolNiveau}</th><th>{c.kolWaarover}</th><th>{c.kolWoorden}</th></tr></thead>
           <tbody>
             {niveaus.map((n) => (
-              <tr><td>{n.nr}</td><td><strong>{n.naam}</strong></td><td>{n.woorden}</td></tr>
+              <tr>
+                <td>{n.nr}</td>
+                <td><strong>{c.niveaunamen[n.nr - 1]}</strong></td>
+                <td>{n.woorden}</td>
+              </tr>
             ))}
           </tbody>
         </table>
       </div>
       <div class="prose">
-        <p>
-          Bij <strong>887 woorden</strong> zit een opname. Die zijn ingesproken door
-          onze eigen taaldocent Mas Jadmiko, niveau voor niveau, en daarna woord voor woord
-          uitgeknipt en nagelopen. Daarvoor stond er een computerstem, en die legde de klemtoon
-          net verkeerd en maakte van een Javaanse klank een Nederlandse.
-        </p>
-        <p>
-          Heb je een les doorgenomen, dan overhoor je hem met kaartjes of met een quiz. Een balk
-          bovenaan laat zien hoever je bent.
-        </p>
-        <p>
-          Wil je eerst zien wat je krijgt? De <a href={WOORDEN} rel="noopener" target="_blank">102
-          woorden van niveau 1</a> staan gratis online, met de uitspraak erbij — van begroetingen
-          en getallen tot eten en drinken.
-        </p>
+        <p set:html={c.opname} />
+        <p>{c.overhoren}</p>
+        <p set:html={vul(c.gratislijst)} />
       </div>
       <p class="jlknoppen">
-        <a class="btn" href={WOORDEN} rel="noopener" target="_blank">Bekijk de gratis woordenlijst →</a>
+        <a class="btn" href={WOORDEN} rel="noopener" target="_blank">{c.knopWoorden}</a>
       </p>
     </div>
   </section>
@@ -187,27 +449,23 @@ const vragen = [
   <section class="block vervolg">
     <div class="wrap">
       <div class="section-head">
-        <span class="kicker">Wat Javaans anders maakt</span>
-        <h2>Ngoko en krama</h2>
+        <span class="kicker">{c.kramaKicker}</span>
+        <h2>{c.kramaKop}</h2>
       </div>
       <div class="prose">
-        <p>
-          Dit verrast bijna iedereen die begint. Javaans heeft <strong>spreekniveaus</strong>: met
-          wie je praat bepaalt welk woord je kiest. <em>Ngoko</em> gebruik je onder elkaar, tegen
-          vrienden en kinderen. <em>Krama</em> is de beleefde vorm, tegen ouderen en tegen mensen
-          die je met respect aanspreekt.
-        </p>
-        <p>
-          Het gaat niet om een uitgang of een beleefd woordje erbij. Het zijn vaak compleet andere
-          woorden:
-        </p>
+        <p set:html={c.krama1} />
+        <p>{c.krama2}</p>
       </div>
       <div class="tabelwrap">
         <table class="jltabel">
-          <thead><tr><th>Nederlands</th><th>Ngoko</th><th>Krama</th></tr></thead>
+          <thead><tr><th>{c.kolBetekenis}</th><th>Ngoko</th><th>Krama</th></tr></thead>
           <tbody>
             {beleefd.map((b) => (
-              <tr><td>{b.nl}</td><td class="jw">{b.ngoko}</td><td><strong>{b.krama}</strong></td></tr>
+              <tr>
+                <td>{c.betekenis[b.sleutel]}</td>
+                <td class="jw">{b.ngoko}</td>
+                <td><strong>{b.krama}</strong></td>
+              </tr>
             ))}
           </tbody>
         </table>
@@ -218,25 +476,13 @@ const vragen = [
   <section class="block vervolg">
     <div class="wrap">
       <div class="section-head">
-        <span class="kicker">Eerlijk antwoord</span>
-        <h2>En Surinaams-Javaans?</h2>
+        <span class="kicker">{c.sjKicker}</span>
+        <h2>{c.sjKop}</h2>
       </div>
       <div class="prose">
-        <p>
-          Hierop wordt veel gezocht, dus het verdient een duidelijk antwoord: Cara Jawa leert het
-          Javaans <strong>zoals het op Java gesproken wordt</strong>.
-        </p>
-        <p>
-          Surinaams-Javaans komt daarvandaan. Het ging in 1890 mee met de eerste contractarbeiders
-          die vanuit Batavia naar Suriname vertrokken, en heeft zich daarna ruim honderddertig
-          jaar apart ontwikkeld — met woorden uit het Nederlands en het Sranantongo, en met een
-          eigen klank. Wie met Surinaams-Javaans is opgegroeid herkent in Cara Jawa veel, maar
-          niet alles.
-        </p>
-        <p>
-          Dat verschil is geen probleem om weg te poetsen; het is een deel van het verhaal. Voor
-          ons allebei: wij zijn een Surinaams-Javaanse gemeenschap die de taal van Java terugleert.
-        </p>
+        <p set:html={c.sj1} />
+        <p>{c.sj2}</p>
+        <p set:html={vul(c.sj3)} />
       </div>
     </div>
   </section>
@@ -244,46 +490,21 @@ const vragen = [
   <section class="block vervolg">
     <div class="wrap">
       <div class="section-head">
-        <span class="kicker">Wat het kost</span>
-        <h2>Prijs</h2>
+        <span class="kicker">{c.prijsKicker}</span>
+        <h2>{c.prijsKop}</h2>
       </div>
       <div class="prose">
-        <p>
-          Cara Jawa kost <strong>€ 3 per maand</strong>.
-          {nogGratis && (
-            <span data-tot={GRATIS_TOT}> Tot en met 31 oktober 2026 is het gratis te gebruiken,
-            dus je kunt eerst kijken of het bij je past.</span>
-          )}
-        </p>
-        <p>
-          De woorden worden aangedragen door de Javaanse taaldocent waarmee we samenwerken en door
-          cursisten die tijdens de lessen vragen wat iets ook alweer was. Zo groeit de lijst elke
-          maand.
-        </p>
+        <p set:html={c.prijs1} />
+        <p>{c.prijs2}</p>
       </div>
       <p class="jlknoppen">
-        <a class="btn gold" href={APP} rel="noopener" target="_blank">Open Cara Jawa →</a>
-        <a class="btn" href={pad(taal, '/contact')}>Vraag naar de lessen</a>
+        <a class="btn gold" href={APP} rel="noopener" target="_blank">{c.knopApp}</a>
+        <a class="btn" href={pad(taal, '/contact')}>{c.knopContact}</a>
       </p>
     </div>
   </section>
 
-  <Vragen kicker="Veelgestelde vragen" titel="Over Javaans leren" vragen={vragen} />
-
-  {/*
-    De gratis-regel weghalen zodra de dag voorbij is.
-
-    De pagina is statisch: `nogGratis` wordt bepaald op het moment van
-    bouwen, en er wordt pas opnieuw gebouwd als er iets verandert. Zonder
-    dit zou er op 1 november nog "tot en met 31 oktober gratis" staan,
-    afhankelijk van wanneer er toevallig is uitgerold. Dit kijkt in de
-    browser van de bezoeker, dus het klopt altijd.
-  */}
-  <script is:inline>
-    document.querySelectorAll('[data-tot]').forEach(function (el) {
-      if (new Date() > new Date(el.dataset.tot + 'T23:59:59')) el.remove();
-    });
-  </script>
+  <Vragen kicker={c.vragenKicker} titel={c.vragenKop} vragen={c.vragen} />
 </Base>
 
 <style>
