@@ -1,0 +1,304 @@
+---
+/**
+ * Gema Wayang — zaterdag 27 februari 2027, Museum Sophiahof, Den Haag.
+ *
+ * Een middag met wayang kulit en gamelan: de kinder-dalangs van Jiwa Manunggal
+ * spelen, daarna maakt iedereen een eigen wayangpop en speelt ermee achter het
+ * scherm. Twee soorten kaarten: meedoen en kijken.
+ *
+ * In het groen en goud van de stichting zelf, niet in een eigen huisstijl
+ * zoals Gema Batik: de kaartverkoop in de winkel staat ook in dat groen, dus
+ * de pagina en de winkel horen zo zichtbaar bij elkaar. Alle stijlen hangen
+ * onder .gw zodat ze de rest van de site niet raken.
+ *
+ * De foto's komen uit het album 'Wayang Kulit - Pasar Budaya Rotterdam Ahoy'
+ * (Fedora Jadi Photography) en staan in public/assets.
+ *
+ * Alleen Nederlands; /en/ en /id/ bestaan wel maar staan op noindex.
+ * De ticketknoppen wijzen naar de kaartverkoop in de winkel (tickets/gema-wayang).
+ */
+import { taalPaden } from '../../i18n/index.ts';
+export const getStaticPaths = taalPaden;
+const { taal } = Astro.props;
+import Base from '../../layouts/Base.astro';
+
+const TICKETS = 'https://winkel.stichtinggemarasa.com/tickets/gema-wayang';
+const omschrijving =
+  'Gema Wayang: kijk naar wayang kulit door kinder-dalangs, maak je eigen wayangpop en speel mee achter het scherm. Zaterdag 27 februari 2027, Museum Sophiahof, Den Haag.';
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: 'Gema Wayang',
+  description: omschrijving,
+  startDate: '2027-02-27T13:00:00+01:00',
+  endDate: '2027-02-27T16:30:00+01:00',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  eventStatus: 'https://schema.org/EventScheduled',
+  location: {
+    '@type': 'Place',
+    name: 'Museum Sophiahof',
+    address: { '@type': 'PostalAddress', streetAddress: 'Sophialaan 10', addressLocality: 'Den Haag', addressCountry: 'NL' },
+  },
+  organizer: { '@type': 'Organization', name: 'Stichting Gema Rasa', url: 'https://www.stichtinggemarasa.com' },
+  offers: [
+    { '@type': 'Offer', name: 'Meedoen, volwassene', price: '25.00', priceCurrency: 'EUR', url: TICKETS },
+    { '@type': 'Offer', name: 'Meedoen, kind t/m 12 jaar', price: '15.00', priceCurrency: 'EUR', url: TICKETS },
+    { '@type': 'Offer', name: 'Kijken', price: '7.50', priceCurrency: 'EUR', url: TICKETS },
+  ],
+};
+---
+<Base
+  taal={taal}
+  title="Gema Wayang · zaterdag 27 februari 2027 · Museum Sophiahof — Stichting Gema Rasa"
+  description={omschrijving}
+  ogImage="/assets/gema-wayang-og.jpg"
+  jsonld={jsonld}
+  noindex={taal !== 'nl'}
+>
+<div class="gw">
+  <section class="gw-hero gw-kawung">
+    <div class="gw-wrap gw-hero-grid">
+      <div>
+        <p class="gw-eyebrow gw-goud">Wayang kulit en gamelan voor alle leeftijden</p>
+        <h1>Gema Wayang</h1>
+        <p class="gw-intro">Kijk naar het Javaanse schaduwspel, gespeeld door kinder-dalangs. Maak daarna je eigen wayangpop en speel zelf mee achter het scherm.</p>
+        <ul class="gw-facts">
+          <li>Zaterdag 27 februari 2027</li>
+          <li>13.00 tot 16.30 uur</li>
+          <li>Museum Sophiahof, Den Haag</li>
+        </ul>
+        <div class="gw-knoppen">
+          <a class="gw-btn" href="#kaarten">Doe mee</a>
+          <a class="gw-meer" href="#programma">Bekijk het programma</a>
+        </div>
+      </div>
+      <figure class="gw-foto">
+        <img src="/assets/gema-wayang-scherm.jpg" alt="Wayang kulit: de schaduwen van een gunungan en een olifant op het scherm" width="1600" height="1066" />
+        <figcaption>Foto: Fedora Jadi Photography</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="gw-sec">
+    <div class="gw-wrap">
+      <p class="gw-eyebrow">Wat ga je doen?</p>
+      <h2>Kijken, maken en spelen</h2>
+      <p class="gw-lead">Gema Wayang is een middag in drie stappen. Je hebt geen ervaring nodig en al het materiaal ligt voor je klaar.</p>
+      <div class="gw-steps">
+        <div class="gw-step"><h3>Kijk</h3><p>De middag begint met wayang kulit, begeleid door gamelangroep Jiwa Manunggal. Daarna mag je achter het scherm kijken: de lamp, de poppen en hoe een dalang ze laat leven.</p></div>
+        <div class="gw-step"><h3>Maak</h3><p>Je kiest een figuur en maakt je eigen wayangpop, met bewegende armen. Er is een eenvoudige versie en een verfijnde, waarbij je het patroon in de pop prikt.</p></div>
+        <div class="gw-step"><h3>Speel</h3><p>Je probeert de gamelan en sluit af met je eigen pop achter het scherm, op live muziek. De pop neem je mee naar huis.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gw-sec gw-kawung gw-donker">
+    <div class="gw-wrap gw-twee">
+      <div>
+        <p class="gw-eyebrow gw-goud">De dalangs</p>
+        <h2>Kinderen leiden het schaduwspel</h2>
+        <p>De dalang is de poppenspeler die het verhaal vertelt en alle figuren een stem geeft. Bij Gema Wayang zijn dat kinderen uit onze eigen gamelangroep.</p>
+        <p>Zij laten zien dat de (Surinaams-)Javaanse cultuur wordt doorgegeven, en dat jij het ook kunt leren.</p>
+      </div>
+      <figure class="gw-foto">
+        <img src="/assets/gema-wayang-dalang.jpg" alt="Een jonge dalang achter het scherm, met de wayangpoppen van een tijger en een hert" loading="lazy" width="1600" height="1066" />
+        <figcaption>Foto: Fedora Jadi Photography</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="gw-sec" id="programma">
+    <div class="gw-wrap">
+      <p class="gw-eyebrow">Programma</p>
+      <h2>Zo ziet de middag eruit</h2>
+      <p class="gw-lead">Alles gebeurt in de Sophiazaal. De deur gaat open om 12.45 uur.</p>
+      <ol class="gw-tl">
+        <li><time>13.00</time><div><strong>Welkom</strong><span>Wat is wayang kulit en waar komt het vandaan?</span></div></li>
+        <li><time>13.15</time><div><strong>Wayang kulit met gamelan</strong><span>Gespeeld door de kinder-dalangs van Jiwa Manunggal</span></div></li>
+        <li><time>13.40</time><div><strong>Achter het scherm</strong><span>De lamp, de gunungan en de Punakawan van dichtbij</span></div></li>
+        <li><time>14.00</time><div><strong>Maak je eigen wayangpop</strong></div></li>
+        <li><time>15.00</time><div><strong>Pauze</strong><span>Thee, koffie of water met een hapje van het museumcafé</span></div></li>
+        <li><time>15.15</time><div><strong>Gamelan proberen</strong><span>Een eenvoudig ritme op saron, bonang en gong</span></div></li>
+        <li><time>15.45</time><div><strong>Speel mee achter het scherm</strong><span>Met je eigen pop, op live gamelan</span></div></li>
+        <li><time>16.30</time><div><strong>Einde</strong></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="gw-sec gw-wit" id="kaarten">
+    <div class="gw-wrap">
+      <p class="gw-eyebrow">Kaarten</p>
+      <h2>Doe mee of kom kijken</h2>
+      <p class="gw-lead">Kies een kaart om mee te doen, of kom kijken als je liever niet knutselt. Het aantal plekken is beperkt.</p>
+      <div class="gw-cards">
+        <div class="gw-card">
+          <h3>Meedoen, volwassene</h3>
+          <div class="gw-prijs">€ 25</div>
+          <ul>
+            <li>Voorstelling en uitleg</li>
+            <li>Je eigen wayangpop, inclusief materiaal</li>
+            <li>Gamelan proberen</li>
+            <li>Thee, koffie of water met een hapje</li>
+          </ul>
+          <a class="gw-btn gw-btn-donker" href={TICKETS}>Koop je kaart</a>
+        </div>
+        <div class="gw-card">
+          <h3>Meedoen, kind t/m 12 jaar</h3>
+          <div class="gw-prijs">€ 15</div>
+          <ul>
+            <li>Hetzelfde programma</li>
+            <li>Een sjabloon op kinderniveau</li>
+            <li>Samen met een volwassene</li>
+            <li>Thee, koffie of water met een hapje</li>
+          </ul>
+          <a class="gw-btn gw-btn-donker" href={TICKETS}>Koop je kaart</a>
+        </div>
+        <div class="gw-card gw-card-kijk">
+          <h3>Kijken</h3>
+          <div class="gw-prijs">€ 7,50</div>
+          <ul>
+            <li>Voorstelling en uitleg</li>
+            <li>Het slot met alle poppen</li>
+            <li>Thee, koffie of water met een hapje</li>
+          </ul>
+          <a class="gw-btn" href={TICKETS}>Koop je kaart</a>
+        </div>
+      </div>
+      <p class="gw-incl">Bij elke kaart krijg je thee, koffie of water met een hapje van het museumcafé.</p>
+    </div>
+  </section>
+
+  <section class="gw-sec">
+    <div class="gw-wrap gw-info">
+      <div>
+        <p class="gw-eyebrow">Praktisch</p>
+        <h2>Waar en wanneer</h2>
+        <h3>Datum en tijd</h3>
+        <p>Zaterdag 27 februari 2027<br />13.00 tot 16.30 uur, deur open om 12.45 uur</p>
+        <h3>Plaats</h3>
+        <p>Sophiazaal, Museum Sophiahof<br />Sophialaan 10, 2514 JR Den Haag</p>
+        <h3>Voor wie</h3>
+        <p>Iedereen vanaf 6 jaar. Kinderen komen samen met een volwassene.</p>
+      </div>
+      <div>
+        <p class="gw-eyebrow">Veelgestelde vragen</p>
+        <h2>Goed om te weten</h2>
+        <details open>
+          <summary>Moet ik ervaring hebben?</summary>
+          <p>Nee. Je krijgt uitleg bij elke stap en er zijn begeleiders aan de tafels.</p>
+        </details>
+        <details>
+          <summary>Kan ik ook alleen komen kijken?</summary>
+          <p>Ja. Met een kaart om te kijken zie je de voorstelling, de uitleg en het slot. Tijdens het maken kijk je mee aan de tafels.</p>
+        </details>
+        <details>
+          <summary>Mag ik mijn pop mee naar huis nemen?</summary>
+          <p>Ja, de pop die je maakt is van jou.</p>
+        </details>
+        <details>
+          <summary>Moet ik iets meenemen?</summary>
+          <p>Nee, al het materiaal ligt klaar.</p>
+        </details>
+        <details>
+          <summary>Zit eten en drinken bij de prijs?</summary>
+          <p>Ja. Bij elke kaart krijg je in de pauze thee, koffie of water met een hapje van het museumcafé.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="gw-slot">
+    <div class="gw-wrap gw-slot-rij">
+      <h2>Speel jij mee achter het scherm?</h2>
+      <a class="gw-btn gw-btn-donker" href={TICKETS}>Koop je kaart</a>
+    </div>
+  </section>
+
+  <section class="gw-sec gw-partners">
+    <div class="gw-wrap">
+      <p class="gw-eyebrow">Gema Wayang is een samenwerking van</p>
+      <ul>
+        <li>Stichting Gema Rasa</li>
+        <li>Gamelangroep Jiwa Manunggal</li>
+        <li>Museum Sophiahof</li>
+      </ul>
+    </div>
+  </section>
+</div>
+</Base>
+
+<style>
+  .gw{--groen:#09351f;--groen2:#13663d;--goud:#efc83e;--roest:#a84e18;--creme:#f4f3e8;--papier:#fbfaf3;--inkt:#1a1a31;--grijs:#5e5e5e;--lijn:#09351f24;
+    background:var(--creme);color:var(--inkt);font-family:'Poppins',system-ui,sans-serif;font-size:17px;line-height:1.6}
+  .gw h1,.gw h2,.gw h3{font-family:'Bricolage Grotesque','Poppins',system-ui,sans-serif;color:var(--groen);margin:0;line-height:1.1;letter-spacing:normal;text-wrap:balance}
+  .gw h2{font-size:clamp(30px,5vw,42px);font-weight:700;margin-bottom:12px}
+  .gw p{margin:0 0 14px}
+  .gw-wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .gw-sec{padding:72px 0}
+  .gw-wit{background:var(--papier);border-top:1px solid var(--lijn);border-bottom:1px solid var(--lijn)}
+  .gw-kawung{background-color:var(--groen);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23efc83e' stroke-width='1.1' opacity='.16'%3E%3Cellipse cx='32' cy='19' rx='11.5' ry='7'/%3E%3Cellipse cx='32' cy='45' rx='11.5' ry='7'/%3E%3Cellipse cx='19' cy='32' rx='7' ry='11.5'/%3E%3Cellipse cx='45' cy='32' rx='7' ry='11.5'/%3E%3Cellipse cx='0' cy='0' rx='11.5' ry='7'/%3E%3Cellipse cx='64' cy='0' rx='11.5' ry='7'/%3E%3Cellipse cx='0' cy='64' rx='11.5' ry='7'/%3E%3Cellipse cx='64' cy='64' rx='11.5' ry='7'/%3E%3C/g%3E%3C/svg%3E")}
+  .gw .gw-eyebrow{font-weight:500;color:var(--roest);margin:0 0 8px}
+  .gw .gw-goud{color:var(--goud)}
+  .gw .gw-lead{color:var(--grijs);max-width:60ch}
+  .gw-hero{color:var(--creme)}
+  .gw-hero-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center;padding-top:80px;padding-bottom:80px}
+  .gw .gw-hero h1{color:var(--creme);font-size:clamp(54px,9vw,104px);font-weight:700;letter-spacing:-.02em}
+  .gw .gw-intro{max-width:52ch;margin:18px 0 0;font-size:20px;color:#f4f3e8eb}
+  .gw-facts{display:flex;flex-wrap:wrap;gap:10px 12px;margin:28px 0 32px;padding:0;list-style:none}
+  .gw-facts li{border:1px solid #efc83e80;border-radius:999px;padding:8px 16px;font-weight:500;font-variant-numeric:tabular-nums}
+  .gw-knoppen{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+  .gw .gw-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border-radius:999px;background:var(--goud);color:var(--groen);font-weight:600;text-decoration:none}
+  .gw .gw-btn:hover{background:#f6d862;color:var(--groen)}
+  .gw .gw-btn-donker{background:var(--groen);color:var(--creme)}
+  .gw .gw-btn-donker:hover{background:var(--groen2);color:var(--creme)}
+  .gw .gw-meer{color:var(--creme);font-weight:500}
+  .gw-foto{margin:0}
+  .gw-foto img{width:100%;height:auto;display:block;border-radius:14px;aspect-ratio:3/2;object-fit:cover}
+  .gw-foto figcaption{font-size:13px;margin-top:8px;color:#f4f3e8b3}
+  .gw-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:32px;counter-reset:s}
+  .gw-step{background:var(--papier);border:1px solid var(--lijn);border-radius:14px;padding:26px 24px}
+  .gw-step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--goud);color:var(--groen);font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:20px;margin-bottom:14px}
+  .gw .gw-step h3{font-size:24px;margin-bottom:8px}
+  .gw .gw-step p{color:var(--grijs);font-size:16px;margin:0}
+  .gw-donker{color:#f4f3e8e6}
+  .gw .gw-donker h2{color:var(--creme)}
+  .gw-twee{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+  .gw-tl{list-style:none;margin:28px 0 0;padding:0;border-left:3px solid var(--goud);max-width:760px}
+  .gw-tl li{display:grid;grid-template-columns:80px 1fr;gap:16px;padding:12px 0 12px 20px;border-bottom:1px solid var(--lijn)}
+  .gw-tl li:last-child{border-bottom:0}
+  .gw-tl time{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;color:var(--groen);font-size:20px;font-variant-numeric:tabular-nums}
+  .gw-tl strong{font-weight:600;display:block}
+  .gw-tl span{color:var(--grijs);font-size:15px}
+  .gw-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}
+  .gw-card{background:var(--creme);border:1px solid var(--lijn);border-radius:14px;padding:26px 24px;display:flex;flex-direction:column;gap:10px}
+  .gw .gw-card h3{font-size:22px}
+  .gw-prijs{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:52px;color:var(--roest);line-height:1;font-variant-numeric:tabular-nums}
+  .gw-card ul{margin:6px 0 16px;padding-left:20px;font-size:16px;display:flex;flex-direction:column;gap:4px}
+  .gw-card .gw-btn{margin-top:auto}
+  .gw-card-kijk{background:var(--groen);border-color:var(--groen)}
+  .gw .gw-card-kijk h3{color:var(--creme)}
+  .gw-card-kijk .gw-prijs{color:var(--goud)}
+  .gw-card-kijk ul{color:#f4f3e8e6}
+  .gw .gw-incl{margin:22px 0 0;font-weight:500;color:var(--groen)}
+  .gw-info{display:grid;grid-template-columns:1fr 1.2fr;gap:48px}
+  .gw .gw-info h3{font-size:20px;margin:18px 0 4px}
+  .gw details{border-bottom:1px solid var(--lijn);padding:14px 0}
+  .gw details:first-of-type{border-top:1px solid var(--lijn)}
+  .gw summary{cursor:pointer;font-weight:600;color:var(--groen);list-style:none;display:flex;justify-content:space-between;gap:16px}
+  .gw summary::-webkit-details-marker{display:none}
+  .gw summary::after{content:"+";font-family:'Bricolage Grotesque',sans-serif;font-size:22px;line-height:1;color:var(--roest)}
+  .gw details[open] summary::after{content:"–"}
+  .gw details p{margin:8px 0 0;color:var(--grijs);max-width:60ch}
+  .gw-slot{background:var(--goud);padding:56px 0}
+  .gw-slot-rij{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .gw .gw-slot h2{margin:0;max-width:20ch}
+  .gw-partners{text-align:center}
+  .gw-partners ul{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px 40px;font-family:'Bricolage Grotesque',sans-serif;font-weight:500;font-size:22px;color:var(--groen)}
+  @media (max-width:820px){
+    .gw-hero-grid,.gw-twee,.gw-info{grid-template-columns:1fr;gap:32px}
+    .gw-steps,.gw-cards{grid-template-columns:1fr}
+    .gw-sec{padding:52px 0}
+    .gw-hero-grid{padding-top:56px;padding-bottom:56px}
+  }
+</style>
