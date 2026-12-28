@@ -130,11 +130,12 @@ const jsonld = {
     <div class="gw-wrap">
       <p class="gw-eyebrow">Kaarten</p>
       <h2>Doe mee of kom kijken</h2>
-      <p class="gw-lead">Kies een kaart om mee te doen, of kom kijken als je liever niet knutselt. Het aantal plekken is beperkt.</p>
+      <p class="gw-lead">Kies een kaart om mee te doen, of kom kijken als je liever niet knutselt. Er zijn 30 plekken om mee te doen en 50 om te kijken.</p>
       <div class="gw-cards">
         <div class="gw-card">
           <h3>Meedoen, volwassene</h3>
           <div class="gw-prijs">€ 25</div>
+          <p class="gw-plekken">30 plekken, samen met kinderen</p>
           <ul>
             <li>Voorstelling en uitleg</li>
             <li>Je eigen wayangpop, inclusief materiaal</li>
@@ -146,6 +147,7 @@ const jsonld = {
         <div class="gw-card">
           <h3>Meedoen, kind t/m 12 jaar</h3>
           <div class="gw-prijs">€ 15</div>
+          <p class="gw-plekken">30 plekken, samen met volwassenen</p>
           <ul>
             <li>Hetzelfde programma</li>
             <li>Een sjabloon op kinderniveau</li>
@@ -157,6 +159,7 @@ const jsonld = {
         <div class="gw-card gw-card-kijk">
           <h3>Kijken</h3>
           <div class="gw-prijs">€ 7,50</div>
+          <p class="gw-plekken">50 plekken</p>
           <ul>
             <li>Voorstelling en uitleg</li>
             <li>Het slot met alle poppen</li>
@@ -178,6 +181,8 @@ const jsonld = {
         <p>Zaterdag 27 februari 2027<br />13.00 tot 16.30 uur, deur open om 12.45 uur</p>
         <h3>Plaats</h3>
         <p>Sophiazaal, Museum Sophiahof<br />Sophialaan 10, 2514 JR Den Haag</p>
+        <h3>Aantal plekken</h3>
+        <p>30 plekken om mee te doen en 50 om te kijken. Vol is vol.</p>
         <h3>Voor wie</h3>
         <p>Iedereen vanaf 6 jaar. Kinderen komen samen met een volwassene.</p>
       </div>
@@ -274,6 +279,8 @@ const jsonld = {
   .gw-card{background:var(--creme);border:1px solid var(--lijn);border-radius:14px;padding:26px 24px;display:flex;flex-direction:column;gap:10px}
   .gw .gw-card h3{font-size:22px}
   .gw-prijs{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:52px;color:var(--roest);line-height:1;font-variant-numeric:tabular-nums}
+  .gw .gw-plekken{margin:0;font-size:14px;font-weight:600;color:var(--groen2)}
+  .gw .gw-card-kijk .gw-plekken{color:var(--goud)}
   .gw-card ul{margin:6px 0 16px;padding-left:20px;font-size:16px;display:flex;flex-direction:column;gap:4px}
   .gw-card .gw-btn{margin-top:auto}
   .gw-card-kijk{background:var(--groen);border-color:var(--groen)}
