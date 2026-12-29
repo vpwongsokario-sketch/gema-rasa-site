@@ -247,7 +247,6 @@ export const paginaNL: Record<string, string> = {
   'sn.bedankt': 'Bedankt voor je aanmelding! We nemen snel contact met je op.',
   'sn.oefenKop': 'Wanneer wordt er geoefend?',
   'sn.oefenTekst': 'Op zondagmiddag (14:00–16:00) bij Kizzmotion.',
-  'sn.zomerstop': 'Let op: er is momenteel een zomerstop — de repetities liggen tijdelijk stil.',
   'sn.oefenTekst2': 'Geen ervaring nodig — je leert het bij ons.',
 
   // Haagse Onzichtbare Verhalen (initiatief)
@@ -784,7 +783,6 @@ export const paginaEN: Record<string, string> = {
   'sn.bedankt': 'Thank you for signing up! We will be in touch soon.',
   'sn.oefenKop': 'When are the rehearsals?',
   'sn.oefenTekst': 'On Sunday afternoons (14:00–16:00) at Kizzmotion.',
-  'sn.zomerstop': 'Please note: there is currently a summer break — rehearsals are paused for now.',
   'sn.oefenTekst2': 'No experience needed — we will teach you.',
 
   // Haagse Onzichtbare Verhalen (initiative)
@@ -1315,7 +1313,6 @@ export const paginaID: Record<string, string> = {
   'sn.bedankt': 'Terima kasih atas pendaftaran Anda! Kami akan segera menghubungi Anda.',
   'sn.oefenKop': 'Kapan latihan diadakan?',
   'sn.oefenTekst': 'Pada Minggu siang (14:00–16:00) di Kizzmotion.',
-  'sn.zomerstop': 'Perhatian: saat ini sedang libur musim panas — latihan dihentikan sementara.',
   'sn.oefenTekst2': 'Tidak perlu pengalaman — kami akan mengajari Anda.',
 
   // Haagse Onzichtbare Verhalen (inisiatif)
