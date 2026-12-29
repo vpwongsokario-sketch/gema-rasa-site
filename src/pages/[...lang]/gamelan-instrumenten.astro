@@ -26,10 +26,14 @@
     /de-gamelan-groep, waar bij elke musicus staat wat hij bespeelt.
     Geteld op 29 december 2026: 21 musici. Verandert die lijst, dan kloppen
     deze getallen niet meer -- opnieuw tellen, niet gokken.
-  - Wat NIET op die lijst staat is bewust niet ingevuld. De gong, de
-    gambang, de rebab en de suling staan bij geen enkele speler genoteerd.
-    Dat betekent niet dat we ze niet hebben, en ook niet dat we ze wel
-    hebben. Daarom staat er niets over.
+  - De gong (Renold) en de gambang (Frederik) staan NIET in die lijst maar
+    zijn er op 29 december 2026 door Virgil bij gezet. Let op bij het
+    narekenen: de ledenlijst noemt Renold alleen bij ketuk kenong, en
+    Frederik komt er helemaal niet in voor. Zolang dat zo is klopt de som
+    van de tabel niet met wat je op /de-gamelan-groep kunt tellen.
+  - De rebab en de suling staan bij niemand genoteerd en zijn ook niet
+    genoemd. Dat betekent niet dat we ze niet hebben, en ook niet dat we
+    ze wel hebben. Daarom staat er niets over.
 
   Eén ding om later na te vragen: op de ledenlijst staat bij één musicus
   "Wilahan Songo" -- negen toetsen. Een Javaanse saron heeft er zes of
@@ -71,12 +75,14 @@ const ONZE_BEZETTING = [
   { sleutel: 'saron',         aantal: 7 },
   { sleutel: 'kenong',        aantal: 4 },
   { sleutel: 'bonangPanerus', aantal: 2 },
-  { sleutel: 'bonangBarung',  aantal: 1 },
   { sleutel: 'peking',        aantal: 2 },
   { sleutel: 'slenthem',      aantal: 2 },
   { sleutel: 'kendhang',      aantal: 2 },
-  { sleutel: 'demung',        aantal: 1 },
   { sleutel: 'stemmen',       aantal: 2 },
+  { sleutel: 'bonangBarung',  aantal: 1 },
+  { sleutel: 'demung',        aantal: 1 },
+  { sleutel: 'gongAgeng',     aantal: 1 },
+  { sleutel: 'gambang',       aantal: 1 },
 ];
 const MUSICI = 21;
 
@@ -223,11 +229,11 @@ const INHOUD = {
     onsKicker: 'Bij ons',
     onsKop: 'Waar onze eigen spelers staan',
     ons1:
-      'Jiwa Manunggal, het gamelanorkest van de stichting, telt %MUSICI% musici. Op onze <a href="%GROEP%">ledenlijst</a> staat bij elke speler welk instrument hij bespeelt. Zo is de bezetting verdeeld:',
+      'Jiwa Manunggal, het gamelanorkest van de stichting, telt %MUSICI% musici. Zo is de bezetting over de instrumenten verdeeld:',
     onsKolInstrument: 'Instrument',
     onsKolSpelers: 'Spelers',
     ons2:
-      'Wie twee instrumenten bespeelt staat twee keer in die lijst, dus de getallen tellen op tot meer dan %MUSICI%. De saron is met afstand het grootst bezet, en dat is precies zoals het hoort: daar begint iedereen.',
+      'Wie twee instrumenten bespeelt staat twee keer in deze telling, dus de getallen tellen op tot meer dan %MUSICI%; wie wie is staat op de <a href="%GROEP%">ledenlijst</a>. De saron is met afstand het grootst bezet, en dat is precies zoals het hoort: daar begint iedereen.',
     ons3:
       'Zelf een keer achter een instrument zitten kan — dat gaat via de <a href="%CURSUS%">gamelancursus</a>, en de eerste avond speel je mee op de saron.',
 
@@ -411,11 +417,11 @@ const INHOUD = {
     onsKicker: 'With us',
     onsKop: 'Where our own players sit',
     ons1:
-      'Jiwa Manunggal, the foundation’s gamelan orchestra, has %MUSICI% musicians. Our <a href="%GROEP%">member list</a> records which instrument each of them plays. This is how it falls:',
+      'Jiwa Manunggal, the foundation’s gamelan orchestra, has %MUSICI% musicians. This is how it falls across the instruments:',
     onsKolInstrument: 'Instrument',
     onsKolSpelers: 'Players',
     ons2:
-      'Anyone who plays two instruments appears twice in that list, so the figures add up to more than %MUSICI%. The saron is by far the most played, and that is exactly as it should be: it is where everyone begins.',
+      'Anyone who plays two instruments is counted twice, so the figures add up to more than %MUSICI%; who is who is on the <a href="%GROEP%">member list</a>. The saron is by far the most played, and that is exactly as it should be: it is where everyone begins.',
     ons3:
       'Sitting behind an instrument yourself is possible — that goes through the <a href="%CURSUS%">gamelan course</a>, where the first evening you play along on the saron. The course is taught in Dutch.',
 
@@ -599,11 +605,11 @@ const INHOUD = {
     onsKicker: 'Di tempat kami',
     onsKop: 'Di mana pemain kami duduk',
     ons1:
-      'Jiwa Manunggal, orkes gamelan yayasan ini, beranggotakan %MUSICI% pemain. Pada <a href="%GROEP%">daftar anggota</a> kami tercatat alat apa yang dimainkan masing-masing. Beginilah pembagiannya:',
+      'Jiwa Manunggal, orkes gamelan yayasan ini, beranggotakan %MUSICI% pemain. Beginilah pembagiannya atas alat-alat musiknya:',
     onsKolInstrument: 'Alat musik',
     onsKolSpelers: 'Pemain',
     ons2:
-      'Yang memainkan dua alat tercatat dua kali, jadi jumlahnya lebih dari %MUSICI%. Saron yang paling banyak pemainnya, dan memang seharusnya begitu: dari situlah semua orang mulai.',
+      'Yang memainkan dua alat terhitung dua kali, jadi jumlahnya lebih dari %MUSICI%; siapa saja mereka ada di <a href="%GROEP%">daftar anggota</a>. Saron yang paling banyak pemainnya, dan memang seharusnya begitu: dari situlah semua orang mulai.',
     ons3:
       'Ikut duduk di belakang sebuah alat juga bisa — lewat <a href="%CURSUS%">kursus gamelan</a>, dan pada malam pertama Anda bermain di saron. Kursusnya berbahasa Belanda.',
 
