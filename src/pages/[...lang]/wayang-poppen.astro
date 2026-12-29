@@ -1,0 +1,764 @@
+---
+/*
+  De poppen van de wayang.
+
+  Waarom deze pagina er is. Op /wat-is-wayang staat wat wayang is: de
+  dalang, het scherm, de drie vormen, waar de verhalen vandaan komen. Daar
+  staat geen enkele figuur bij naam. Geen Semar, geen Arjuna, geen gunungan.
+
+  En dat is precies wat gevraagd wordt. Search Console, 27 september tot
+  26 december 2026: "javaanse poppenspelen" 605 vertoningen, "javaans
+  poppenspel" 430, "wayang poppen" 50, "javaanse schaduwspel met poppen" 32,
+  "javaanse schaduwpoppen" 27, "permainan wayang" 34, "wayang boneka" en
+  "wayang puppet" samen 59. Eén klik in totaal.
+
+  Daar zit nog een apart hoekje in dat niemand bedient: "wayang in english"
+  113, "wayang bahasa inggrisnya" 72, "bahasa inggris wayang" 37. Samen 222
+  vertoningen van mensen die alleen het Engelse woord zoeken. Dat antwoord
+  staat nu in de vragenlijst, kort en meteen.
+
+  Eerlijke kanttekening bij de twee grote: "javaans poppenspel" staat op
+  positie 8,9 en "javaanse poppenspelen" op 4,7, en dat zijn definitievragen
+  waar Google zelf het antwoord bovenaan zet. Daar valt weinig te winnen.
+  "Welke poppen", "wie is Semar" en "waar zijn ze van gemaakt" zijn dat
+  niet -- daar stuurt Google door.
+
+  Twee dingen die ik bewust anders heb opgeschreven dan het meestal staat:
+
+  - De vorm van een pop zegt NIET of een figuur goed of slecht is. Dat lees
+    je overal, en het klopt niet: Bima is een held en ziet er grof uit,
+    Rahwana is de schurk en is prachtig uitgevoerd. De vorm zegt iets over
+    temperament -- beheerst (alus) tegenover krachtig (gagah) -- en niet
+    over moraal. Dat is het soort fout dat je op deze pagina niet wilt
+    doorgeven.
+  - Over wie er aan welke kant van het scherm zat: daar lopen de bronnen
+    uiteen (vaak lees je "mannen bij de poppen, vrouwen bij de schaduw",
+    net zo vaak andersom). Er staat dus alleen wat zeker is: het publiek
+    zat aan beide kanten. Zo staat het ook al op /wat-is-wayang.
+
+  De punakawan en de gunungan zijn geen willekeurige keuze: die laten we op
+  Gema Wayang ook echt van dichtbij zien ("Achter het scherm: de lamp, de
+  gunungan en de Punakawan van dichtbij"). Wat op deze pagina staat kun je
+  bij ons dus komen bekijken.
+
+  Foto's: we hebben alleen perf-wayang.jpg. Een foto van onze eigen
+  gunungan en van een punakawan zou deze pagina veel sterker maken.
+*/
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Vragen from '../../components/Vragen.astro';
+import VerderLezen from '../../components/VerderLezen.astro';
+import { taalPaden, pad } from '../../i18n/index.ts';
+
+export const getStaticPaths = taalPaden;
+const { taal } = Astro.props;
+
+/* De namen zijn Javaans en blijven gelijk; alleen de uitleg wordt vertaald. */
+const GROEPEN = [
+  { sleutel: 'gunungan',  leden: ['gunungan'] },
+  { sleutel: 'punakawan', leden: ['semar', 'gareng', 'petruk', 'bagong'] },
+  { sleutel: 'pandawa',   leden: ['yudhistira', 'bima', 'arjuna', 'nakulaSadewa', 'kresna', 'duryudana'] },
+  { sleutel: 'ramayana',  leden: ['rama', 'sinta', 'rahwana', 'hanoman'] },
+];
+
+const INHOUD = {
+  nl: {
+    titel: 'De poppen van de wayang — waarvan ze zijn en wie ze voorstellen | Stichting Gema Rasa',
+    omschrijving:
+      'Javaanse wayangpoppen: waarvan ze gemaakt zijn, hoe je aan een pop ziet wat voor figuur het is, en wie Semar, Arjuna, Bima en de gunungan zijn.',
+    eyebrow: 'Wayang kulit',
+    kop: 'De poppen van de wayang',
+    heroTekst: 'Doorgeprikt buffelleer aan een hoornen steel — en je weet wie het is voordat hij iets zegt.',
+
+    kortKicker: 'Het korte antwoord',
+    kort:
+      'Een wayangpop is gesneden uit <strong>buffelleer</strong>, met duizenden gaatjes doorgeprikt, beschilderd en verguld, en gemonteerd op stelen van <strong>buffelhoorn</strong>. De armen hebben twee scharnieren. Een complete set van een dalang telt honderden figuren. En de vorm van een pop vertelt je meteen wat voor type het is: hoe smaller de ogen en hoe dieper het hoofd buigt, hoe beheerster het karakter.',
+    leadNa:
+      'Wat wayang als theater is — de dalang, het scherm, het orkest, de drie vormen — staat op <a href="%WAYANG%">Wat is wayang?</a>. Deze pagina gaat over de poppen zelf.',
+
+    maakKicker: 'Het materiaal',
+    maakKop: 'Waarvan een wayangpop gemaakt is',
+    maak1:
+      'Het leer komt van een <strong>waterbuffel</strong>. Het wordt gespannen, gedroogd en geschraapt tot het dun en stijf is, en pas na jaren liggen is het goed genoeg: vers leer trekt krom. Een huid levert maar een paar grote figuren op.',
+    maak2:
+      'Daarna volgen twee ambachten die elk een eigen naam hebben. <strong>Tatah</strong> is het uitprikken: met tientallen kleine beiteltjes wordt het patroon in het leer geslagen, gaatje voor gaatje, soms duizenden in één pop. Die gaatjes zijn niet alleen versiering — ze laten het licht door en maken de schaduw leesbaar in plaats van één zwarte vlek. <strong>Sungging</strong> is het kleuren: laag over laag beschilderen en vergulden, aan beide kanten.',
+    maak3:
+      'De poppen zitten op een steel van <strong>buffelhoorn</strong>, verwarmd en in vorm gebogen, en doorzichtig gepolijst zodat je hem in de schaduw niet ziet. De armen zijn aan de schouder en de elleboog gescharnierd en hebben elk een eigen dun stokje. Aan één figuur werkt een maker weken.',
+
+    lezenKicker: 'De vorm is de rolbeschrijving',
+    lezenKop: 'Hoe je een pop leest',
+    lezen1:
+      'Voordat een figuur zijn mond opendoet, weet het publiek al wat voor iemand het is. Dat zit in vaste vormkenmerken, en die kun je leren lezen:',
+    kolKenmerk: 'Kenmerk',
+    kolAlus: 'Alus — beheerst',
+    kolGagah: 'Gagah — krachtig',
+    lezenRijen: [
+      { k: 'Ogen', a: 'Smal en spleetvormig', g: 'Rond en uitpuilend' },
+      { k: 'Hoofd', a: 'Diep gebogen, blik naar beneden', g: 'Geheven, blik vooruit' },
+      { k: 'Lichaam', a: 'Slank, smalle schouders', g: 'Breed, zware schouders' },
+      { k: 'Houding', a: 'Voeten dicht bij elkaar', g: 'Benen uit elkaar' },
+      { k: 'Stem (van de dalang)', a: 'Hoog en zacht', g: 'Laag en luid' },
+    ],
+    lezen2:
+      'Hier wordt vaak iets bij gezegd dat niet klopt: dat de grove poppen de slechteriken zijn. Dat is niet zo. <strong>Bima</strong> is een van de vijf helden en ziet er grof uit; <strong>Rahwana</strong> is de schurk van de Ramayana en is een van de mooist uitgevoerde poppen die er zijn. De vorm gaat over temperament — ingehouden tegenover onstuimig — en niet over goed en kwaad.',
+    lezen3:
+      'De kleur van het gezicht zegt er nog iets bij. Zwart staat voor rijpheid en innerlijke rust, goud en wit voor jeugd, rood voor drift. Dezelfde figuur kan in verschillende levensfasen een andere gezichtskleur krijgen.',
+
+    figurenKicker: 'Wie je ziet',
+    groepKoppen: {
+      gunungan: 'De pop die geen personage is',
+      punakawan: 'De punakawan: wat Java er zelf bij maakte',
+      pandawa: 'De helden uit de Mahabharata',
+      ramayana: 'De figuren uit de Ramayana',
+    },
+    groepIntros: {
+      gunungan:
+        'De eerste pop die je ziet en de laatste die weggaat, en hij stelt niemand voor.',
+      punakawan:
+        'De Pandawa en de Kurawa komen uit India. De punakawan niet: die zijn op Java zelf verzonnen, en ze zijn de reden dat wayang Javaans is en geen Indiase import. Ze zijn de bedienden van de helden, ze zijn lelijk, en ze zeggen de dingen die een held niet kan zeggen. Ze spreken geen hoog Javaans maar gewone spreektaal, en ze maken grappen over wat er die week in het dorp of in het land gebeurd is. In een voorstelling van vier uur zijn zij het stuk waar het publiek op zit te wachten.',
+      pandawa:
+        'Vijf broers tegen hun honderd neven: dat is de kern van de Mahabharata, en op Java het meest gespeelde materiaal.',
+      ramayana:
+        'Het andere grote epos: een geroofde vrouw, een oorlog om haar terug te halen, en een apengeneraal.',
+    },
+
+    figuren: {
+      gunungan: {
+        naam: 'Gunungan (kayon)',
+        wat: 'Een grote, spits toelopende pop in de vorm van een berg of een boom, vol gesneden dieren, bladeren en een poort.',
+        doet: 'Staat voor de wereld zelf. Aan het begin staat hij midden in het scherm; de dalang trekt hem weg en het stuk begint. Daarna markeert hij elke verandering van plaats of tijd, en hij kan ook wind, vuur, een bos of een berg spelen. Aan het eind gaat hij terug in het midden en is het uit.',
+      },
+      semar: {
+        naam: 'Semar',
+        wat: 'Dik, klein, wit van gezicht, met een uitpuilend achterwerk en een permanente halve glimlach. Lelijk, en met opzet.',
+        doet: 'De belangrijkste figuur van het hele Javaanse repertoire. In de Javaanse traditie is Semar geen bediende maar een gód, die zich in dit lichaam heeft laten zakken om de mensen te dienen. Hij is de raadgever van de Pandawa, hij huilt, hij scheldt, hij maakt platte grappen — en op het moment dat het ertoe doet zegt hij het enige verstandige dat er in het hele stuk gezegd wordt.',
+      },
+      gareng: {
+        naam: 'Gareng',
+        wat: 'Kreupel, met een scheve arm, een misvormde neus en ontstoken ogen.',
+        doet: 'De oudste zoon van Semar. Zijn gebreken zijn geen pech maar een les: ze staan voor de verleidingen waar hij zich tegen verzet heeft. Praat met horten en stoten.',
+      },
+      petruk: {
+        naam: 'Petruk',
+        wat: 'Lang, mager, met een enorme neus en armen tot op de grond.',
+        doet: 'De tweede zoon en de grappenmaker. Gevat, brutaal, en degene die het dichtst bij het publiek staat. In sommige stukken wordt hij per ongeluk koning, en dan gaat het mis op een manier waar iedereen om moet lachen.',
+      },
+      bagong: {
+        naam: 'Bagong',
+        wat: 'Kort, breed, met een plompe mond en uitpuilende ogen.',
+        doet: 'De jongste. Grof en direct, zegt wat hij denkt zonder enige omweg. In Solo hoort hij er vast bij; in Yogyakarta verschilt het per traditie wie er precies in het gezelschap zit.',
+      },
+      yudhistira: {
+        naam: 'Yudhistira (Puntadewa)',
+        wat: 'De meest alus van allemaal: slank, hoofd diep gebogen, bijna fragiel.',
+        doet: 'De oudste Pandawa en de rechtvaardige koning. Kan niet liegen en wil niet vechten — en verspeelt in het begin van het verhaal zijn hele koninkrijk met dobbelen, wat de oorlog in gang zet.',
+      },
+      bima: {
+        naam: 'Bima (Werkudara)',
+        wat: 'De grootste pop van de set: breed, zwaar, met lange nagels en een geruit heupkleed. Groffe vorm, geheven hoofd.',
+        doet: 'De tweede broer, en de sterkste. Spreekt niemand met eerbied aan, ook de goden niet — hij is de enige die altijd gewoon "jij" zegt. Een held die eruitziet als een reus, en daarmee meteen het bewijs dat een grove pop niets over goed of kwaad zegt.',
+      },
+      arjuna: {
+        naam: 'Arjuna (Janaka)',
+        wat: 'Klein, smal, hoofd gebogen, vaak met een zwart gezicht.',
+        doet: 'De derde broer: de volmaakte boogschutter, de asceet, en de man op wie elke vrouw in het verhaal verliefd wordt. Het toonbeeld van alus — en tegelijk de grootste krijger van de vijf.',
+      },
+      nakulaSadewa: {
+        naam: 'Nakula en Sadewa',
+        wat: 'Een tweeling, en als poppen bijna niet uit elkaar te houden.',
+        doet: 'De twee jongste broers. Trouw, bescheiden, en meestal aan de rand van het verhaal — maar ze horen erbij, en zonder hen zijn het geen vijf.',
+      },
+      kresna: {
+        naam: 'Kresna',
+        wat: 'Donker van gezicht, vorstelijk gekleed, alus van vorm.',
+        doet: 'Koning, neef van de Pandawa en zelf een afdaling van een god. Hij vecht niet maar bedenkt; het is zijn raad die de oorlog wint, en zijn raad is niet altijd netjes.',
+      },
+      duryudana: {
+        naam: 'Duryudana',
+        wat: 'Groot en vorstelijk, gagah van vorm, rijk uitgedost.',
+        doet: 'De oudste van de honderd Kurawa en de tegenstander. Geen monster: een koning die vindt dat hij in zijn recht staat, en dat is wat het stuk moeilijk maakt.',
+      },
+      rama: {
+        naam: 'Rama',
+        wat: 'Alus, vorstelijk, vaak met een groen of zwart gezicht.',
+        doet: 'De verbannen prins wiens vrouw geroofd wordt. Het hele epos is zijn tocht om haar terug te halen.',
+      },
+      sinta: {
+        naam: 'Sinta',
+        wat: 'Een kleine, fijne pop; de vrouwelijke figuren zijn altijd alus van vorm.',
+        doet: 'Rama’s vrouw, geroofd door Rahwana. Wat er daarna met haar gebeurt — en wat Rama van haar eist als ze terug is — is op Java een eeuwenoud twistpunt.',
+      },
+      rahwana: {
+        naam: 'Rahwana (Dasamuka)',
+        wat: 'Een van de rijkst bewerkte poppen die er bestaan: tien gezichten, uitpuilende ogen, zware schouders.',
+        doet: 'De koning die Sinta rooft. Machtig, geleerd, vroom zelfs — en kapot aan één verlangen. Dat hij zo mooi is uitgevoerd is geen tegenstelling maar de bedoeling.',
+      },
+      hanoman: {
+        naam: 'Hanoman',
+        wat: 'Een witte aap, met een lange staart die in de pop meegesneden is.',
+        doet: 'De apengeneraal die voor Rama de zee oversteekt en de stad van Rahwana in brand steekt. Bij het publiek, en zeker bij kinderen, de populairste figuur van het hele repertoire.',
+      },
+    },
+
+    onsKicker: 'Bij ons',
+    onsKop: 'De poppen van dichtbij zien',
+    ons1:
+      'Op <a href="%GEMAWAYANG%">Gema Wayang</a> staat de gunungan echt voor je, en de punakawan ook. Je kijkt eerst naar het schaduwspel — gespeeld door kinder-dalangs uit onze eigen gamelangroep — en mag daarna achter het scherm: de lamp, de poppen, en hoe een dalang ze laat leven.',
+    ons2:
+      'Daarna maak je zelf een pop met bewegende armen. Er is een eenvoudige versie en een verfijnde, waarbij je het patroon er echt in prikt — dezelfde tatah als hierboven, op een kleinere schaal. Die pop neem je mee naar huis.',
+
+    vragenKicker: 'Veelgestelde vragen',
+    vragenKop: 'Over de wayangpoppen',
+    vragen: [
+      {
+        v: 'Hoe heet wayang in het Engels?',
+        a: 'Wayang kulit heet in het Engels shadow puppetry of shadow play; een losse pop is een shadow puppet. Het Javaanse woord wayang hangt samen met bayang, schaduw. Een letterlijke vertaling bestaat niet: "shadow puppet" dekt de pop, maar niet de dalang, de gamelan en de hele nacht die erbij hoort.',
+      },
+      {
+        v: 'Waar zijn wayangpoppen van gemaakt?',
+        a: 'Van buffelleer: gespannen, gedroogd en dun geschraapt, en vaak pas na jaren liggen goed genoeg om te bewerken. Het patroon wordt met kleine beiteltjes uitgeprikt (tatah) en daarna beschilderd en verguld (sungging). De steel en de armstokjes zijn van buffelhoorn, verwarmd, gebogen en doorzichtig gepolijst.',
+      },
+      {
+        v: 'Hoeveel poppen heeft een dalang?',
+        a: 'Honderden. Een complete set waarmee je het hele repertoire kunt spelen telt er al gauw meer dan tweehonderd, en ze gaan in een houten kist mee. De dalang zet ze voor de voorstelling links en rechts van het scherm in de bananenstam, op volgorde van belangrijkheid.',
+      },
+      {
+        v: 'Wie is Semar?',
+        a: 'De belangrijkste figuur van het Javaanse wayangrepertoire: een dikke, lelijke bediende van de helden, die in de Javaanse traditie in werkelijkheid een god is die zich in dat lichaam heeft laten zakken. Hij komt niet voor in de Indiase epen — hij is op Java zelf bedacht. Hij maakt grappen, scheldt en huilt, en zegt op het beslissende moment het enige verstandige van het hele stuk.',
+      },
+      {
+        v: 'Wat is een gunungan?',
+        a: 'De grote, spits toelopende pop in de vorm van een berg of boom, ook kayon genoemd. Hij stelt geen personage voor maar de wereld zelf. Hij staat aan het begin midden in het scherm, markeert elke verandering van plaats of tijd, kan wind, vuur of een bos spelen, en gaat aan het eind terug in het midden.',
+      },
+      {
+        v: 'Hoe zie je of een wayangfiguur goed of slecht is?',
+        a: 'Dat zie je niet, en dat is een hardnekkig misverstand. De vorm zegt iets over temperament: smalle ogen, een gebogen hoofd en een slank lichaam horen bij een beheerst karakter (alus), ronde uitpuilende ogen en brede schouders bij een onstuimig karakter (gagah). Bima is een held en is gagah; Rahwana is de schurk en is een van de mooiste poppen van de set.',
+      },
+      {
+        v: 'Waarom zitten er zoveel gaatjes in een wayangpop?',
+        a: 'Omdat de schaduw anders één zwarte vlek is. Het licht valt door de uitgeprikte gaatjes heen, en daardoor zie je op het scherm het patroon van de kleding, de sieraden en het haar. Het is dus geen versiering maar het middel waarmee de pop leesbaar wordt.',
+      },
+      {
+        v: 'Wat is het verschil tussen wayang kulit en wayang golèk?',
+        a: 'Wayang kulit zijn de platte lederen schaduwpoppen die achter een verlicht scherm bewegen. Wayang golèk zijn driedimensionale houten poppen die in de rondte zijn gesneden en aangekleed, en die je zonder scherm en zonder schaduw ziet; die vorm komt vooral uit West-Java.',
+      },
+      {
+        v: 'Kun je een wayangpop kopen?',
+        a: 'Ja, van toeristenwerk tot stukken van maanden werk, en het verschil in prijs is navenant. Wil je er liever zelf een maken: op onze middag Gema Wayang maak je er een met bewegende armen, en die neem je mee naar huis.',
+      },
+    ],
+  },
+
+  en: {
+    titel: 'Wayang puppets — what they are made of and who they are | Stichting Gema Rasa',
+    omschrijving:
+      'Javanese wayang puppets: what they are made of, how the shape of a puppet tells you what kind of character it is, and who Semar, Arjuna, Bima and the gunungan are.',
+    eyebrow: 'Wayang kulit',
+    kop: 'The puppets of the wayang',
+    heroTekst: 'Perforated buffalo hide on a horn stem — and you know who it is before it speaks.',
+
+    kortKicker: 'The short answer',
+    kort:
+      'A wayang puppet is cut from <strong>buffalo hide</strong>, punched through with thousands of small holes, painted and gilded, and mounted on stems of <strong>buffalo horn</strong>. The arms have two joints. A dalang’s complete set runs to hundreds of figures. And the shape of a puppet tells you at once what type it is: the narrower the eyes and the deeper the head bows, the more restrained the character.',
+    leadNa:
+      'What wayang is as theatre — the dalang, the screen, the orchestra, the three forms — is on <a href="%WAYANG%">What is wayang?</a>. This page is about the puppets themselves.',
+
+    maakKicker: 'The material',
+    maakKop: 'What a wayang puppet is made of',
+    maak1:
+      'The hide comes from a <strong>water buffalo</strong>. It is stretched, dried and scraped until it is thin and stiff, and only after years of resting is it good enough: fresh hide warps. One hide yields only a few large figures.',
+    maak2:
+      'Then come two crafts, each with a name of its own. <strong>Tatah</strong> is the punching: with dozens of small chisels the pattern is struck into the hide, hole by hole, sometimes thousands in a single puppet. Those holes are not decoration alone — they let the light through and make the shadow readable instead of one black blot. <strong>Sungging</strong> is the colouring: painting and gilding layer upon layer, on both sides.',
+    maak3:
+      'The puppets sit on a stem of <strong>buffalo horn</strong>, heated and bent to shape, polished until it is transparent so that it does not show in the shadow. The arms are jointed at the shoulder and the elbow and each has a thin rod of its own. A maker works for weeks on a single figure.',
+
+    lezenKicker: 'The shape is the character note',
+    lezenKop: 'How to read a puppet',
+    lezen1:
+      'Before a figure opens its mouth, the audience already knows what sort of person it is. That lies in fixed features of the shape, and they can be learnt:',
+    kolKenmerk: 'Feature',
+    kolAlus: 'Alus — restrained',
+    kolGagah: 'Gagah — forceful',
+    lezenRijen: [
+      { k: 'Eyes', a: 'Narrow, slit-shaped', g: 'Round and bulging' },
+      { k: 'Head', a: 'Deeply bowed, gaze down', g: 'Raised, gaze forward' },
+      { k: 'Body', a: 'Slender, narrow shoulders', g: 'Broad, heavy shoulders' },
+      { k: 'Stance', a: 'Feet close together', g: 'Legs apart' },
+      { k: 'Voice (the dalang’s)', a: 'High and soft', g: 'Low and loud' },
+    ],
+    lezen2:
+      'Something untrue is often added here: that the coarse puppets are the villains. They are not. <strong>Bima</strong> is one of the five heroes and looks coarse; <strong>Rahwana</strong> is the villain of the Ramayana and is among the most finely made puppets there are. The shape is about temperament — held in against headlong — not about good and evil.',
+    lezen3:
+      'The colour of the face adds something more. Black stands for maturity and inner calm, gold and white for youth, red for temper. The same figure may be given a different face colour at different stages of life.',
+
+    figurenKicker: 'Who you see',
+    groepKoppen: {
+      gunungan: 'The puppet that is nobody',
+      punakawan: 'The punakawan: what Java added itself',
+      pandawa: 'The heroes of the Mahabharata',
+      ramayana: 'The figures of the Ramayana',
+    },
+    groepIntros: {
+      gunungan:
+        'The first puppet you see and the last to leave, and it portrays nobody.',
+      punakawan:
+        'The Pandawa and the Kurawa come from India. The punakawan do not: they were invented on Java itself, and they are the reason wayang is Javanese and not an Indian import. They are the heroes’ servants, they are ugly, and they say the things a hero cannot say. They speak no high Javanese but everyday talk, and they joke about what happened this week in the village or the country. In a four-hour performance they are the part the audience is waiting for.',
+      pandawa:
+        'Five brothers against their hundred cousins: that is the heart of the Mahabharata, and on Java the most played material of all.',
+      ramayana:
+        'The other great epic: a stolen wife, a war to get her back, and a general who is a monkey.',
+    },
+
+    figuren: {
+      gunungan: {
+        naam: 'Gunungan (kayon)',
+        wat: 'A large puppet tapering to a point, shaped like a mountain or a tree, full of carved animals, leaves and a gateway.',
+        doet: 'It stands for the world itself. At the start it stands in the middle of the screen; the dalang pulls it away and the play begins. After that it marks every change of place or time, and it can also play wind, fire, a forest or a mountain. At the end it returns to the middle and that is that.',
+      },
+      semar: {
+        naam: 'Semar',
+        wat: 'Fat, short, white-faced, with a jutting backside and a permanent half-smile. Ugly, and deliberately so.',
+        doet: 'The most important figure in the whole Javanese repertoire. In Javanese tradition Semar is not a servant but a <em>god</em>, who let himself down into this body to serve people. He counsels the Pandawa, he weeps, he swears, he makes coarse jokes — and at the moment it matters he says the one sensible thing said in the entire play.',
+      },
+      gareng: {
+        naam: 'Gareng',
+        wat: 'Lame, with a crooked arm, a misshapen nose and sore eyes.',
+        doet: 'Semar’s eldest son. His afflictions are not bad luck but a lesson: they stand for the temptations he has resisted. Speaks in fits and starts.',
+      },
+      petruk: {
+        naam: 'Petruk',
+        wat: 'Tall, thin, with an enormous nose and arms down to the ground.',
+        doet: 'The second son and the joker. Quick, cheeky, and the one who stands closest to the audience. In some plays he becomes king by accident, and it goes wrong in a way everyone finds funny.',
+      },
+      bagong: {
+        naam: 'Bagong',
+        wat: 'Short, broad, with a blunt mouth and bulging eyes.',
+        doet: 'The youngest. Coarse and direct, says what he thinks with no detour at all. In Solo he belongs to the company for good; in Yogyakarta it varies by tradition who exactly is in it.',
+      },
+      yudhistira: {
+        naam: 'Yudhistira (Puntadewa)',
+        wat: 'The most alus of them all: slender, head deeply bowed, almost fragile.',
+        doet: 'The eldest Pandawa and the just king. Cannot lie and will not fight — and at the start of the story gambles away his entire kingdom, which sets the war going.',
+      },
+      bima: {
+        naam: 'Bima (Werkudara)',
+        wat: 'The largest puppet in the set: broad, heavy, with long nails and a chequered hip cloth. Coarse in shape, head raised.',
+        doet: 'The second brother, and the strongest. Addresses nobody with deference, not even the gods — he is the only one who always simply says "you". A hero who looks like a giant, and so the proof that a coarse puppet says nothing about good or evil.',
+      },
+      arjuna: {
+        naam: 'Arjuna (Janaka)',
+        wat: 'Small, narrow, head bowed, often with a black face.',
+        doet: 'The third brother: the perfect archer, the ascetic, and the man every woman in the story falls in love with. The very model of alus — and at the same time the greatest warrior of the five.',
+      },
+      nakulaSadewa: {
+        naam: 'Nakula and Sadewa',
+        wat: 'Twins, and as puppets almost impossible to tell apart.',
+        doet: 'The two youngest brothers. Loyal, modest, and usually at the edge of the story — but they belong, and without them there are not five.',
+      },
+      kresna: {
+        naam: 'Kresna',
+        wat: 'Dark-faced, royally dressed, alus in shape.',
+        doet: 'King, cousin of the Pandawa and himself a god come down. He does not fight but thinks; it is his counsel that wins the war, and his counsel is not always clean.',
+      },
+      duryudana: {
+        naam: 'Duryudana',
+        wat: 'Large and royal, gagah in shape, richly turned out.',
+        doet: 'The eldest of the hundred Kurawa and the opponent. No monster: a king who believes he is in the right, and that is what makes the play hard.',
+      },
+      rama: {
+        naam: 'Rama',
+        wat: 'Alus, royal, often with a green or black face.',
+        doet: 'The banished prince whose wife is stolen. The whole epic is his journey to get her back.',
+      },
+      sinta: {
+        naam: 'Sinta',
+        wat: 'A small, fine puppet; the female figures are always alus in shape.',
+        doet: 'Rama’s wife, carried off by Rahwana. What happens to her afterwards — and what Rama demands of her once she is back — has been argued over on Java for centuries.',
+      },
+      rahwana: {
+        naam: 'Rahwana (Dasamuka)',
+        wat: 'One of the most richly worked puppets in existence: ten faces, bulging eyes, heavy shoulders.',
+        doet: 'The king who steals Sinta. Powerful, learned, even devout — and broken by a single craving. That he is so finely made is not a contradiction but the point.',
+      },
+      hanoman: {
+        naam: 'Hanoman',
+        wat: 'A white monkey, with a long tail carved as part of the puppet.',
+        doet: 'The monkey general who crosses the sea for Rama and sets Rahwana’s city alight. With audiences, and certainly with children, the most popular figure in the repertoire.',
+      },
+    },
+
+    onsKicker: 'With us',
+    onsKop: 'Seeing the puppets close up',
+    ons1:
+      'At <a href="%GEMAWAYANG%">Gema Wayang</a> the gunungan really does stand in front of you, and so do the punakawan. You first watch the shadow play — performed by child dalangs from our own gamelan group — and then you are allowed behind the screen: the lamp, the puppets, and how a dalang brings them to life.',
+    ons2:
+      'After that you make a puppet yourself, with moving arms. There is a simple version and a finer one where you really punch the pattern into it — the same tatah as above, on a smaller scale. The puppet goes home with you. The afternoon is run in Dutch.',
+
+    vragenKicker: 'Frequently asked questions',
+    vragenKop: 'About the wayang puppets',
+    vragen: [
+      {
+        v: 'What is wayang in English?',
+        a: 'Wayang kulit is called shadow puppetry or shadow play in English; a single puppet is a shadow puppet. The Javanese word wayang is related to bayang, shadow. There is no literal translation: "shadow puppet" covers the puppet, but not the dalang, the gamelan and the whole night that goes with it.',
+      },
+      {
+        v: 'What are wayang puppets made of?',
+        a: 'Of buffalo hide: stretched, dried and scraped thin, and often only good enough to work after resting for years. The pattern is punched out with small chisels (tatah) and then painted and gilded (sungging). The stem and the arm rods are buffalo horn, heated, bent and polished until transparent.',
+      },
+      {
+        v: 'How many puppets does a dalang have?',
+        a: 'Hundreds. A complete set for playing the whole repertoire soon runs past two hundred, and they travel in a wooden chest. Before the performance the dalang plants them in a banana stem to the left and right of the screen, in order of importance.',
+      },
+      {
+        v: 'Who is Semar?',
+        a: 'The most important figure in the Javanese wayang repertoire: a fat, ugly servant of the heroes who, in Javanese tradition, is in truth a god who let himself down into that body. He does not appear in the Indian epics — he was thought up on Java itself. He jokes, swears and weeps, and at the decisive moment says the one sensible thing in the whole play.',
+      },
+      {
+        v: 'What is a gunungan?',
+        a: 'The large puppet tapering to a point, shaped like a mountain or a tree, also called kayon. It portrays no character but the world itself. It stands in the middle of the screen at the start, marks every change of place or time, can play wind, fire or a forest, and returns to the middle at the end.',
+      },
+      {
+        v: 'How can you tell whether a wayang figure is good or evil?',
+        a: 'You cannot, and that is a stubborn misunderstanding. The shape says something about temperament: narrow eyes, a bowed head and a slender body belong to a restrained character (alus); round bulging eyes and broad shoulders to a headlong one (gagah). Bima is a hero and is gagah; Rahwana is the villain and is one of the finest puppets in the set.',
+      },
+      {
+        v: 'Why are there so many holes in a wayang puppet?',
+        a: 'Because otherwise the shadow is one black blot. The light falls through the punched holes, and so the pattern of the clothing, the jewellery and the hair shows on the screen. It is not decoration but the means by which the puppet becomes readable.',
+      },
+      {
+        v: 'What is the difference between wayang kulit and wayang golèk?',
+        a: 'Wayang kulit are the flat leather shadow puppets moved behind a lit screen. Wayang golèk are three-dimensional wooden puppets, carved in the round and dressed, seen without a screen and without a shadow; that form comes mainly from West Java.',
+      },
+      {
+        v: 'Can you buy a wayang puppet?',
+        a: 'Yes, from tourist work to pieces that took months, and the price follows accordingly. If you would rather make one: at our Gema Wayang afternoon you make one with moving arms and take it home.',
+      },
+    ],
+  },
+
+  id: {
+    titel: 'Boneka wayang — dari apa dibuat dan siapa saja tokohnya | Stichting Gema Rasa',
+    omschrijving:
+      'Boneka wayang Jawa: dari apa dibuat, bagaimana bentuknya menunjukkan watak tokohnya, dan siapa Semar, Arjuna, Bima serta gunungan itu.',
+    eyebrow: 'Wayang kulit',
+    kop: 'Boneka wayang',
+    heroTekst: 'Kulit kerbau yang ditatah pada gapit tanduk — dan Anda tahu siapa dia sebelum ia bicara.',
+
+    kortKicker: 'Jawaban singkat',
+    kort:
+      'Wayang kulit ditatah dari <strong>kulit kerbau</strong>, ditembus ribuan lubang kecil, disungging dan diprada, lalu dipasang pada <strong>gapit tanduk kerbau</strong>. Lengannya bersendi dua. Satu kotak wayang milik dalang berisi ratusan tokoh. Dan bentuk sebuah wayang langsung memberi tahu Anda wataknya: makin sipit matanya dan makin dalam kepalanya menunduk, makin halus tokohnya.',
+    leadNa:
+      'Apa itu wayang sebagai pertunjukan — dalangnya, kelirnya, orkesnya, ketiga bentuknya — ada di <a href="%WAYANG%">Apa itu wayang?</a>. Halaman ini tentang bonekanya sendiri.',
+
+    maakKicker: 'Bahannya',
+    maakKop: 'Wayang dibuat dari apa',
+    maak1:
+      'Kulitnya dari <strong>kerbau</strong>. Kulit itu direntang, dikeringkan dan dikerok sampai tipis dan kaku, dan baru setelah bertahun-tahun disimpan cukup baik untuk digarap: kulit baru akan melengkung. Satu lembar kulit hanya menghasilkan beberapa tokoh besar.',
+    maak2:
+      'Lalu ada dua keahlian yang masing-masing punya namanya sendiri. <strong>Tatah</strong> adalah melubanginya: dengan puluhan tatah kecil, polanya dipahatkan ke kulit, lubang demi lubang, kadang ribuan dalam satu wayang. Lubang-lubang itu bukan sekadar hiasan — cahayanya menembus lewat situ dan membuat bayangannya terbaca, bukan sekadar satu noda hitam. <strong>Sungging</strong> adalah pewarnaannya: dilapis-lapis dicat dan diprada, pada kedua sisinya.',
+    maak3:
+      'Wayangnya dipasang pada <strong>gapit tanduk kerbau</strong>, dipanaskan dan dilengkungkan, lalu digosok sampai bening agar tidak terlihat pada bayangan. Lengannya bersendi di bahu dan siku, masing-masing dengan tuding sendiri. Satu tokoh bisa memakan waktu berminggu-minggu.',
+
+    lezenKicker: 'Bentuknya adalah keterangan wataknya',
+    lezenKop: 'Cara membaca sebuah wayang',
+    lezen1:
+      'Sebelum sebuah tokoh membuka mulutnya, penonton sudah tahu orang macam apa dia. Itu terletak pada ciri-ciri bentuk yang baku, dan itu bisa dipelajari:',
+    kolKenmerk: 'Ciri',
+    kolAlus: 'Alus — terkendali',
+    kolGagah: 'Gagah — perkasa',
+    lezenRijen: [
+      { k: 'Mata', a: 'Sipit, menyerupai celah', g: 'Bulat dan melotot' },
+      { k: 'Kepala', a: 'Menunduk dalam, pandangan ke bawah', g: 'Terangkat, pandangan ke depan' },
+      { k: 'Tubuh', a: 'Ramping, bahu sempit', g: 'Lebar, bahu berat' },
+      { k: 'Sikap berdiri', a: 'Kaki rapat', g: 'Kaki terbuka' },
+      { k: 'Suara (dari dalang)', a: 'Tinggi dan lembut', g: 'Rendah dan keras' },
+    ],
+    lezen2:
+      'Sering ditambahkan sesuatu yang tidak benar: bahwa wayang yang kasar adalah tokoh jahatnya. Tidak demikian. <strong>Bima</strong> salah satu dari lima satria dan bentuknya kasar; <strong>Rahwana</strong> adalah tokoh jahat Ramayana dan termasuk wayang yang paling halus garapannya. Bentuknya berbicara tentang watak — tertahan lawan menggebu — bukan tentang baik dan buruk.',
+    lezen3:
+      'Warna wajahnya menambahkan satu hal lagi. Hitam melambangkan kematangan dan ketenangan batin, emas dan putih melambangkan kemudaan, merah melambangkan amarah. Tokoh yang sama bisa diberi warna wajah berbeda pada tahap hidup yang berbeda.',
+
+    figurenKicker: 'Siapa yang Anda lihat',
+    groepKoppen: {
+      gunungan: 'Wayang yang bukan tokoh',
+      punakawan: 'Punakawan: tambahan dari Jawa sendiri',
+      pandawa: 'Tokoh-tokoh Mahabharata',
+      ramayana: 'Tokoh-tokoh Ramayana',
+    },
+    groepIntros: {
+      gunungan:
+        'Wayang pertama yang Anda lihat dan yang terakhir pergi, dan ia tidak menggambarkan siapa pun.',
+      punakawan:
+        'Pandawa dan Kurawa berasal dari India. Punakawan tidak: mereka diciptakan di Jawa sendiri, dan merekalah sebabnya wayang itu Jawa dan bukan barang impor dari India. Mereka abdi para satria, rupanya buruk, dan mereka mengatakan hal-hal yang tak bisa dikatakan seorang satria. Mereka tidak berbahasa krama melainkan bahasa sehari-hari, dan mereka berkelakar tentang apa yang pekan itu terjadi di desa atau di negeri. Dalam pertunjukan empat jam, merekalah bagian yang ditunggu penonton.',
+      pandawa:
+        'Lima bersaudara melawan seratus saudara sepupunya: itulah inti Mahabharata, dan di Jawa itulah lakon yang paling sering dimainkan.',
+      ramayana:
+        'Epos besar yang satu lagi: seorang istri yang diculik, perang untuk merebutnya kembali, dan seorang panglima kera.',
+    },
+
+    figuren: {
+      gunungan: {
+        naam: 'Gunungan (kayon)',
+        wat: 'Wayang besar meruncing ke atas, berbentuk gunung atau pohon, penuh ukiran binatang, dedaunan dan sebuah gapura.',
+        doet: 'Melambangkan dunia itu sendiri. Pada awalnya ia tertancap di tengah kelir; dalang mencabutnya dan lakon pun dimulai. Setelah itu ia menandai setiap pergantian tempat atau waktu, dan bisa pula memerankan angin, api, hutan atau gunung. Di akhir ia kembali ke tengah, dan selesailah.',
+      },
+      semar: {
+        naam: 'Semar',
+        wat: 'Gemuk, pendek, berwajah putih, berpantat menonjol dan bersenyum separuh yang tak pernah hilang. Buruk rupa, dan memang disengaja.',
+        doet: 'Tokoh terpenting dalam seluruh repertoar wayang Jawa. Dalam tradisi Jawa, Semar bukan abdi melainkan seorang <em>dewa</em> yang menurunkan dirinya ke dalam tubuh itu untuk mengabdi kepada manusia. Ia penasihat Pandawa, ia menangis, ia memaki, ia melontarkan guyonan kasar — dan pada saat yang menentukan ia mengucapkan satu-satunya hal bijak dalam seluruh lakon.',
+      },
+      gareng: {
+        naam: 'Gareng',
+        wat: 'Pincang, tangannya bengkok, hidungnya cacat dan matanya sakit.',
+        doet: 'Putra sulung Semar. Cacatnya bukan kemalangan melainkan pelajaran: semuanya melambangkan godaan yang berhasil ia tolak. Bicaranya tersendat-sendat.',
+      },
+      petruk: {
+        naam: 'Petruk',
+        wat: 'Jangkung, kurus, berhidung sangat panjang dan berlengan sampai ke tanah.',
+        doet: 'Putra kedua dan si pelawak. Cekatan, lancang, dan yang paling dekat dengan penonton. Dalam beberapa lakon ia tanpa sengaja menjadi raja, dan kacaulah semuanya dengan cara yang membuat semua orang tertawa.',
+      },
+      bagong: {
+        naam: 'Bagong',
+        wat: 'Pendek, lebar, bermulut tebal dan bermata melotot.',
+        doet: 'Yang bungsu. Kasar dan terus terang, mengatakan apa yang dipikirkannya tanpa basa-basi. Di Solo ia tetap bagian dari rombongan; di Yogyakarta berbeda-beda menurut tradisinya siapa saja yang ikut.',
+      },
+      yudhistira: {
+        naam: 'Yudhistira (Puntadewa)',
+        wat: 'Yang paling alus di antara semuanya: ramping, kepala menunduk dalam, hampir rapuh.',
+        doet: 'Pandawa sulung dan raja yang adil. Tak bisa berdusta dan tak mau berperang — dan di awal cerita kehilangan seluruh kerajaannya dalam perjudian, yang menyulut perangnya.',
+      },
+      bima: {
+        naam: 'Bima (Werkudara)',
+        wat: 'Wayang terbesar dalam satu kotak: lebar, berat, berkuku panjang dan berkain poleng kotak-kotak. Bentuknya kasar, kepalanya terangkat.',
+        doet: 'Saudara kedua, dan yang terkuat. Tak menyapa siapa pun dengan takzim, para dewa pun tidak — hanya dia yang selalu berbicara dengan "kowe". Seorang satria yang rupanya seperti raksasa, dan karena itu sekaligus bukti bahwa wayang yang kasar tidak berkata apa-apa tentang baik dan buruk.',
+      },
+      arjuna: {
+        naam: 'Arjuna (Janaka)',
+        wat: 'Kecil, ramping, kepala menunduk, sering berwajah hitam.',
+        doet: 'Saudara ketiga: pemanah yang sempurna, sang pertapa, dan lelaki yang dicintai setiap perempuan dalam cerita. Lambang kealusan — dan sekaligus prajurit terbesar di antara kelimanya.',
+      },
+      nakulaSadewa: {
+        naam: 'Nakula dan Sadewa',
+        wat: 'Kembar, dan sebagai wayang hampir tak bisa dibedakan.',
+        doet: 'Dua bersaudara bungsu. Setia, bersahaja, dan biasanya di tepi cerita — tetapi mereka bagian darinya, dan tanpa mereka jumlahnya bukan lima.',
+      },
+      kresna: {
+        naam: 'Kresna',
+        wat: 'Berwajah gelap, berbusana raja, bentuknya alus.',
+        doet: 'Raja, sepupu Pandawa dan sendiri pun titisan dewa. Ia tidak bertempur melainkan berpikir; nasihatnyalah yang memenangkan perang, dan nasihat itu tidak selalu bersih.',
+      },
+      duryudana: {
+        naam: 'Duryudana',
+        wat: 'Besar dan berwibawa, bentuknya gagah, berbusana mewah.',
+        doet: 'Sulung dari seratus Kurawa dan sang lawan. Bukan monster: seorang raja yang merasa dirinya benar, dan itulah yang membuat lakonnya berat.',
+      },
+      rama: {
+        naam: 'Rama',
+        wat: 'Alus, berwibawa, sering berwajah hijau atau hitam.',
+        doet: 'Pangeran yang dibuang dan istrinya diculik. Seluruh eposnya adalah perjalanannya merebut sang istri kembali.',
+      },
+      sinta: {
+        naam: 'Sinta',
+        wat: 'Wayang kecil dan halus; tokoh-tokoh perempuan selalu alus bentuknya.',
+        doet: 'Istri Rama, dilarikan Rahwana. Apa yang terjadi padanya sesudah itu — dan apa yang dituntut Rama darinya setelah ia kembali — sudah berabad-abad diperdebatkan di Jawa.',
+      },
+      rahwana: {
+        naam: 'Rahwana (Dasamuka)',
+        wat: 'Salah satu wayang dengan garapan paling kaya: sepuluh wajah, mata melotot, bahu berat.',
+        doet: 'Raja yang menculik Sinta. Perkasa, berilmu, bahkan taat — dan hancur oleh satu keinginan. Bahwa ia digarap begitu indah bukanlah pertentangan melainkan memang maksudnya.',
+      },
+      hanoman: {
+        naam: 'Hanoman',
+        wat: 'Kera putih, dengan ekor panjang yang ditatah menyatu dengan wayangnya.',
+        doet: 'Panglima kera yang menyeberangi lautan demi Rama dan membakar kota Rahwana. Bagi penonton, apalagi anak-anak, tokoh paling digemari dalam seluruh repertoar.',
+      },
+    },
+
+    onsKicker: 'Di tempat kami',
+    onsKop: 'Melihat wayangnya dari dekat',
+    ons1:
+      'Pada <a href="%GEMAWAYANG%">Gema Wayang</a>, gunungannya benar-benar berdiri di depan Anda, begitu pula para punakawan. Anda menonton pertunjukan bayangannya lebih dulu — dimainkan dalang-dalang cilik dari kelompok gamelan kami sendiri — lalu dipersilakan ke balik kelir: lampunya, wayangnya, dan bagaimana seorang dalang menghidupkannya.',
+    ons2:
+      'Setelah itu Anda membuat wayang sendiri, berlengan gerak. Ada versi sederhana dan versi yang lebih halus, yang polanya betul-betul Anda tatah — tatah yang sama seperti di atas, dalam ukuran lebih kecil. Wayangnya Anda bawa pulang. Acaranya berbahasa Belanda.',
+
+    vragenKicker: 'Pertanyaan yang sering diajukan',
+    vragenKop: 'Tentang boneka wayang',
+    vragen: [
+      {
+        v: 'Wayang bahasa Inggrisnya apa?',
+        a: 'Wayang kulit dalam bahasa Inggris disebut shadow puppetry atau shadow play; satu bonekanya disebut shadow puppet. Kata Jawa wayang berkaitan dengan bayang. Terjemahan harfiahnya tidak ada: "shadow puppet" mencakup bonekanya, tetapi bukan dalangnya, gamelannya, dan semalam suntuk yang menyertainya.',
+      },
+      {
+        v: 'Wayang dibuat dari apa?',
+        a: 'Dari kulit kerbau: direntang, dikeringkan dan dikerok sampai tipis, dan sering baru layak digarap setelah disimpan bertahun-tahun. Polanya dilubangi dengan tatah kecil-kecil, lalu disungging dan diprada. Gapit dan tudingnya dari tanduk kerbau, dipanaskan, dilengkungkan dan digosok sampai bening.',
+      },
+      {
+        v: 'Berapa banyak wayang yang dimiliki seorang dalang?',
+        a: 'Ratusan. Satu kotak lengkap untuk memainkan seluruh repertoar dengan mudah melampaui dua ratus tokoh, dan semuanya dibawa dalam kotak kayu. Sebelum pertunjukan, dalang menancapkannya pada gedebog di kiri dan kanan kelir, menurut urutan pentingnya.',
+      },
+      {
+        v: 'Siapa Semar?',
+        a: 'Tokoh terpenting dalam repertoar wayang Jawa: abdi para satria yang gemuk dan buruk rupa, yang dalam tradisi Jawa sesungguhnya seorang dewa yang menurunkan dirinya ke dalam tubuh itu. Ia tidak ada dalam epos India — ia diciptakan di Jawa sendiri. Ia berkelakar, memaki dan menangis, dan pada saat yang menentukan mengucapkan satu-satunya hal bijak dalam seluruh lakon.',
+      },
+      {
+        v: 'Apa itu gunungan?',
+        a: 'Wayang besar meruncing ke atas berbentuk gunung atau pohon, disebut juga kayon. Ia tidak menggambarkan tokoh melainkan dunia itu sendiri. Pada awal lakon ia tertancap di tengah kelir, menandai setiap pergantian tempat atau waktu, bisa memerankan angin, api atau hutan, dan di akhir kembali ke tengah.',
+      },
+      {
+        v: 'Bagaimana tahu sebuah wayang itu tokoh baik atau jahat?',
+        a: 'Tidak bisa, dan itu salah paham yang membandel. Bentuknya berbicara tentang watak: mata sipit, kepala menunduk dan tubuh ramping menandai watak terkendali (alus); mata bulat melotot dan bahu lebar menandai watak menggebu (gagah). Bima seorang satria dan bentuknya gagah; Rahwana tokoh jahatnya dan termasuk wayang terindah dalam satu kotak.',
+      },
+      {
+        v: 'Mengapa wayang berlubang-lubang begitu banyak?',
+        a: 'Karena kalau tidak, bayangannya hanya akan menjadi satu noda hitam. Cahayanya menembus lubang-lubang tatahan itu, sehingga pola busana, perhiasan dan rambutnya tampak pada kelir. Jadi itu bukan hiasan melainkan sarana yang membuat wayangnya terbaca.',
+      },
+      {
+        v: 'Apa bedanya wayang kulit dan wayang golèk?',
+        a: 'Wayang kulit adalah boneka kulit yang pipih dan digerakkan di balik kelir yang diterangi. Wayang golèk adalah boneka kayu tiga dimensi, dipahat utuh dan diberi busana, dan dilihat tanpa kelir serta tanpa bayangan; bentuk itu terutama berasal dari Jawa Barat.',
+      },
+      {
+        v: 'Bisakah membeli wayang?',
+        a: 'Bisa, dari barang suvenir sampai karya yang digarap berbulan-bulan, dan harganya mengikuti. Kalau lebih suka membuatnya sendiri: pada acara Gema Wayang kami, Anda membuat satu wayang berlengan gerak dan membawanya pulang.',
+      },
+    ],
+  },
+};
+
+const c = INHOUD[taal] ?? INHOUD.nl;
+const links = {
+  '%WAYANG%': pad(taal, '/wat-is-wayang'),
+  '%GEMAWAYANG%': pad(taal, '/gema-wayang'),
+};
+const vul = (tekst) =>
+  Object.entries(links).reduce((t, [s, w]) => t.split(s).join(w), tekst);
+---
+<Base taal={taal} title={c.titel} description={c.omschrijving}>
+  <PageHero
+    sleutel="wayang-poppen"
+    eyebrow={c.eyebrow}
+    titel={c.kop}
+    tekst={c.heroTekst}
+    foto="/assets/perf-wayang.jpg"
+  />
+
+  <section class="block">
+    <div class="wrap">
+      <div class="prose">
+        <p class="kicker">{c.kortKicker}</p>
+        <p class="lead" set:html={c.kort} />
+        <p set:html={vul(c.leadNa)} />
+      </div>
+    </div>
+  </section>
+
+  <section class="block vervolg">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">{c.maakKicker}</span>
+        <h2>{c.maakKop}</h2>
+      </div>
+      <div class="prose">
+        <p set:html={c.maak1} />
+        <p set:html={c.maak2} />
+        <p set:html={c.maak3} />
+      </div>
+    </div>
+  </section>
+
+  <section class="block vervolg">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">{c.lezenKicker}</span>
+        <h2>{c.lezenKop}</h2>
+      </div>
+      <div class="prose">
+        <p>{c.lezen1}</p>
+      </div>
+      <div class="tabelwrap">
+        <table class="wptabel">
+          <thead><tr><th>{c.kolKenmerk}</th><th>{c.kolAlus}</th><th>{c.kolGagah}</th></tr></thead>
+          <tbody>
+            {c.lezenRijen.map((r) => (
+              <tr><td><strong>{r.k}</strong></td><td>{r.a}</td><td>{r.g}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="prose">
+        <p set:html={c.lezen2} />
+        <p>{c.lezen3}</p>
+      </div>
+    </div>
+  </section>
+
+  {GROEPEN.map((g) => (
+    <section class="block vervolg">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>{c.groepKoppen[g.sleutel]}</h2>
+        </div>
+        <div class="prose">
+          <p>{c.groepIntros[g.sleutel]}</p>
+        </div>
+        <dl class="figuren">
+          {g.leden.map((sleutel) => {
+            const f = c.figuren[sleutel];
+            return (
+              <div class="figuur" id={sleutel}>
+                <dt>{f.naam}</dt>
+                <dd>
+                  <span class="wat">{f.wat}</span>
+                  <span class="doet" set:html={f.doet} />
+                </dd>
+              </div>
+            );
+          })}
+        </dl>
+      </div>
+    </section>
+  ))}
+
+  <section class="block vervolg">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">{c.onsKicker}</span>
+        <h2>{c.onsKop}</h2>
+      </div>
+      <div class="prose">
+        <p set:html={vul(c.ons1)} />
+        <p set:html={vul(c.ons2)} />
+      </div>
+    </div>
+  </section>
+
+  <Vragen kicker={c.vragenKicker} titel={c.vragenKop} vragen={c.vragen} />
+
+  <VerderLezen taal={taal} naar={['wat-is-wayang', 'gema-wayang', 'javaanse-verhalen']} />
+</Base>
+
+<style>
+  .figuren { margin: 10px 0 0; max-width: 780px; }
+  .figuur { padding: 20px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 90px; }
+  .figuur:last-child { border-bottom: 0; }
+  .figuur dt { font-size: 19px; font-weight: 700; color: var(--primary-dark); margin: 0 0 7px; }
+  .figuur dd { margin: 0; }
+  .figuur .wat, .figuur .doet { display: block; }
+  .figuur .wat {
+    font-family: 'Poppins', sans-serif; font-weight: 300; font-size: 14.5px;
+    color: var(--gray); margin-bottom: 6px;
+  }
+  .figuur .doet { font-size: 16px; line-height: 1.6; }
+
+  .tabelwrap { overflow-x: auto; margin-top: 8px; }
+  .wptabel { border-collapse: collapse; width: 100%; max-width: 680px; font-size: 15px; }
+  .wptabel th, .wptabel td {
+    text-align: left; padding: 11px 18px 11px 0; border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  .wptabel th {
+    font-weight: 600; font-size: 13px; letter-spacing: .04em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .wptabel td:last-child, .wptabel th:last-child { padding-right: 0; }
+  .prose .kicker { margin-bottom: 6px; }
+</style>

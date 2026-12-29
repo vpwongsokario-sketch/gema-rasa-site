@@ -1,0 +1,644 @@
+---
+/*
+  Wat is Javaans?
+
+  Waarom deze pagina er is. We hadden /javaans-leren -- hóe je het leert --
+  maar niet wát het is. Dat is een andere vraag, en hij wordt vaker gesteld.
+  Search Console, 27 september tot 26 december 2026: "javaans" 1.100
+  vertoningen met 2 kliks op positie 9,0, "javaanse taal" 83, "javaans taal"
+  44, "wat is javaans" 67, "javaanse woorden" 11. Samen bijna 1.300
+  vertoningen en vier kliks.
+
+  Het patroon /wat-is-gamelan en /wat-is-wayang werkt al; dit is dezelfde
+  soort pagina voor de taal. En hij voedt /javaans-leren, dat op dit moment
+  het grootste lek van de site is: 1.539 vertoningen tegen 19 kliks.
+
+  Over de getallen. Schattingen van het aantal sprekers lopen uiteen -- je
+  vindt zowel 68 als 84 miljoen, afhankelijk van het jaar en van wat er
+  meegeteld wordt. Daarom staat er "rond de tachtig miljoen" en niet een
+  getal met een komma erin. Hetzelfde geldt voor Suriname en Nederland: daar
+  bestaat geen telling van, alleen schattingen, en dat staat er ook bij.
+
+  De claim "de grootste taal zonder eigen land" is wel hard: er is geen land
+  waar Javaans landstaal of officiele taal is. Indonesie heeft het
+  Indonesisch, en dat is een andere taal.
+
+  Het verhaal achter hanacaraka (Aji Saka en de twee boden) is goed
+  gedocumenteerd en de vier regels betekenen echt wat er staat. De
+  gebruikelijke valkuil is het mooier maken dan het is; dat is hier niet
+  gedaan.
+
+  Let op bij het instellen van een paginakop in het CMS: die geldt voor alle
+  drie de talen tegelijk.
+*/
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Vragen from '../../components/Vragen.astro';
+import VerderLezen from '../../components/VerderLezen.astro';
+import { taalPaden, pad } from '../../i18n/index.ts';
+
+export const getStaticPaths = taalPaden;
+const { taal } = Astro.props;
+
+/* De vier regels van het hanacaraka-alfabet. De Javaanse tekst is in elke
+   taal gelijk; alleen de vertaling eronder verschilt. */
+const HANACARAKA = ['hana caraka', 'data sawala', 'padha jayanya', 'maga bathanga'];
+
+/* Woorden die laten horen hoe de slot-a klinkt. De spelling is gelijk in
+   elke taal; alleen de betekenis wordt vertaald. */
+const KLANK = [
+  { sleutel: 'jawa',  schrift: 'Jawa',      klinkt: 'Jo-wo' },
+  { sleutel: 'rasa',  schrift: 'rasa',      klinkt: 'ro-so' },
+  { sleutel: 'sedulur', schrift: 'sedulur', klinkt: 'sё-doe-loer' },
+  { sleutel: 'apa',   schrift: 'apa',       klinkt: 'o-po' },
+];
+
+const INHOUD = {
+  nl: {
+    titel: 'Wat is Javaans? De taal van tachtig miljoen mensen | Stichting Gema Rasa',
+    omschrijving:
+      'Javaans is de taal van Midden- en Oost-Java: rond de tachtig miljoen sprekers, een eigen schrift en drie beleefdheidsniveaus — en nergens landstaal.',
+    eyebrow: 'Basa Jawa',
+    kop: 'Wat is Javaans?',
+    heroTekst: 'De grootste taal ter wereld die nergens de taal van een land is.',
+
+    kortKicker: 'Het korte antwoord',
+    kort:
+      'Javaans (<em>basa Jawa</em>) is de taal van Midden- en Oost-Java, met rond de <strong>tachtig miljoen</strong> sprekers. Het heeft een <strong>eigen schrift</strong> en <strong>drie beleefdheidsniveaus</strong>, waarbij met wie je praat bepaalt welk wóórd je kiest. Het is geen dialect van het Indonesisch maar een andere taal. En het is nergens landstaal — dat maakt het de grootste taal ter wereld zonder eigen land.',
+
+    grootteKicker: 'Hoe groot',
+    grootteKop: 'Tachtig miljoen, en toch onzichtbaar',
+    grootte1:
+      'Met rond de tachtig miljoen sprekers is Javaans groter dan het Duits, het Turks of het Italiaans. Schattingen lopen uiteen — je vindt getallen van zeventig tot vierentachtig miljoen, afhankelijk van het jaar en van wat er wordt meegeteld — maar de orde van grootte staat vast.',
+    grootte2:
+      'Toch kom je het buiten Indonesië bijna nergens tegen. Dat komt doordat het nergens de taal van een land is. Indonesië heeft het <strong>Indonesisch</strong> als landstaal, en dat is een andere taal. Javaans is wat er thuis gesproken wordt, op de markt, tussen familie — en dat is precies de plek waar een taal niet opvalt en ook niet vanzelf doorgegeven wordt.',
+    grootte3:
+      'Buiten Java wordt het nog gesproken in <a href="%SJ%">Suriname</a> en Nederland, en in kleinere gemeenschappen in Maleisië en Nieuw-Caledonië. Hoeveel mensen precies is niet geteld; er bestaan alleen schattingen.',
+
+    verschilKicker: 'De meest gestelde vraag',
+    verschilKop: 'Javaans is niet hetzelfde als Indonesisch',
+    verschil1:
+      'Dit is het misverstand dat het vaakst terugkomt, en het is een begrijpelijk misverstand: wie in Yogyakarta de straat op gaat hoort allebei door elkaar.',
+    verschil2:
+      'Toch zijn het twee verschillende talen, en niet twee varianten van dezelfde. Het Indonesisch komt uit het Maleis, is in de twintigste eeuw als landstaal gekozen juist omdát het níet van Java kwam, en wordt op school geleerd. Javaans leer je thuis. De woordenschat overlapt — het Indonesisch heeft veel uit het Javaans overgenomen — maar iemand die alleen Indonesisch spreekt verstaat geen Javaans gesprek.',
+    verschil3:
+      'Praktisch gezien: een Javaan uit Solo spreekt vrijwel altijd allebei, en kiest per gesprek. Indonesisch tegen een ambtenaar, Javaans tegen zijn moeder.',
+
+    niveausKicker: 'Wat de taal bijzonder maakt',
+    niveausKop: 'Drie niveaus van beleefdheid',
+    niveaus1:
+      'In het Nederlands kun je iemand <em>jij</em> of <em>u</em> noemen, en daarmee houdt het zo’n beetje op. In het Javaans verandert niet het aanspreekwoord maar het <strong>hele woord</strong>, en dat voor honderden van de meest alledaagse begrippen.',
+    niveaus2:
+      '<strong>Ngoko</strong> spreek je onder elkaar: tegen vrienden, tegen kinderen, tegen wie je goed kent. <strong>Krama</strong> is de beleefde vorm, tegen ouderen en tegen wie je met respect aanspreekt. Daartussen zit nog <strong>madya</strong>, een halfnette tussenvorm voor wie je niet kent maar ook niet hoeft te verheffen.',
+    niveaus3:
+      'Eten is <em>mangan</em> in ngoko en <em>dhahar</em> in krama. Slapen is <em>turu</em> of <em>sare</em>. Dat zijn geen verbuigingen maar andere woorden, en je moet ze allebei kennen. Meer daarover — en de woorden zelf, ingesproken — staat op <a href="%LEREN%">Javaans leren</a>.',
+    niveaus4:
+      'Dit is ook de reden dat Javanen hun eigen taal moeilijk noemen. Niet de grammatica: het kiezen. Je moet bij elke zin weten waar de ander staat ten opzichte van jou.',
+
+    schriftKicker: 'Het schrift',
+    schriftKop: 'Hanacaraka: een alfabet dat een verhaal is',
+    schrift1:
+      'Javaans heeft een eigen schrift, de <strong>aksara Jawa</strong>. Het bestaat uit twintig tekens, en elk teken is geen letter maar een lettergreep die op -a eindigt. Het is familie van de schriften van India, via de oude Indische rijken op Java.',
+    schrift2:
+      'Het bijzondere zit in de volgorde. De twintig tekens staan niet op alfabetische volgorde maar vormen samen een zin van vier regels — en die zin vertelt een verhaal:',
+    hanacarakaVertaling: [
+      'Er waren twee boden',
+      'Zij kregen onenigheid',
+      'Zij waren even sterk',
+      'Hier liggen hun lijken',
+    ],
+    schrift3:
+      'Het hoort bij de legende van Aji Saka, die twee trouwe dienaren tegenstrijdige opdrachten gaf. Allebei deden ze precies wat hun was opgedragen, en ze doodden elkaar. Het alfabet dat Javaanse kinderen leren is dus een waarschuwing over gehoorzaamheid.',
+    schrift4:
+      'In het dagelijks leven wordt het schrift nauwelijks meer gebruikt — Javaans wordt gewoon in Latijnse letters geschreven. Maar het wordt op Java nog op school geleerd, en in Yogyakarta en Solo staat het op de straatnaamborden.',
+
+    klankKicker: 'Hoe het klinkt',
+    klankKop: 'Waarom Jawa klinkt als “Jowo”',
+    klank1:
+      'Eén klankregel verraadt meteen of iemand Javaans kent. In het Javaans van Midden-Java klinkt de <strong>a aan het eind van een woord als een o</strong>, en vaak ook de a in de lettergreep ervoor.',
+    kolGeschreven: 'Geschreven',
+    kolKlinkt: 'Klinkt als',
+    kolBetekenis: 'Betekenis',
+    klankWoorden: {
+      jawa: 'Java, Javaans',
+      rasa: 'gevoel',
+      sedulur: 'familielid, broeder',
+      apa: 'wat',
+    },
+    klank2:
+      'Daarom heet onze stichting Gema Rasa maar zeggen wij <em>Gёmo Roso</em>. Wie dat niet weet leest de naam voor zoals hij er staat, en dat hoor je meteen.',
+
+    variantKicker: 'Niet overal hetzelfde',
+    variantKop: 'Dialecten en varianten',
+    variant1:
+      'Het Javaans van <strong>Solo en Yogyakarta</strong> geldt als de standaard: daar komt het hofrepertoire vandaan en dat is de vorm die in woordenboeken en op school staat.',
+    variant2:
+      'In <strong>Oost-Java</strong>, rond Surabaya, wordt directer gesproken en speelt krama in het dagelijks leven veel minder. In het westen, rond Banyumas, spreekt men <strong>ngapak</strong>: daar klinkt de slot-a gewoon als een a, en dat valt voor andere Javanen meteen op.',
+    variant3:
+      'En dan is er het <a href="%SJ%">Surinaams-Javaans</a>: meegegaan in 1890 met de eerste contractarbeiders, en sindsdien ruim honderddertig jaar apart gegroeid, met woorden uit het Nederlands en het Sranantongo erin.',
+
+    drukKicker: 'Hoe het ervoor staat',
+    drukKop: 'Groot, en toch kwetsbaar',
+    druk1:
+      'Een taal met tachtig miljoen sprekers verdwijnt niet. Op Java staat het Javaans er niet slecht voor, al stappen jongere generaties in de stad vaker over op Indonesisch, en al is krama iets wat steeds minder mensen actief beheersen.',
+    druk2:
+      'Buiten Java ligt het anders. In Nederland is Javaans een taal geworden die je van je oma hoort en begrijpt, maar zelf niet meer spreekt. De overdracht tussen generaties is daar wél gebroken, en dat gaat snel: het duurt meestal maar drie generaties.',
+    druk3:
+      'Daar doen we iets aan. Op <a href="%LEREN%">Javaans leren</a> staat hoe — woord voor woord, met opnames van een Javaanse taaldocent.',
+
+    vragenKicker: 'Veelgestelde vragen',
+    vragenKop: 'Over het Javaans',
+    vragen: [
+      {
+        v: 'Hoeveel mensen spreken Javaans?',
+        a: 'Rond de tachtig miljoen. Schattingen lopen uiteen van ongeveer zeventig tot vierentachtig miljoen, afhankelijk van het jaar en van wat er wordt meegeteld. Daarmee is Javaans groter dan het Duits, het Turks of het Italiaans, en is het de grootste taal ter wereld die nergens landstaal is.',
+      },
+      {
+        v: 'Is Javaans hetzelfde als Indonesisch?',
+        a: 'Nee, het zijn twee verschillende talen. Het Indonesisch komt uit het Maleis en is de landstaal die iedereen op school leert; Javaans is de taal die thuis gesproken wordt op Midden- en Oost-Java. De woordenschat overlapt, omdat het Indonesisch veel uit het Javaans heeft overgenomen, maar wie alleen Indonesisch spreekt kan een Javaans gesprek niet volgen.',
+      },
+      {
+        v: 'Heeft het Javaans een eigen schrift?',
+        a: 'Ja, de aksara Jawa of hanacaraka: twintig tekens, elk een lettergreep die op -a eindigt, verwant aan de schriften van India. In het dagelijks leven wordt Javaans tegenwoordig in Latijnse letters geschreven, maar het eigen schrift wordt op Java nog op school geleerd en staat in Yogyakarta en Solo op de straatnaamborden.',
+      },
+      {
+        v: 'Waarom klinkt Jawa als “Jowo”?',
+        a: 'Omdat in het Javaans van Midden-Java de a aan het eind van een woord als een o klinkt, en vaak ook de a in de lettergreep ervoor. Jawa wordt dus Jo-wo, rasa wordt ro-so en apa wordt o-po. In het westen van Java, rond Banyumas, gebeurt dat juist niet.',
+      },
+      {
+        v: 'Wat zijn ngoko en krama?',
+        a: 'De spreekniveaus van het Javaans. Ngoko gebruik je onder elkaar, tegen vrienden en kinderen; krama is de beleefde vorm, tegen ouderen en wie je met respect aanspreekt; madya zit daartussen. Het gaat niet om een beleefde uitgang maar om compleet andere woorden: eten is mangan in ngoko en dhahar in krama.',
+      },
+      {
+        v: 'Is Javaans een moeilijke taal?',
+        a: 'De grammatica niet bijzonder: geen vervoegingen, geen naamvallen, geen tijden die je moet onthouden. Het moeilijke zijn de spreekniveaus — je moet van honderden alledaagse woorden twee of drie versies kennen, en bij elke zin kiezen welke erbij past. Javanen noemen hun eigen taal daarom zelf ook lastig.',
+      },
+      {
+        v: 'Waar wordt Javaans buiten Indonesië gesproken?',
+        a: 'In Suriname en Nederland, door de nazaten van de contractarbeiders die vanaf 1890 naar Suriname werden gebracht, en in kleinere gemeenschappen in Maleisië en Nieuw-Caledonië. Van die aantallen bestaat geen telling, alleen schattingen.',
+      },
+      {
+        v: 'Kun je Javaans leren?',
+        a: 'Ja. Stichting Gema Rasa heeft Cara Jawa, een Javaans woordenboek met lessen dat in je browser opent: 1.273 woorden in 130 lessen, ingesproken door een Javaanse taaldocent. De woordenlijst van niveau 1 is gratis te lezen.',
+      },
+    ],
+  },
+
+  en: {
+    titel: 'What is Javanese? The language of eighty million people | Stichting Gema Rasa',
+    omschrijving:
+      'Javanese is the language of central and eastern Java: around eighty million speakers, a script of its own and three levels of politeness — and no country’s national language.',
+    eyebrow: 'Basa Jawa',
+    kop: 'What is Javanese?',
+    heroTekst: 'The largest language in the world that is nowhere a country’s own.',
+
+    kortKicker: 'The short answer',
+    kort:
+      'Javanese (<em>basa Jawa</em>) is the language of central and eastern Java, with around <strong>eighty million</strong> speakers. It has a <strong>script of its own</strong> and <strong>three levels of politeness</strong>, where who you are speaking to decides which <em>word</em> you pick. It is not a dialect of Indonesian but a different language. And it is nowhere a national language — which makes it the largest language in the world without a country of its own.',
+
+    grootteKicker: 'How large',
+    grootteKop: 'Eighty million, and still invisible',
+    grootte1:
+      'With around eighty million speakers, Javanese is larger than German, Turkish or Italian. Estimates vary — you will find figures from seventy to eighty-four million, depending on the year and on what is counted — but the order of magnitude is settled.',
+    grootte2:
+      'Yet outside Indonesia you hardly meet it anywhere. That is because it is nowhere a country’s language. Indonesia has <strong>Indonesian</strong> as its national language, and that is a different language. Javanese is what is spoken at home, at the market, among family — and that is exactly where a language goes unnoticed and is not handed on by itself.',
+    grootte3:
+      'Outside Java it is still spoken in <a href="%SJ%">Suriname</a> and the Netherlands, and in smaller communities in Malaysia and New Caledonia. Exactly how many people has not been counted; there are only estimates.',
+
+    verschilKicker: 'The question asked most',
+    verschilKop: 'Javanese is not the same as Indonesian',
+    verschil1:
+      'This is the misunderstanding that comes back most often, and an understandable one: step out into the street in Yogyakarta and you hear both at once.',
+    verschil2:
+      'They are two different languages all the same, not two versions of one. Indonesian comes from Malay, was chosen as the national language in the twentieth century precisely <em>because</em> it did not come from Java, and is learnt at school. Javanese you learn at home. The vocabularies overlap — Indonesian has taken a great deal from Javanese — but someone who speaks only Indonesian cannot follow a Javanese conversation.',
+    verschil3:
+      'In practice: a Javanese person from Solo nearly always speaks both, and chooses per conversation. Indonesian to an official, Javanese to their mother.',
+
+    niveausKicker: 'What makes the language unusual',
+    niveausKop: 'Three levels of politeness',
+    niveaus1:
+      'In English you can address someone formally or informally in tone, and that is roughly that. In Javanese it is not the form of address that changes but the <strong>whole word</strong>, and that for hundreds of the most everyday things.',
+    niveaus2:
+      '<strong>Ngoko</strong> is what you speak among equals: with friends, with children, with people you know well. <strong>Krama</strong> is the polite form, for elders and for those you address with respect. Between them sits <strong>madya</strong>, a half-polite middle form for someone you do not know but need not raise up either.',
+    niveaus3:
+      'To eat is <em>mangan</em> in ngoko and <em>dhahar</em> in krama. To sleep is <em>turu</em> or <em>sare</em>. These are not inflections but different words, and you have to know both. More on that — and the words themselves, recorded — is on <a href="%LEREN%">Learn Javanese</a>.',
+    niveaus4:
+      'This is also why Javanese people call their own language hard. Not the grammar: the choosing. With every sentence you have to know where the other person stands in relation to you.',
+
+    schriftKicker: 'The script',
+    schriftKop: 'Hanacaraka: an alphabet that is a story',
+    schrift1:
+      'Javanese has a script of its own, the <strong>aksara Jawa</strong>. It has twenty characters, and each one is not a letter but a syllable ending in -a. It is related to the scripts of India, by way of the old Indic kingdoms on Java.',
+    schrift2:
+      'What is remarkable is the order. The twenty characters do not run alphabetically but together form a sentence of four lines — and that sentence tells a story:',
+    hanacarakaVertaling: [
+      'There were two messengers',
+      'They fell into dispute',
+      'They were equally strong',
+      'Here lie their corpses',
+    ],
+    schrift3:
+      'It belongs to the legend of Aji Saka, who gave two faithful servants contradictory orders. Both did exactly what they had been told, and they killed each other. So the alphabet Javanese children learn is a warning about obedience.',
+    schrift4:
+      'In daily life the script is hardly used any more — Javanese is simply written in Latin letters. But it is still taught at school on Java, and in Yogyakarta and Solo it appears on the street signs.',
+
+    klankKicker: 'How it sounds',
+    klankKop: 'Why Jawa sounds like “Jowo”',
+    klank1:
+      'One rule of sound gives away at once whether someone knows Javanese. In the Javanese of central Java the <strong>a at the end of a word sounds like an o</strong>, and often the a in the syllable before it as well.',
+    kolGeschreven: 'Written',
+    kolKlinkt: 'Sounds like',
+    kolBetekenis: 'Meaning',
+    klankWoorden: {
+      jawa: 'Java, Javanese',
+      rasa: 'feeling',
+      sedulur: 'relative, brother',
+      apa: 'what',
+    },
+    klank2:
+      'That is why our foundation is called Gema Rasa but we say <em>Gёmo Roso</em>. Anyone who does not know this reads the name as it is written, and it shows immediately.',
+
+    variantKicker: 'Not the same everywhere',
+    variantKop: 'Dialects and varieties',
+    variant1:
+      'The Javanese of <strong>Solo and Yogyakarta</strong> counts as the standard: the court repertoire comes from there, and that is the form found in dictionaries and taught at school.',
+    variant2:
+      'In <strong>East Java</strong>, around Surabaya, people speak more bluntly and krama plays a far smaller part in daily life. In the west, around Banyumas, people speak <strong>ngapak</strong>: there the final a simply sounds like an a, which other Javanese notice at once.',
+    variant3:
+      'And then there is <a href="%SJ%">Surinamese Javanese</a>: carried along in 1890 with the first indentured labourers, and grown apart for more than a hundred and thirty years since, with words from Dutch and Sranantongo in it.',
+
+    drukKicker: 'How it stands',
+    drukKop: 'Large, and vulnerable all the same',
+    druk1:
+      'A language with eighty million speakers does not disappear. On Java, Javanese is not doing badly, even if younger city generations switch to Indonesian more often, and even if krama is something fewer and fewer people command actively.',
+    druk2:
+      'Outside Java it is different. In the Netherlands, Javanese has become a language you hear from your grandmother and understand, but no longer speak yourself. There the handover between generations <em>has</em> broken, and it goes fast: it usually takes only three generations.',
+    druk3:
+      'We are doing something about that. <a href="%LEREN%">Learn Javanese</a> says how — word by word, with recordings by a Javanese language teacher. The lessons are in Dutch.',
+
+    vragenKicker: 'Frequently asked questions',
+    vragenKop: 'About Javanese',
+    vragen: [
+      {
+        v: 'How many people speak Javanese?',
+        a: 'Around eighty million. Estimates range from roughly seventy to eighty-four million, depending on the year and on what is counted. That makes Javanese larger than German, Turkish or Italian, and the largest language in the world that is nowhere a national language.',
+      },
+      {
+        v: 'Is Javanese the same as Indonesian?',
+        a: 'No, they are two different languages. Indonesian comes from Malay and is the national language everyone learns at school; Javanese is the language spoken at home in central and eastern Java. Their vocabularies overlap, because Indonesian has taken a great deal from Javanese, but someone who speaks only Indonesian cannot follow a Javanese conversation.',
+      },
+      {
+        v: 'Does Javanese have a script of its own?',
+        a: 'Yes, the aksara Jawa or hanacaraka: twenty characters, each a syllable ending in -a, related to the scripts of India. In daily life Javanese is now written in Latin letters, but the script is still taught at school on Java and appears on the street signs in Yogyakarta and Solo.',
+      },
+      {
+        v: 'Why does Jawa sound like “Jowo”?',
+        a: 'Because in the Javanese of central Java the a at the end of a word sounds like an o, and often the a in the syllable before it as well. So Jawa becomes Jo-wo, rasa becomes ro-so and apa becomes o-po. In the west of Java, around Banyumas, that does not happen.',
+      },
+      {
+        v: 'What are ngoko and krama?',
+        a: 'The speech levels of Javanese. Ngoko is what you use among equals, with friends and children; krama is the polite form, for elders and those you address with respect; madya sits between them. It is not a polite ending but completely different words: to eat is mangan in ngoko and dhahar in krama.',
+      },
+      {
+        v: 'Is Javanese a difficult language?',
+        a: 'The grammar is not especially: no conjugations, no cases, no tenses to remember. What is hard is the speech levels — you have to know two or three versions of hundreds of everyday words, and choose with every sentence which one fits. Javanese people call their own language difficult for that reason too.',
+      },
+      {
+        v: 'Where is Javanese spoken outside Indonesia?',
+        a: 'In Suriname and the Netherlands, by the descendants of the indentured labourers brought to Suriname from 1890 onwards, and in smaller communities in Malaysia and New Caledonia. Those numbers have not been counted, only estimated.',
+      },
+      {
+        v: 'Can you learn Javanese?',
+        a: 'Yes. Stichting Gema Rasa runs Cara Jawa, a Javanese dictionary with lessons that opens in your browser: 1,273 words across 130 lessons, recorded by a Javanese language teacher. The word list of level 1 is free to read.',
+      },
+    ],
+  },
+
+  id: {
+    titel: 'Apa itu bahasa Jawa? Bahasa delapan puluh juta orang | Stichting Gema Rasa',
+    omschrijving:
+      'Bahasa Jawa adalah bahasa Jawa Tengah dan Jawa Timur: sekitar delapan puluh juta penutur, aksara sendiri dan tiga tingkat tutur — dan bukan bahasa resmi negara mana pun.',
+    eyebrow: 'Basa Jawa',
+    kop: 'Apa itu bahasa Jawa?',
+    heroTekst: 'Bahasa terbesar di dunia yang bukan bahasa resmi negara mana pun.',
+
+    kortKicker: 'Jawaban singkat',
+    kort:
+      'Bahasa Jawa (<em>basa Jawa</em>) adalah bahasa Jawa Tengah dan Jawa Timur, dengan sekitar <strong>delapan puluh juta</strong> penutur. Ia punya <strong>aksara sendiri</strong> dan <strong>tiga tingkat tutur</strong>, di mana lawan bicara menentukan <em>kata</em> mana yang Anda pilih. Ia bukan dialek bahasa Indonesia melainkan bahasa yang berbeda. Dan ia bukan bahasa resmi negara mana pun — itulah yang menjadikannya bahasa terbesar di dunia tanpa negara sendiri.',
+
+    grootteKicker: 'Seberapa besar',
+    grootteKop: 'Delapan puluh juta, dan tetap tak terlihat',
+    grootte1:
+      'Dengan sekitar delapan puluh juta penutur, bahasa Jawa lebih besar daripada bahasa Jerman, Turki atau Italia. Perkiraannya berbeda-beda — Anda akan menemukan angka tujuh puluh sampai delapan puluh empat juta, tergantung tahun dan apa yang dihitung — tetapi besarannya sudah pasti.',
+    grootte2:
+      'Namun di luar Indonesia ia hampir tak terdengar. Sebabnya: ia bukan bahasa negara di mana pun. Indonesia punya <strong>bahasa Indonesia</strong> sebagai bahasa negara, dan itu bahasa yang lain. Bahasa Jawa adalah yang dipakai di rumah, di pasar, di antara keluarga — dan justru di situlah sebuah bahasa tidak kelihatan dan tidak dengan sendirinya diwariskan.',
+    grootte3:
+      'Di luar Jawa, bahasa ini masih dituturkan di <a href="%SJ%">Suriname</a> dan Belanda, serta dalam komunitas yang lebih kecil di Malaysia dan Kaledonia Baru. Berapa persisnya tidak pernah dihitung; yang ada hanya perkiraan.',
+
+    verschilKicker: 'Pertanyaan yang paling sering',
+    verschilKop: 'Bahasa Jawa bukan bahasa Indonesia',
+    verschil1:
+      'Inilah salah paham yang paling sering kembali, dan itu bisa dimengerti: keluarlah ke jalan di Yogyakarta, dan keduanya terdengar bersamaan.',
+    verschil2:
+      'Meski begitu keduanya bahasa yang berbeda, bukan dua ragam dari satu bahasa. Bahasa Indonesia berasal dari bahasa Melayu, dipilih menjadi bahasa negara pada abad kedua puluh justru <em>karena</em> ia bukan dari Jawa, dan dipelajari di sekolah. Bahasa Jawa dipelajari di rumah. Kosakatanya bertumpang tindih — bahasa Indonesia banyak menyerap dari bahasa Jawa — tetapi orang yang hanya berbahasa Indonesia tidak bisa mengikuti percakapan berbahasa Jawa.',
+    verschil3:
+      'Dalam praktiknya: orang Jawa dari Solo hampir selalu menguasai keduanya, dan memilih menurut percakapannya. Bahasa Indonesia kepada petugas, bahasa Jawa kepada ibunya.',
+
+    niveausKicker: 'Yang membuat bahasa ini istimewa',
+    niveausKop: 'Tiga tingkat tutur',
+    niveaus1:
+      'Dalam bahasa Indonesia ada <em>kamu</em> dan <em>Anda</em>, dan kira-kira sampai di situ. Dalam bahasa Jawa yang berubah bukan sapaannya melainkan <strong>kata itu sendiri</strong>, dan itu berlaku bagi ratusan kata yang paling sehari-hari.',
+    niveaus2:
+      '<strong>Ngoko</strong> dipakai di antara sesama: kepada teman, kepada anak-anak, kepada yang sudah akrab. <strong>Krama</strong> adalah bentuk halus, untuk orang yang lebih tua dan untuk yang Anda hormati. Di antaranya ada <strong>madya</strong>, bentuk setengah halus untuk orang yang belum Anda kenal tetapi juga tak perlu ditinggikan.',
+    niveaus3:
+      'Makan adalah <em>mangan</em> dalam ngoko dan <em>dhahar</em> dalam krama. Tidur adalah <em>turu</em> atau <em>sare</em>. Itu bukan perubahan bentuk melainkan kata yang berbeda, dan keduanya harus Anda kuasai. Selengkapnya — beserta kata-katanya, lengkap dengan rekaman — ada di <a href="%LEREN%">Belajar bahasa Jawa</a>.',
+    niveaus4:
+      'Inilah pula sebabnya orang Jawa menyebut bahasanya sendiri sulit. Bukan tata bahasanya: memilihnya. Pada setiap kalimat Anda harus tahu di mana posisi lawan bicara terhadap Anda.',
+
+    schriftKicker: 'Aksaranya',
+    schriftKop: 'Hanacaraka: abjad yang berupa cerita',
+    schrift1:
+      'Bahasa Jawa punya aksara sendiri, <strong>aksara Jawa</strong>. Terdiri dari dua puluh aksara, dan setiap aksara bukan huruf melainkan suku kata yang berakhiran -a. Ia berkerabat dengan aksara-aksara India, lewat kerajaan-kerajaan Hindu-Buddha di Jawa.',
+    schrift2:
+      'Yang istimewa adalah urutannya. Kedua puluh aksara itu tidak berurut menurut abjad melainkan bersama-sama membentuk kalimat empat baris — dan kalimat itu bercerita:',
+    hanacarakaVertaling: [
+      'Ada dua utusan',
+      'Mereka berselisih',
+      'Keduanya sama kuatnya',
+      'Inilah jenazah mereka',
+    ],
+    schrift3:
+      'Ini bagian dari legenda Aji Saka, yang memberi dua abdinya yang setia perintah yang saling bertentangan. Keduanya menjalankan persis apa yang diperintahkan, dan saling membunuh. Jadi abjad yang dipelajari anak-anak Jawa adalah sebuah peringatan tentang kepatuhan.',
+    schrift4:
+      'Dalam kehidupan sehari-hari aksara ini nyaris tak dipakai lagi — bahasa Jawa ditulis dengan huruf Latin. Tetapi di Jawa masih diajarkan di sekolah, dan di Yogyakarta serta Solo tertera pada papan nama jalan.',
+
+    klankKicker: 'Bagaimana bunyinya',
+    klankKop: 'Mengapa Jawa berbunyi “Jowo”',
+    klank1:
+      'Satu kaidah bunyi langsung menunjukkan apakah seseorang menguasai bahasa Jawa. Dalam bahasa Jawa Jawa Tengah, <strong>a di akhir kata berbunyi seperti o</strong>, dan sering juga a pada suku kata sebelumnya.',
+    kolGeschreven: 'Tertulis',
+    kolKlinkt: 'Berbunyi',
+    kolBetekenis: 'Arti',
+    klankWoorden: {
+      jawa: 'Jawa',
+      rasa: 'rasa, perasaan',
+      sedulur: 'saudara',
+      apa: 'apa',
+    },
+    klank2:
+      'Karena itulah yayasan kami bernama Gema Rasa tetapi kami menyebutnya <em>Gёmo Roso</em>. Yang tidak tahu akan membacanya seperti tertulis, dan itu langsung terdengar.',
+
+    variantKicker: 'Tidak sama di mana-mana',
+    variantKop: 'Dialek dan ragamnya',
+    variant1:
+      'Bahasa Jawa <strong>Solo dan Yogyakarta</strong> dianggap baku: dari sanalah repertoar keraton berasal, dan itulah bentuk yang ada dalam kamus dan diajarkan di sekolah.',
+    variant2:
+      'Di <strong>Jawa Timur</strong>, sekitar Surabaya, orang berbicara lebih blak-blakan dan krama jauh lebih sedikit berperan sehari-hari. Di barat, sekitar Banyumas, orang berbicara <strong>ngapak</strong>: di sana a di akhir kata tetap berbunyi a, dan orang Jawa lain langsung mengenalinya.',
+    variant3:
+      'Lalu ada <a href="%SJ%">bahasa Jawa Suriname</a>: terbawa pada 1890 bersama buruh kontrak pertama, dan sejak itu tumbuh sendiri lebih dari seratus tiga puluh tahun, dengan kata-kata dari bahasa Belanda dan Sranantongo di dalamnya.',
+
+    drukKicker: 'Bagaimana keadaannya',
+    drukKop: 'Besar, dan tetap rapuh',
+    druk1:
+      'Bahasa dengan delapan puluh juta penutur tidak akan lenyap. Di Jawa, keadaan bahasa Jawa tidak buruk, meski generasi muda di kota lebih sering beralih ke bahasa Indonesia, dan meski krama makin sedikit yang menguasainya secara aktif.',
+    druk2:
+      'Di luar Jawa lain lagi. Di Belanda, bahasa Jawa telah menjadi bahasa yang Anda dengar dari nenek dan Anda pahami, tetapi tak lagi Anda tuturkan sendiri. Di sana pewarisan antargenerasi <em>memang</em> terputus, dan itu berlangsung cepat: biasanya hanya butuh tiga generasi.',
+    druk3:
+      'Kami berbuat sesuatu untuk itu. Di <a href="%LEREN%">Belajar bahasa Jawa</a> ada caranya — kata demi kata, dengan rekaman dari guru bahasa Jawa. Pelajarannya berbahasa Belanda.',
+
+    vragenKicker: 'Pertanyaan yang sering diajukan',
+    vragenKop: 'Tentang bahasa Jawa',
+    vragen: [
+      {
+        v: 'Berapa banyak penutur bahasa Jawa?',
+        a: 'Sekitar delapan puluh juta. Perkiraannya berkisar dari kira-kira tujuh puluh sampai delapan puluh empat juta, tergantung tahun dan apa yang dihitung. Dengan begitu bahasa Jawa lebih besar daripada bahasa Jerman, Turki atau Italia, dan merupakan bahasa terbesar di dunia yang bukan bahasa resmi negara mana pun.',
+      },
+      {
+        v: 'Apakah bahasa Jawa sama dengan bahasa Indonesia?',
+        a: 'Tidak, keduanya bahasa yang berbeda. Bahasa Indonesia berasal dari bahasa Melayu dan merupakan bahasa negara yang dipelajari semua orang di sekolah; bahasa Jawa adalah bahasa yang dituturkan di rumah di Jawa Tengah dan Jawa Timur. Kosakatanya bertumpang tindih, karena bahasa Indonesia banyak menyerap dari bahasa Jawa, tetapi orang yang hanya berbahasa Indonesia tidak bisa mengikuti percakapan berbahasa Jawa.',
+      },
+      {
+        v: 'Apakah bahasa Jawa punya aksara sendiri?',
+        a: 'Ya, aksara Jawa atau hanacaraka: dua puluh aksara, masing-masing berupa suku kata berakhiran -a, berkerabat dengan aksara-aksara India. Sehari-hari bahasa Jawa kini ditulis dengan huruf Latin, tetapi aksaranya masih diajarkan di sekolah di Jawa dan tertera pada papan nama jalan di Yogyakarta dan Solo.',
+      },
+      {
+        v: 'Mengapa Jawa berbunyi “Jowo”?',
+        a: 'Karena dalam bahasa Jawa Jawa Tengah, a di akhir kata berbunyi seperti o, dan sering juga a pada suku kata sebelumnya. Jadi Jawa menjadi Jo-wo, rasa menjadi ro-so dan apa menjadi o-po. Di barat Jawa, sekitar Banyumas, justru tidak demikian.',
+      },
+      {
+        v: 'Apa itu ngoko dan krama?',
+        a: 'Tingkat tutur dalam bahasa Jawa. Ngoko dipakai di antara sesama, kepada teman dan anak-anak; krama adalah bentuk halus, untuk orang yang lebih tua dan yang dihormati; madya berada di antaranya. Ini bukan soal akhiran yang sopan melainkan kata yang benar-benar berbeda: makan adalah mangan dalam ngoko dan dhahar dalam krama.',
+      },
+      {
+        v: 'Apakah bahasa Jawa sulit?',
+        a: 'Tata bahasanya tidak terlalu: tanpa konjugasi, tanpa kasus, tanpa kala yang harus dihafal. Yang sulit adalah tingkat tuturnya — Anda harus menguasai dua atau tiga versi dari ratusan kata sehari-hari, dan pada setiap kalimat memilih mana yang pas. Karena itulah orang Jawa sendiri pun menyebut bahasanya sulit.',
+      },
+      {
+        v: 'Di mana bahasa Jawa dituturkan di luar Indonesia?',
+        a: 'Di Suriname dan Belanda, oleh keturunan buruh kontrak yang dibawa ke Suriname sejak 1890, serta dalam komunitas yang lebih kecil di Malaysia dan Kaledonia Baru. Angkanya tidak pernah dihitung, hanya diperkirakan.',
+      },
+      {
+        v: 'Bisakah belajar bahasa Jawa?',
+        a: 'Bisa. Stichting Gema Rasa punya Cara Jawa, kamus bahasa Jawa berisi pelajaran yang terbuka di peramban: 1.273 kata dalam 130 pelajaran, direkam oleh guru bahasa Jawa. Daftar kata tingkat 1 bisa dibaca gratis.',
+      },
+    ],
+  },
+};
+
+const c = INHOUD[taal] ?? INHOUD.nl;
+const links = {
+  '%LEREN%': pad(taal, '/javaans-leren'),
+  '%SJ%': pad(taal, '/surinaams-javaans'),
+};
+const vul = (tekst) =>
+  Object.entries(links).reduce((t, [s, w]) => t.split(s).join(w), tekst);
+---
+<Base taal={taal} title={c.titel} description={c.omschrijving}>
+  <PageHero
+    sleutel="wat-is-javaans"
+    eyebrow={c.eyebrow}
+    titel={c.kop}
+    tekst={c.heroTekst}
+    foto="/assets/perf3.jpg"
+  />
+
+  <section class="block">
+    <div class="wrap">
+      <div class="prose">
+        <p class="kicker">{c.kortKicker}</p>
+        <p class="lead" set:html={c.kort} />
+      </div>
+    </div>
+  </section>
+
+  <section class="block vervolg">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">{c.grootteKicker}</span>
+        <h2>{c.grootteKop}</h2>
+      </div>
+      <div class="prose">
+        <p>{c.grootte1}</p>
+        <p set:html={c.grootte2} />
+        <p set:html={vul(c.grootte3)} />
+      </div>
+    </div>
+  </section>
+
+  <section class="block vervolg">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">{c.verschilKicker}</span>
+        <h2>{c.verschilKop}</h2>
+      </div>
+      <div class="prose">
+        <p>{c.verschil1}</p>
+        <p set:html={c.verschil2} />
+        <p>{c.verschil3}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block vervolg">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">{c.niveausKicker}</span>
+        <h2>{c.niveausKop}</h2>
+      </div>
+      <div class="prose">
+        <p set:html={c.niveaus1} />
+        <p set:html={c.niveaus2} />
+        <p set:html={vul(c.niveaus3)} />
+        <p>{c.niveaus4}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block vervolg">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">{c.schriftKicker}</span>
+        <h2>{c.schriftKop}</h2>
+      </div>
+      <div class="prose">
+        <p set:html={c.schrift1} />
+        <p>{c.schrift2}</p>
+      </div>
+      <ol class="hanacaraka">
+        {HANACARAKA.map((regel, i) => (
+          <li>
+            <span class="jw">{regel}</span>
+            <span class="nl">{c.hanacarakaVertaling[i]}</span>
+          </li>
+        ))}
+      </ol>
+      <div class="prose">
+        <p>{c.schrift3}</p>
+        <p>{c.schrift4}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block vervolg">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">{c.klankKicker}</span>
+        <h2>{c.klankKop}</h2>
+      </div>
+      <div class="prose">
+        <p set:html={c.klank1} />
+      </div>
+      <div class="tabelwrap">
+        <table class="wjtabel">
+          <thead>
+            <tr><th>{c.kolGeschreven}</th><th>{c.kolKlinkt}</th><th>{c.kolBetekenis}</th></tr>
+          </thead>
+          <tbody>
+            {KLANK.map((w) => (
+              <tr>
+                <td><strong>{w.schrift}</strong></td>
+                <td class="jw">{w.klinkt}</td>
+                <td>{c.klankWoorden[w.sleutel]}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="prose">
+        <p set:html={c.klank2} />
+      </div>
+    </div>
+  </section>
+
+  <section class="block vervolg">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">{c.variantKicker}</span>
+        <h2>{c.variantKop}</h2>
+      </div>
+      <div class="prose">
+        <p set:html={c.variant1} />
+        <p set:html={c.variant2} />
+        <p set:html={vul(c.variant3)} />
+      </div>
+    </div>
+  </section>
+
+  <section class="block vervolg">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">{c.drukKicker}</span>
+        <h2>{c.drukKop}</h2>
+      </div>
+      <div class="prose">
+        <p>{c.druk1}</p>
+        <p set:html={c.druk2} />
+        <p set:html={vul(c.druk3)} />
+      </div>
+    </div>
+  </section>
+
+  <Vragen kicker={c.vragenKicker} titel={c.vragenKop} vragen={c.vragen} />
+
+  <VerderLezen taal={taal} naar={['javaans-leren', 'surinaams-javaans', 'javaanse-kalender']} />
+</Base>
+
+<style>
+  .hanacaraka {
+    list-style: none;
+    margin: 10px 0 26px;
+    padding: 0;
+    max-width: 560px;
+    border-left: 3px solid var(--primary);
+    padding-left: 22px;
+  }
+  .hanacaraka li { padding: 9px 0; }
+  .hanacaraka .jw {
+    display: block;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    letter-spacing: .01em;
+  }
+  .hanacaraka .nl {
+    display: block;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 300;
+    font-size: 14.5px;
+    color: var(--gray);
+    margin-top: 2px;
+  }
+
+  .tabelwrap { overflow-x: auto; margin-top: 8px; }
+  .wjtabel { border-collapse: collapse; width: 100%; max-width: 520px; font-size: 15px; }
+  .wjtabel th, .wjtabel td {
+    text-align: left; padding: 11px 18px 11px 0; border-bottom: 1px solid var(--line);
+  }
+  .wjtabel th {
+    font-weight: 600; font-size: 13px; letter-spacing: .04em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .wjtabel .jw { color: var(--secondary); font-weight: 500; }
+  .wjtabel td:last-child, .wjtabel th:last-child { padding-right: 0; }
+  .prose .kicker { margin-bottom: 6px; }
+</style>

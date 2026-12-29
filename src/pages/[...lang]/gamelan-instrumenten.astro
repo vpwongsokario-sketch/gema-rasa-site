@@ -1,0 +1,789 @@
+---
+/*
+  De instrumenten van de gamelan.
+
+  Waarom deze pagina er is. Over drie maanden Search Console (27 september -
+  26 december 2026) telde ik ruim 1.200 vertoningen en drie kliks op vragen
+  die allemaal hetzelfde willen weten: "javaans orkest" 539, "gamelan
+  instrument" 112, "orchester javas" 106 (Duits), "gamelan orkest" en
+  "gamelanorkest" samen 82, "pengatur tempo dalam gamelan" 78, "javaanse
+  muziek instrumenten" 50, "wajang orkest" en "wajangorkest" samen 259.
+
+  Op /wat-is-gamelan stond elk instrument precies één keer, in een
+  opsomming in een tabel. De kendhang stond er helemaal niet op -- terwijl
+  dat het instrument is dat het tempo bepaalt, en "wie bepaalt het tempo in
+  gamelan" letterlijk een van die zoekvragen is.
+
+  Kanttekening bij "javaans orkest 7 letters" (364 vertoningen): dat zijn
+  kruiswoordpuzzelaars die het antwoord "gamelan" zoeken. Die komen, kijken
+  niet en gaan weg. Daar is deze pagina niet voor gemaakt en daar moet je
+  hem ook niet op afrekenen.
+
+  Waar de getallen vandaan komen:
+  - De indeling in drie taken (melodie, tijd, structuur) staat ook op
+    /wat-is-gamelan en komt daarvandaan. Niet herhalen maar doorverwijzen.
+  - De bezetting van ons eigen orkest komt uit de ledenlijst op
+    /de-gamelan-groep, waar bij elke musicus staat wat hij bespeelt.
+    Geteld op 29 december 2026: 21 musici. Verandert die lijst, dan kloppen
+    deze getallen niet meer -- opnieuw tellen, niet gokken.
+  - Wat NIET op die lijst staat is bewust niet ingevuld. De gong, de
+    gambang, de rebab en de suling staan bij geen enkele speler genoteerd.
+    Dat betekent niet dat we ze niet hebben, en ook niet dat we ze wel
+    hebben. Daarom staat er niets over.
+
+  Eén ding om later na te vragen: op de ledenlijst staat bij één musicus
+  "Wilahan Songo" -- negen toetsen. Een Javaanse saron heeft er zes of
+  zeven. Dat kan een Surinaams-Javaanse eigenaardigheid zijn en dan is het
+  een alinea waard, maar ik weet het niet zeker genoeg om het op te
+  schrijven.
+
+  Foto's: er is er maar één van de gamelan (perf-gamelan.jpg). Een foto per
+  instrument zou deze pagina veel sterker maken en is iets wat we zelf
+  kunnen maken -- de set staat er.
+*/
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Vragen from '../../components/Vragen.astro';
+import VerderLezen from '../../components/VerderLezen.astro';
+import { taalPaden, pad } from '../../i18n/index.ts';
+
+export const getStaticPaths = taalPaden;
+const { taal } = Astro.props;
+
+/*
+  De indeling. De namen zijn Javaans en blijven in elke taal gelijk; alleen
+  de uitleg wordt vertaald, en die staat per sleutel in INHOUD.
+*/
+const FAMILIES = [
+  { sleutel: 'toetsen', leden: ['slenthem', 'demung', 'saron', 'peking'] },
+  { sleutel: 'potten',  leden: ['bonangBarung', 'bonangPanerus', 'kenong', 'kethuk', 'kempyang'] },
+  { sleutel: 'gongs',   leden: ['gongAgeng', 'gongSuwukan', 'kempul'] },
+  { sleutel: 'trommel', leden: ['kendhang'] },
+  { sleutel: 'zacht',   leden: ['gender', 'gambang', 'rebab', 'suling', 'siter', 'stemmen'] },
+];
+
+/*
+  Onze eigen bezetting, geteld op de ledenlijst van /de-gamelan-groep op
+  29 december 2026. Spelers met twee instrumenten tellen bij allebei mee,
+  dus de som is hoger dan 21.
+*/
+const ONZE_BEZETTING = [
+  { sleutel: 'saron',         aantal: 7 },
+  { sleutel: 'kenong',        aantal: 4 },
+  { sleutel: 'bonangPanerus', aantal: 2 },
+  { sleutel: 'bonangBarung',  aantal: 1 },
+  { sleutel: 'peking',        aantal: 2 },
+  { sleutel: 'slenthem',      aantal: 2 },
+  { sleutel: 'kendhang',      aantal: 2 },
+  { sleutel: 'demung',        aantal: 1 },
+  { sleutel: 'stemmen',       aantal: 2 },
+];
+const MUSICI = 21;
+
+const INHOUD = {
+  nl: {
+    titel: 'De instrumenten van de gamelan — wat elk instrument doet | Stichting Gema Rasa',
+    omschrijving:
+      'Welke instrumenten er in een Javaanse gamelan staan: saron, bonang, kendhang, gong en de rest. Wat elk instrument doet, hoe het klinkt, en welk instrument het tempo bepaalt.',
+    eyebrow: 'Karawitan',
+    kop: 'De instrumenten van de gamelan',
+    heroTekst: 'Twintig soorten brons, en geen enkele die in zijn eentje de melodie speelt.',
+
+    kortKicker: 'Het korte antwoord',
+    kort:
+      'Een complete Javaanse gamelan bestaat uit zo’n vijftien tot twintig soorten instrument, bijna allemaal van brons: metallofonen met rechte toetsen, rijen omgekeerde potten, hangende gongs en een trommel. Daar komen nog een strijkinstrument, een fluit, een citer en zangers bij. De <strong>kendhang</strong>, de trommel, bepaalt het tempo. De <strong>gong ageng</strong>, de grote gong, sluit elke cyclus af. De <strong>saron</strong> draagt het skelet van de melodie.',
+    leadNa:
+      'Hieronder staat elk instrument apart: wat het is, wat het doet en waar het in het orkest zit. Wat gamelan als muziek ís — waarom het één instrument is en waarom de melodie nergens opgeschreven staat — staat op <a href="%GAMELAN%">Wat is gamelan?</a>.',
+
+    familieKoppen: {
+      toetsen: 'De metallofonen: rechte toetsen op een bak',
+      potten: 'De potten: rijen omgekeerde ketels',
+      gongs: 'De gongs: wat de tijd afbakent',
+      trommel: 'De trommel: wie de baas is',
+      zacht: 'De zachte instrumenten en de stemmen',
+    },
+    familieIntros: {
+      toetsen:
+        'Vier instrumenten met dezelfde vorm — zes of zeven bronzen toetsen op een houten bak — maar elk een octaaf hoger dan de vorige. Je slaat met een hamer in je rechterhand en dempt de vorige toets met je linker, anders blijft alles doorzoemen.',
+      potten:
+        'Bronzen ketels met een bult in het midden, met de opening naar beneden op gespannen koorden in een houten rek. Je slaat op de bult. Omdat ze los in hun koorden hangen klinken ze langer na dan de toetsen.',
+      gongs:
+        'Deze instrumenten spelen geen melodie. Ze zeggen waar je bent: aan het begin van een zin, halverwege, of aan het eind van de hele cyclus. Hoe groter de gong, hoe minder vaak hij klinkt.',
+      trommel:
+        'Eén instrument, bespeeld met de blote handen, en de speler ervan leidt het hele orkest.',
+      zacht:
+        'In zachte stukken valt het brons terug en nemen deze instrumenten het over. Hier zit de versiering, en hier zit het Javaanse vocale repertoire.',
+    },
+
+    instrumenten: {
+      slenthem: {
+        naam: 'Slenthem',
+        wat: 'Zes of zeven dunne, brede bronzen toetsen die boven afzonderlijke buizen hangen.',
+        doet: 'De laagste van de vier. Speelt de balungan — het skelet van de melodie — in hele noten, en geeft het orkest zijn bodem. Door de buizen eronder zoemt hij lang na.',
+      },
+      demung: {
+        naam: 'Demung',
+        wat: 'Zes of zeven zware, dikke toetsen op een lage houten bak, bespeeld met een houten hamer.',
+        doet: 'Een octaaf boven de slenthem, en het zwaarste geluid van de vier. Speelt dezelfde balungan.',
+      },
+      saron: {
+        naam: 'Saron',
+        wat: 'Dezelfde vorm als de demung maar kleiner, en er staan er meestal twee tot vier naast elkaar.',
+        doet: 'Een octaaf boven de demung. Dit is het instrument waarop je begint: de toetsen liggen op een rij, je slaat één noot per tel, en je kunt meespelen zonder noten te kunnen lezen.',
+      },
+      peking: {
+        naam: 'Peking (saron panerus)',
+        wat: 'De kleinste en hoogste van de vier, met een hoorn- of buffelhoornen hamertje.',
+        doet: 'Een octaaf boven de saron. Speelt elke noot twee of vier keer, en versiert daarmee de balungan. Klinkt scherp en snijdt door het orkest heen.',
+      },
+      bonangBarung: {
+        naam: 'Bonang barung',
+        wat: 'Twee rijen van meestal zes of zeven potten in één rek, bespeeld met twee gewikkelde stokjes.',
+        doet: 'Loopt vooruit op de melodie: de bonang barung speelt vaak nét vóór de rest wat er komen gaat, en wijst zo de weg. In harde stukken begint hij het stuk — de buka.',
+      },
+      bonangPanerus: {
+        naam: 'Bonang panerus',
+        wat: 'Hetzelfde instrument, een octaaf hoger en kleiner.',
+        doet: 'Speelt twee keer zo snel als de bonang barung. Samen vlechten de twee hun noten in elkaar — het ene instrument valt precies in de gaten van het andere.',
+      },
+      kenong: {
+        naam: 'Kenong',
+        wat: 'De grootste potten, elk in een eigen rek, met een diepe en volle klank.',
+        doet: 'Verdeelt de cyclus in gelijke stukken. Waar de kenong klinkt, ben je op een hoekpunt van de zin. Bij ons het op één na grootst bezette instrument.',
+      },
+      kethuk: {
+        naam: 'Kethuk',
+        wat: 'Eén kleine pot, strak gedempt zodat hij kort en dof klinkt.',
+        doet: 'Markeert de kleinste onderverdeling. Het droge "tuk" dat je steeds tussendoor hoort.',
+      },
+      kempyang: {
+        naam: 'Kempyang',
+        wat: 'Twee kleine, hoge potjes.',
+        doet: 'Vult de tellen tussen de kethuk-slagen op. Hoog en kort.',
+      },
+      gongAgeng: {
+        naam: 'Gong ageng',
+        wat: 'De grote hangende gong, tot ongeveer een meter breed, in een eigen staander.',
+        doet: 'Klinkt één keer per cyclus en sluit die af. Het diepste geluid van het orkest, en je voelt hem eerder dan je hem hoort. Zonder de gong is een stuk niet af.',
+      },
+      gongSuwukan: {
+        naam: 'Gong suwukan (siyem)',
+        wat: 'Een kleinere hangende gong naast de grote.',
+        doet: 'Neemt de taak van de gong ageng over in kortere stukken, waar een cyclus te snel voorbij is voor de grote gong.',
+      },
+      kempul: {
+        naam: 'Kempul',
+        wat: 'Een rij kleinere hangende gongs, meestal vijf tot tien.',
+        doet: 'Klinkt vaker dan de gong maar minder vaak dan de kenong, en vult de cyclus verder in.',
+      },
+      kendhang: {
+        naam: 'Kendhang',
+        wat: 'Een liggende trommel met twee vellen van verschillende maat, met de blote handen bespeeld. Er zijn er drie: de grote kendhang ageng, de middelste ciblon en de kleine ketipung.',
+        doet: 'Dit is de dirigent. De kendhangspeler bepaalt het tempo, versnelt en vertraagt, geeft aan wanneer het orkest naar een ander niveau gaat, en beslist wanneer het stuk ophoudt — de suwuk. Bij dans volgt de kendhang de danser noot voor noot. Niemand kijkt naar een dirigent; iedereen luistert naar de trommel.',
+      },
+      gender: {
+        naam: 'Gendèr',
+        wat: 'Dunne bronzen toetsen boven bamboe of metalen buizen, bespeeld met twee schijfvormige hamertjes.',
+        doet: 'Beide handen spelen een eigen lijn, en tegelijk moet je met de muis van je hand de vorige toets dempen. Het moeilijkste instrument van de set, en het laatste dat je leert.',
+      },
+      gambang: {
+        naam: 'Gambang',
+        wat: 'Zeventien tot eenentwintig houten toetsen op een bak, met twee buigzame hamertjes.',
+        doet: 'Speelt snelle lopen over het hele bereik, in octaven met twee handen tegelijk. Het enige houten instrument tussen al het brons, en daardoor meteen herkenbaar.',
+      },
+      rebab: {
+        naam: 'Rebab',
+        wat: 'Een strijkinstrument met twee snaren en een klankkast van hout met een vel erover, rechtop op de grond.',
+        doet: 'In zachte stukken leidt de rebab het orkest: hij speelt de melodielijn waar de anderen zich naar richten, en begint vaak het stuk.',
+      },
+      suling: {
+        naam: 'Suling',
+        wat: 'Een bamboefluit met een ringetje bij het mondstuk.',
+        doet: 'Zweeft los boven het orkest, komt en gaat waar het uitkomt. Het enige instrument dat niet aan een vaste plek in de maat vastzit.',
+      },
+      siter: {
+        naam: 'Siter / celempung',
+        wat: 'Een citer met metalen snaren, getokkeld met de duimnagels.',
+        doet: 'Speelt snelle versieringen, ongeveer wat de gambang doet maar getokkeld in plaats van geslagen.',
+      },
+      stemmen: {
+        naam: 'Pesindhèn en gérong',
+        wat: 'De pesindhèn (ook sindhèn) is de vrouwelijke solozangeres; de gérong is het mannenkoor.',
+        doet: 'De pesindhèn zingt een eigen, vrije lijn die niet gelijkloopt met het orkest en pas aan het eind van de zin weer samenvalt. De gérong zingt juist strak in de maat mee.',
+      },
+    },
+
+    tempoKicker: 'De vraag die het vaakst gesteld wordt',
+    tempoKop: 'Welk instrument bepaalt het tempo?',
+    tempo1:
+      'De <strong>kendhang</strong>, de trommel. Een gamelanorkest heeft geen dirigent en kijkt ook niet naar iemand. Alles wat een dirigent in een westers orkest doet — tempo, versnellen, vertragen, overgangen, het einde — doet hier de kendhangspeler, met zijn handen op twee vellen.',
+    tempo2:
+      'Dat hoor je ook. Gaat het sneller, dan is dat niet een afspraak maar een opdracht die op dat moment uit de trommel komt, en de rest van het orkest volgt binnen een tel. Bij een dansstuk doet de kendhang het omgekeerde: dan volgt hij de danser, en het hele orkest volgt de kendhang.',
+
+    onsKicker: 'Bij ons',
+    onsKop: 'Waar onze eigen spelers staan',
+    ons1:
+      'Jiwa Manunggal, het gamelanorkest van de stichting, telt %MUSICI% musici. Op onze <a href="%GROEP%">ledenlijst</a> staat bij elke speler welk instrument hij bespeelt. Zo is de bezetting verdeeld:',
+    onsKolInstrument: 'Instrument',
+    onsKolSpelers: 'Spelers',
+    ons2:
+      'Wie twee instrumenten bespeelt staat twee keer in die lijst, dus de getallen tellen op tot meer dan %MUSICI%. De saron is met afstand het grootst bezet, en dat is precies zoals het hoort: daar begint iedereen.',
+    ons3:
+      'Zelf een keer achter een instrument zitten kan — dat gaat via de <a href="%CURSUS%">gamelancursus</a>, en de eerste avond speel je mee op de saron.',
+
+    vragenKicker: 'Veelgestelde vragen',
+    vragenKop: 'Over de instrumenten',
+    vragen: [
+      {
+        v: 'Welke instrumenten zitten er in een gamelan?',
+        a: 'Een complete Javaanse gamelan heeft zo’n vijftien tot twintig soorten instrument. De metallofonen met rechte toetsen zijn slenthem, demung, saron en peking. De potten in een rek zijn bonang barung, bonang panerus, kenong, kethuk en kempyang. De hangende gongs zijn gong ageng, gong suwukan en kempul. Daarnaast is er de kendhang (trommel) en zijn er de zachte instrumenten: gendèr, gambang, rebab, suling en siter, met daarbij een zangeres en een mannenkoor.',
+      },
+      {
+        v: 'Welk instrument bepaalt het tempo in de gamelan?',
+        a: 'De kendhang, de trommel die met de blote handen bespeeld wordt. Een gamelanorkest heeft geen dirigent: de kendhangspeler bepaalt het tempo, geeft de overgangen aan en beslist wanneer het stuk eindigt. Bij dansstukken volgt de kendhang de danser, en het orkest volgt de kendhang.',
+      },
+      {
+        v: 'Wat is het verschil tussen saron, demung en peking?',
+        a: 'Niets aan de vorm — het zijn drie maten van hetzelfde instrument, elk een octaaf uit elkaar. De demung is de laagste en zwaarste, de saron zit een octaaf hoger, en de peking (saron panerus) is de kleinste en hoogste. De demung en de saron spelen de kale melodie, de peking versiert die door elke noot twee of vier keer te spelen.',
+      },
+      {
+        v: 'Wat is een bonang?',
+        a: 'Twee rijen kleine bronzen ketels met een bult in het midden, die met de opening naar beneden op koorden in een houten rek liggen. Je slaat met twee gewikkelde stokjes op de bulten. De bonang barung loopt vooruit op de melodie; de bonang panerus speelt twee keer zo snel en vult de gaten op.',
+      },
+      {
+        v: 'Waar zijn gamelaninstrumenten van gemaakt?',
+        a: 'Van brons, een legering van koper en tin, met de hand gesmeed en daarna gestemd door materiaal weg te vijlen. Goedkopere sets zijn van messing of ijzer; die klinken anders en gaan minder lang mee. De gambang is van hout, de suling van bamboe, en de rekken en bakken zijn houtsnijwerk.',
+      },
+      {
+        v: 'Kun je één gamelaninstrument los kopen?',
+        a: 'Je kunt het kopen, maar je hebt er weinig aan. Een gamelan wordt als geheel gebouwd en op zichzelf gestemd — er is geen standaardstemming zoals de 440 hertz van een piano. Een saron uit een andere set staat dus vals tussen de onze. Daarom is een gamelan ook geen instrument dat je thuis zet om te oefenen.',
+      },
+      {
+        v: 'Hoeveel mensen spelen er in een gamelanorkest?',
+        a: 'Voor een complete Javaanse gamelan heb je ruwweg vijftien tot vijfentwintig spelers nodig. Ons eigen orkest Jiwa Manunggal telt er eenentwintig.',
+      },
+      {
+        v: 'Welk instrument leer je als eerste?',
+        a: 'De saron. De toetsen liggen in een rij van laag naar hoog, je speelt één noot per tel, en je kunt meedoen zonder noten te kunnen lezen. De gendèr komt het laatst: daar speelt elke hand een eigen lijn terwijl je ook nog moet dempen.',
+      },
+    ],
+  },
+
+  en: {
+    titel: 'The instruments of the gamelan — what each one does | Stichting Gema Rasa',
+    omschrijving:
+      'Which instruments stand in a Javanese gamelan: saron, bonang, kendhang, gong and the rest. What each one does, how it sounds, and which instrument sets the tempo.',
+    eyebrow: 'Karawitan',
+    kop: 'The instruments of the gamelan',
+    heroTekst: 'Twenty kinds of bronze, and not one of them plays the melody on its own.',
+
+    kortKicker: 'The short answer',
+    kort:
+      'A complete Javanese gamelan holds some fifteen to twenty kinds of instrument, nearly all of them bronze: metallophones with straight keys, rows of upturned kettles, hanging gongs and a drum. To that come a bowed string, a flute, a zither and singers. The <strong>kendhang</strong>, the drum, sets the tempo. The <strong>gong ageng</strong>, the great gong, closes every cycle. The <strong>saron</strong> carries the skeleton of the melody.',
+    leadNa:
+      'Below, each instrument on its own: what it is, what it does and where it sits in the orchestra. What gamelan <em>is</em> as music — why it counts as one instrument and why the melody is written down nowhere — is on <a href="%GAMELAN%">What is gamelan?</a>.',
+
+    familieKoppen: {
+      toetsen: 'The metallophones: straight keys on a trough',
+      potten: 'The kettles: rows of upturned pots',
+      gongs: 'The gongs: what marks out the time',
+      trommel: 'The drum: who is in charge',
+      zacht: 'The soft instruments and the voices',
+    },
+    familieIntros: {
+      toetsen:
+        'Four instruments of the same shape — six or seven bronze keys on a wooden trough — but each an octave above the last. You strike with a mallet in your right hand and damp the previous key with your left, or everything carries on ringing.',
+      potten:
+        'Bronze kettles with a boss in the middle, lying mouth down on taut cords in a wooden frame. You strike the boss. Because they hang loose in their cords, they ring on longer than the keys.',
+      gongs:
+        'These instruments play no melody. They say where you are: at the start of a phrase, halfway, or at the end of the whole cycle. The larger the gong, the less often it sounds.',
+      trommel:
+        'One instrument, played with bare hands, and the person playing it leads the entire orchestra.',
+      zacht:
+        'In soft pieces the bronze falls back and these instruments take over. This is where the ornament sits, and where the Javanese vocal repertoire lives.',
+    },
+
+    instrumenten: {
+      slenthem: {
+        naam: 'Slenthem',
+        wat: 'Six or seven thin, broad bronze keys hanging over separate tube resonators.',
+        doet: 'The lowest of the four. Plays the balungan — the skeleton of the melody — in whole notes, and gives the orchestra its floor. The tubes beneath make it hum on for a long time.',
+      },
+      demung: {
+        naam: 'Demung',
+        wat: 'Six or seven heavy, thick keys on a low wooden trough, struck with a wooden mallet.',
+        doet: 'An octave above the slenthem, and the weightiest sound of the four. Plays the same balungan.',
+      },
+      saron: {
+        naam: 'Saron',
+        wat: 'The same shape as the demung but smaller, and usually two to four of them side by side.',
+        doet: 'An octave above the demung. This is the instrument you start on: the keys lie in a row, you strike one note per beat, and you can join in without reading music.',
+      },
+      peking: {
+        naam: 'Peking (saron panerus)',
+        wat: 'The smallest and highest of the four, with a small horn mallet.',
+        doet: 'An octave above the saron. Plays every note twice or four times, and so ornaments the balungan. It sounds sharp and cuts through the orchestra.',
+      },
+      bonangBarung: {
+        naam: 'Bonang barung',
+        wat: 'Two rows of usually six or seven kettles in one frame, played with two padded sticks.',
+        doet: 'Runs ahead of the melody: the bonang barung often plays what is coming just before the rest get there, and so points the way. In loud pieces it opens the piece — the buka.',
+      },
+      bonangPanerus: {
+        naam: 'Bonang panerus',
+        wat: 'The same instrument, an octave higher and smaller.',
+        doet: 'Plays twice as fast as the bonang barung. Together the two interlock — one instrument falls exactly into the other’s gaps.',
+      },
+      kenong: {
+        naam: 'Kenong',
+        wat: 'The largest kettles, each in a frame of its own, with a deep and full sound.',
+        doet: 'Divides the cycle into equal parts. Where the kenong sounds, you are at a corner of the phrase. In our own orchestra it is the second most played instrument.',
+      },
+      kethuk: {
+        naam: 'Kethuk',
+        wat: 'A single small kettle, tightly damped so that it sounds short and dull.',
+        doet: 'Marks the smallest subdivision. The dry "tuk" you keep hearing in between.',
+      },
+      kempyang: {
+        naam: 'Kempyang',
+        wat: 'Two small, high-pitched kettles.',
+        doet: 'Fills the beats between the kethuk strokes. High and short.',
+      },
+      gongAgeng: {
+        naam: 'Gong ageng',
+        wat: 'The great hanging gong, up to about a metre across, in a stand of its own.',
+        doet: 'Sounds once per cycle and closes it. The deepest sound in the orchestra, and you feel it before you hear it. Without the gong a piece is not finished.',
+      },
+      gongSuwukan: {
+        naam: 'Gong suwukan (siyem)',
+        wat: 'A smaller hanging gong beside the great one.',
+        doet: 'Takes over the gong ageng’s job in shorter pieces, where a cycle passes too quickly for the great gong.',
+      },
+      kempul: {
+        naam: 'Kempul',
+        wat: 'A row of smaller hanging gongs, usually five to ten.',
+        doet: 'Sounds more often than the gong but less often than the kenong, filling in the cycle further.',
+      },
+      kendhang: {
+        naam: 'Kendhang',
+        wat: 'A horizontal drum with two heads of different size, played with bare hands. There are three: the large kendhang ageng, the middle ciblon and the small ketipung.',
+        doet: 'This is the conductor. The kendhang player sets the tempo, speeds up and slows down, signals when the orchestra moves to another level, and decides when the piece stops — the suwuk. In dance the kendhang follows the dancer note for note. Nobody watches a conductor; everybody listens to the drum.',
+      },
+      gender: {
+        naam: 'Gendèr',
+        wat: 'Thin bronze keys over bamboo or metal tubes, played with two disc-shaped mallets.',
+        doet: 'Each hand plays a line of its own, and at the same time you damp the previous key with the heel of your hand. The hardest instrument in the set, and the last one you learn.',
+      },
+      gambang: {
+        naam: 'Gambang',
+        wat: 'Seventeen to twenty-one wooden keys on a trough, with two flexible mallets.',
+        doet: 'Plays fast runs across the whole range, in octaves with both hands at once. The only wooden instrument among all the bronze, and recognisable at once because of it.',
+      },
+      rebab: {
+        naam: 'Rebab',
+        wat: 'A bowed instrument with two strings and a wooden body covered with a skin, held upright on the floor.',
+        doet: 'In soft pieces the rebab leads: it plays the melodic line the others orient themselves by, and often starts the piece.',
+      },
+      suling: {
+        naam: 'Suling',
+        wat: 'A bamboo flute with a small ring at the mouthpiece.',
+        doet: 'Floats free above the orchestra, coming and going where it suits. The one instrument not pinned to a fixed place in the beat.',
+      },
+      siter: {
+        naam: 'Siter / celempung',
+        wat: 'A zither with metal strings, plucked with the thumbnails.',
+        doet: 'Plays fast ornament, roughly what the gambang does but plucked instead of struck.',
+      },
+      stemmen: {
+        naam: 'Pesindhèn and gérong',
+        wat: 'The pesindhèn (also sindhèn) is the female solo singer; the gérong is the male chorus.',
+        doet: 'The pesindhèn sings a free line of her own that does not run with the orchestra and only meets it again at the end of the phrase. The gérong, by contrast, sings strictly in time.',
+      },
+    },
+
+    tempoKicker: 'The question asked most often',
+    tempoKop: 'Which instrument sets the tempo?',
+    tempo1:
+      'The <strong>kendhang</strong>, the drum. A gamelan orchestra has no conductor and watches nobody. Everything a conductor does in a Western orchestra — tempo, speeding up, slowing down, transitions, the ending — is done here by the kendhang player, with their hands on two drum heads.',
+    tempo2:
+      'You can hear it, too. When it gets faster, that is not an agreement but an instruction coming out of the drum at that moment, and the rest of the orchestra follows within a beat. In a dance piece the kendhang does the reverse: it follows the dancer, and the whole orchestra follows the kendhang.',
+
+    onsKicker: 'With us',
+    onsKop: 'Where our own players sit',
+    ons1:
+      'Jiwa Manunggal, the foundation’s gamelan orchestra, has %MUSICI% musicians. Our <a href="%GROEP%">member list</a> records which instrument each of them plays. This is how it falls:',
+    onsKolInstrument: 'Instrument',
+    onsKolSpelers: 'Players',
+    ons2:
+      'Anyone who plays two instruments appears twice in that list, so the figures add up to more than %MUSICI%. The saron is by far the most played, and that is exactly as it should be: it is where everyone begins.',
+    ons3:
+      'Sitting behind an instrument yourself is possible — that goes through the <a href="%CURSUS%">gamelan course</a>, where the first evening you play along on the saron. The course is taught in Dutch.',
+
+    vragenKicker: 'Frequently asked questions',
+    vragenKop: 'About the instruments',
+    vragen: [
+      {
+        v: 'Which instruments are in a gamelan?',
+        a: 'A complete Javanese gamelan holds some fifteen to twenty kinds of instrument. The metallophones with straight keys are slenthem, demung, saron and peking. The kettles in a frame are bonang barung, bonang panerus, kenong, kethuk and kempyang. The hanging gongs are gong ageng, gong suwukan and kempul. Beyond those there is the kendhang (drum) and the soft instruments: gendèr, gambang, rebab, suling and siter, together with a female singer and a male chorus.',
+      },
+      {
+        v: 'Which instrument sets the tempo in gamelan?',
+        a: 'The kendhang, the drum played with bare hands. A gamelan orchestra has no conductor: the kendhang player sets the tempo, signals the transitions and decides when the piece ends. In dance pieces the kendhang follows the dancer, and the orchestra follows the kendhang.',
+      },
+      {
+        v: 'What is the difference between saron, demung and peking?',
+        a: 'Nothing in shape — they are three sizes of the same instrument, each an octave apart. The demung is the lowest and heaviest, the saron sits an octave above it, and the peking (saron panerus) is the smallest and highest. The demung and saron play the bare melody; the peking ornaments it by playing every note twice or four times.',
+      },
+      {
+        v: 'What is a bonang?',
+        a: 'Two rows of small bronze kettles with a boss in the middle, lying mouth down on cords in a wooden frame. You strike the bosses with two padded sticks. The bonang barung runs ahead of the melody; the bonang panerus plays twice as fast and fills the gaps.',
+      },
+      {
+        v: 'What are gamelan instruments made of?',
+        a: 'Of bronze, an alloy of copper and tin, forged by hand and then tuned by filing material away. Cheaper sets are brass or iron; they sound different and last less well. The gambang is wooden, the suling bamboo, and the frames and troughs are carved wood.',
+      },
+      {
+        v: 'Can you buy a single gamelan instrument?',
+        a: 'You can buy one, but it will be of little use. A gamelan is built as a whole and tuned to itself — there is no standard pitch such as a piano’s 440 hertz. A saron from another set is therefore out of tune among ours. That is also why a gamelan is not an instrument you keep at home to practise on.',
+      },
+      {
+        v: 'How many people play in a gamelan orchestra?',
+        a: 'A complete Javanese gamelan needs roughly fifteen to twenty-five players. Our own orchestra, Jiwa Manunggal, has twenty-one.',
+      },
+      {
+        v: 'Which instrument do you learn first?',
+        a: 'The saron. The keys lie in a row from low to high, you play one note per beat, and you can take part without reading music. The gendèr comes last: there each hand plays a line of its own while you also have to damp.',
+      },
+    ],
+  },
+
+  id: {
+    titel: 'Alat-alat musik gamelan — tugas masing-masing | Stichting Gema Rasa',
+    omschrijving:
+      'Alat musik apa saja yang ada dalam gamelan Jawa: saron, bonang, kendhang, gong dan lainnya. Apa tugas masing-masing, bagaimana bunyinya, dan alat mana yang mengatur tempo.',
+    eyebrow: 'Karawitan',
+    kop: 'Alat-alat musik gamelan',
+    heroTekst: 'Dua puluh macam perunggu, dan tak satu pun memainkan melodinya sendirian.',
+
+    kortKicker: 'Jawaban singkat',
+    kort:
+      'Satu perangkat gamelan Jawa yang lengkap berisi sekitar lima belas sampai dua puluh macam alat, hampir semuanya perunggu: bilahan di atas rancak, deretan pencon, gong gantung dan kendhang. Ditambah satu alat gesek, seruling, siter dan para penyanyi. <strong>Kendhang</strong> mengatur tempo. <strong>Gong ageng</strong> menutup setiap gongan. <strong>Saron</strong> membawa balungan melodinya.',
+    leadNa:
+      'Di bawah ini setiap alat satu per satu: apa itu, apa tugasnya dan di mana tempatnya dalam orkes. Apa itu gamelan <em>sebagai musik</em> — mengapa ia dihitung satu alat dan mengapa melodinya tidak tertulis di mana pun — ada di <a href="%GAMELAN%">Apa itu gamelan?</a>.',
+
+    familieKoppen: {
+      toetsen: 'Bilahan: bilah lurus di atas rancak',
+      potten: 'Pencon: deretan ketel tertelungkup',
+      gongs: 'Gong: penanda waktunya',
+      trommel: 'Kendhang: siapa yang memimpin',
+      zacht: 'Alat-alat lirih dan suara',
+    },
+    familieIntros: {
+      toetsen:
+        'Empat alat berbentuk sama — enam atau tujuh bilah perunggu di atas rancak kayu — tetapi masing-masing satu oktaf di atas yang sebelumnya. Tangan kanan memukul, tangan kiri memathet bilah sebelumnya; kalau tidak, semuanya terus berdengung.',
+      potten:
+        'Ketel perunggu berpencu di tengah, telungkup di atas tali yang dikencangkan dalam rancak kayu. Yang dipukul adalah pencunya. Karena menggantung bebas pada talinya, bunyinya lebih panjang daripada bilahan.',
+      gongs:
+        'Alat-alat ini tidak memainkan melodi. Mereka menyatakan di mana Anda berada: di awal kalimat, di tengah, atau di akhir seluruh gongan. Makin besar gongnya, makin jarang ia berbunyi.',
+      trommel:
+        'Satu alat, dimainkan dengan telapak tangan, dan pemainnya memimpin seluruh orkes.',
+      zacht:
+        'Dalam gendhing lirih, perunggunya mundur dan alat-alat inilah yang mengambil alih. Di sinilah cengkok berada, dan di sini pula repertoar vokal Jawa hidup.',
+    },
+
+    instrumenten: {
+      slenthem: {
+        naam: 'Slenthem',
+        wat: 'Enam atau tujuh bilah perunggu tipis dan lebar yang digantung di atas tabung resonator.',
+        doet: 'Yang paling rendah dari keempatnya. Memainkan balungan dalam nada-nada penuh dan memberi orkes dasarnya. Tabung di bawahnya membuatnya berdengung panjang.',
+      },
+      demung: {
+        naam: 'Demung',
+        wat: 'Enam atau tujuh bilah tebal dan berat di atas rancak kayu rendah, dipukul dengan tabuh kayu.',
+        doet: 'Satu oktaf di atas slenthem, dan bunyinya paling berat di antara keempatnya. Memainkan balungan yang sama.',
+      },
+      saron: {
+        naam: 'Saron',
+        wat: 'Bentuknya sama dengan demung tetapi lebih kecil, dan biasanya ada dua sampai empat berjajar.',
+        doet: 'Satu oktaf di atas demung. Inilah alat tempat orang mulai: bilahnya berderet, satu nada satu ketukan, dan Anda bisa ikut bermain tanpa bisa membaca not.',
+      },
+      peking: {
+        naam: 'Peking (saron panerus)',
+        wat: 'Yang terkecil dan tertinggi dari keempatnya, dengan tabuh kecil dari tanduk.',
+        doet: 'Satu oktaf di atas saron. Memainkan setiap nada dua atau empat kali, dan dengan begitu menghias balungan. Bunyinya tajam dan menembus orkes.',
+      },
+      bonangBarung: {
+        naam: 'Bonang barung',
+        wat: 'Dua deret pencon, biasanya enam atau tujuh, dalam satu rancak, dipukul dengan dua tabuh berbalut.',
+        doet: 'Berjalan mendahului melodi: bonang barung sering memainkan apa yang akan datang tepat sebelum yang lain sampai di sana, dan dengan begitu menunjukkan jalan. Dalam gendhing keras ia membuka lagunya — buka.',
+      },
+      bonangPanerus: {
+        naam: 'Bonang panerus',
+        wat: 'Alat yang sama, satu oktaf lebih tinggi dan lebih kecil.',
+        doet: 'Bermain dua kali lebih cepat daripada bonang barung. Keduanya saling menganyam — yang satu jatuh persis di sela-sela yang lain.',
+      },
+      kenong: {
+        naam: 'Kenong',
+        wat: 'Pencon yang paling besar, masing-masing dalam rancaknya sendiri, dengan bunyi dalam dan penuh.',
+        doet: 'Membagi gongan menjadi bagian yang sama. Di mana kenong berbunyi, di situlah sudut kalimatnya. Di orkes kami inilah alat kedua terbanyak pemainnya.',
+      },
+      kethuk: {
+        naam: 'Kethuk',
+        wat: 'Satu pencon kecil, dipathet rapat sehingga bunyinya pendek dan tumpul.',
+        doet: 'Menandai pembagian terkecil. Bunyi "tuk" kering yang terus terdengar di sela-sela.',
+      },
+      kempyang: {
+        naam: 'Kempyang',
+        wat: 'Dua pencon kecil bernada tinggi.',
+        doet: 'Mengisi ketukan di antara pukulan kethuk. Tinggi dan pendek.',
+      },
+      gongAgeng: {
+        naam: 'Gong ageng',
+        wat: 'Gong gantung besar, garis tengahnya sampai kira-kira satu meter, pada gayornya sendiri.',
+        doet: 'Berbunyi sekali setiap gongan dan menutupnya. Bunyi terdalam dalam orkes, dan terasa lebih dulu sebelum terdengar. Tanpa gong, sebuah gendhing belum selesai.',
+      },
+      gongSuwukan: {
+        naam: 'Gong suwukan (siyem)',
+        wat: 'Gong gantung yang lebih kecil di samping gong besar.',
+        doet: 'Mengambil alih tugas gong ageng dalam gendhing pendek, ketika satu gongan terlalu cepat berlalu bagi gong besar.',
+      },
+      kempul: {
+        naam: 'Kempul',
+        wat: 'Deretan gong gantung yang lebih kecil, biasanya lima sampai sepuluh buah.',
+        doet: 'Berbunyi lebih sering daripada gong tetapi lebih jarang daripada kenong, dan mengisi gongan lebih lanjut.',
+      },
+      kendhang: {
+        naam: 'Kendhang',
+        wat: 'Gendang mendatar dengan dua tebokan berbeda ukuran, dimainkan dengan telapak tangan. Ada tiga: kendhang ageng yang besar, ciblon yang sedang dan ketipung yang kecil.',
+        doet: 'Inilah sang pemimpin. Pengendhang mengatur tempo, mempercepat dan memperlambat, memberi aba-aba ketika orkes pindah irama, dan memutuskan kapan gendhing berhenti — suwuk. Dalam tari, kendhang mengikuti penarinya nada demi nada. Tak seorang pun melihat dirigen; semua mendengarkan kendhangnya.',
+      },
+      gender: {
+        naam: 'Gendèr',
+        wat: 'Bilah perunggu tipis di atas tabung bambu atau logam, dimainkan dengan dua tabuh bundar.',
+        doet: 'Kedua tangan memainkan garis masing-masing, dan pada saat yang sama Anda memathet bilah sebelumnya dengan pangkal telapak. Alat tersulit dalam perangkat ini, dan yang paling akhir dipelajari.',
+      },
+      gambang: {
+        naam: 'Gambang',
+        wat: 'Tujuh belas sampai dua puluh satu bilah kayu di atas rancak, dengan dua tabuh lentur.',
+        doet: 'Memainkan lajuran cepat di seluruh wilayah nada, beroktaf dengan kedua tangan sekaligus. Satu-satunya alat kayu di antara semua perunggu, dan karena itu langsung dikenali.',
+      },
+      rebab: {
+        naam: 'Rebab',
+        wat: 'Alat gesek berdawai dua dengan badan kayu berkulit, ditegakkan di lantai.',
+        doet: 'Dalam gendhing lirih, rebab yang memimpin: ia memainkan garis lagu yang menjadi pegangan yang lain, dan sering membuka gendhingnya.',
+      },
+      suling: {
+        naam: 'Suling',
+        wat: 'Seruling bambu dengan cincin kecil di dekat lubang tiupnya.',
+        doet: 'Melayang bebas di atas orkes, datang dan pergi sekehendaknya. Satu-satunya alat yang tidak terikat pada tempat tetap dalam ketukan.',
+      },
+      siter: {
+        naam: 'Siter / celempung',
+        wat: 'Siter berdawai logam, dipetik dengan kuku ibu jari.',
+        doet: 'Memainkan hiasan cepat, kira-kira seperti gambang tetapi dipetik, bukan dipukul.',
+      },
+      stemmen: {
+        naam: 'Pesindhèn dan gérong',
+        wat: 'Pesindhèn (juga sindhèn) adalah penyanyi perempuan tunggal; gérong adalah paduan suara laki-laki.',
+        doet: 'Pesindhèn menyanyikan garisnya sendiri yang bebas, tidak sejalan dengan orkes, dan baru bertemu kembali di akhir kalimat. Gérong justru menyanyi tepat dalam ketukan.',
+      },
+    },
+
+    tempoKicker: 'Pertanyaan yang paling sering muncul',
+    tempoKop: 'Alat mana yang mengatur tempo?',
+    tempo1:
+      '<strong>Kendhang</strong>. Orkes gamelan tidak punya dirigen dan tidak melihat siapa pun. Semua yang dikerjakan dirigen dalam orkes Barat — tempo, mempercepat, memperlambat, peralihan, akhir lagu — di sini dikerjakan pengendhang, dengan kedua tangannya di atas dua tebokan.',
+    tempo2:
+      'Dan itu terdengar. Ketika temponya naik, itu bukan kesepakatan melainkan perintah yang saat itu juga keluar dari kendhangnya, dan sisa orkes mengikuti dalam satu ketukan. Dalam gendhing tari, kendhang justru sebaliknya: ia mengikuti penarinya, dan seluruh orkes mengikuti kendhangnya.',
+
+    onsKicker: 'Di tempat kami',
+    onsKop: 'Di mana pemain kami duduk',
+    ons1:
+      'Jiwa Manunggal, orkes gamelan yayasan ini, beranggotakan %MUSICI% pemain. Pada <a href="%GROEP%">daftar anggota</a> kami tercatat alat apa yang dimainkan masing-masing. Beginilah pembagiannya:',
+    onsKolInstrument: 'Alat musik',
+    onsKolSpelers: 'Pemain',
+    ons2:
+      'Yang memainkan dua alat tercatat dua kali, jadi jumlahnya lebih dari %MUSICI%. Saron yang paling banyak pemainnya, dan memang seharusnya begitu: dari situlah semua orang mulai.',
+    ons3:
+      'Ikut duduk di belakang sebuah alat juga bisa — lewat <a href="%CURSUS%">kursus gamelan</a>, dan pada malam pertama Anda bermain di saron. Kursusnya berbahasa Belanda.',
+
+    vragenKicker: 'Pertanyaan yang sering diajukan',
+    vragenKop: 'Tentang alat-alatnya',
+    vragen: [
+      {
+        v: 'Alat musik apa saja yang ada dalam gamelan?',
+        a: 'Satu perangkat gamelan Jawa yang lengkap berisi sekitar lima belas sampai dua puluh macam alat. Bilahannya adalah slenthem, demung, saron dan peking. Penconnya adalah bonang barung, bonang panerus, kenong, kethuk dan kempyang. Gong gantungnya adalah gong ageng, gong suwukan dan kempul. Selain itu ada kendhang serta alat-alat lirih: gendèr, gambang, rebab, suling dan siter, dengan pesindhèn dan gérong.',
+      },
+      {
+        v: 'Alat mana yang mengatur tempo dalam gamelan?',
+        a: 'Kendhang, gendang yang dimainkan dengan telapak tangan. Orkes gamelan tidak punya dirigen: pengendhang yang mengatur tempo, memberi aba-aba peralihan dan memutuskan kapan gendhing berakhir. Dalam gendhing tari, kendhang mengikuti penarinya, dan orkes mengikuti kendhangnya.',
+      },
+      {
+        v: 'Apa bedanya saron, demung dan peking?',
+        a: 'Bentuknya tidak berbeda — ketiganya satu alat dalam tiga ukuran, masing-masing berjarak satu oktaf. Demung paling rendah dan paling berat, saron satu oktaf di atasnya, dan peking (saron panerus) paling kecil dan paling tinggi. Demung dan saron memainkan balungan; peking menghiasnya dengan memainkan setiap nada dua atau empat kali.',
+      },
+      {
+        v: 'Apa itu bonang?',
+        a: 'Dua deret ketel perunggu kecil berpencu di tengah, telungkup di atas tali dalam rancak kayu. Penconnya dipukul dengan dua tabuh berbalut. Bonang barung berjalan mendahului melodi; bonang panerus bermain dua kali lebih cepat dan mengisi sela-selanya.',
+      },
+      {
+        v: 'Alat gamelan terbuat dari apa?',
+        a: 'Dari perunggu, paduan tembaga dan timah, ditempa dengan tangan lalu dilaras dengan mengikis bahannya. Perangkat yang lebih murah dibuat dari kuningan atau besi; bunyinya berbeda dan tidak setahan itu. Gambang dari kayu, suling dari bambu, dan rancaknya kayu ukir.',
+      },
+      {
+        v: 'Bisakah membeli satu alat gamelan saja?',
+        a: 'Bisa dibeli, tetapi tidak banyak gunanya. Gamelan dibuat sebagai satu kesatuan dan dilaras terhadap dirinya sendiri — tidak ada laras baku seperti 440 hertz pada piano. Jadi saron dari perangkat lain akan terdengar fals di antara perangkat kami. Karena itu pula gamelan bukan alat yang disimpan di rumah untuk berlatih.',
+      },
+      {
+        v: 'Berapa orang bermain dalam satu orkes gamelan?',
+        a: 'Satu perangkat gamelan Jawa yang lengkap memerlukan kira-kira lima belas sampai dua puluh lima pemain. Orkes kami sendiri, Jiwa Manunggal, beranggotakan dua puluh satu orang.',
+      },
+      {
+        v: 'Alat mana yang dipelajari lebih dulu?',
+        a: 'Saron. Bilahnya berderet dari rendah ke tinggi, satu nada satu ketukan, dan Anda bisa ikut tanpa bisa membaca not. Gendèr paling akhir: di sana setiap tangan memainkan garisnya sendiri sambil Anda juga harus memathet.',
+      },
+    ],
+  },
+};
+
+const c = INHOUD[taal] ?? INHOUD.nl;
+const links = {
+  '%GAMELAN%': pad(taal, '/wat-is-gamelan'),
+  '%GROEP%': pad(taal, '/de-gamelan-groep'),
+  '%CURSUS%': pad(taal, '/gamelancursus'),
+  '%MUSICI%': String(MUSICI),
+};
+const vul = (tekst) =>
+  Object.entries(links).reduce((t, [s, w]) => t.split(s).join(w), tekst);
+---
+<Base taal={taal} title={c.titel} description={c.omschrijving}>
+  <PageHero
+    sleutel="gamelan-instrumenten"
+    eyebrow={c.eyebrow}
+    titel={c.kop}
+    tekst={c.heroTekst}
+    foto="/assets/perf-gamelan.jpg"
+  />
+
+  <section class="block">
+    <div class="wrap">
+      <div class="prose">
+        <p class="kicker">{c.kortKicker}</p>
+        <p class="lead" set:html={c.kort} />
+        <p set:html={vul(c.leadNa)} />
+      </div>
+    </div>
+  </section>
+
+  {FAMILIES.map((fam) => (
+    <section class="block vervolg">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>{c.familieKoppen[fam.sleutel]}</h2>
+        </div>
+        <div class="prose">
+          <p>{c.familieIntros[fam.sleutel]}</p>
+        </div>
+        <dl class="instrumenten">
+          {fam.leden.map((sleutel) => {
+            const i = c.instrumenten[sleutel];
+            return (
+              <div class="instrument" id={sleutel}>
+                <dt>{i.naam}</dt>
+                <dd>
+                  <span class="wat">{i.wat}</span>
+                  <span class="doet">{i.doet}</span>
+                </dd>
+              </div>
+            );
+          })}
+        </dl>
+      </div>
+    </section>
+  ))}
+
+  <section class="block vervolg">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">{c.tempoKicker}</span>
+        <h2>{c.tempoKop}</h2>
+      </div>
+      <div class="prose">
+        <p class="lead" set:html={c.tempo1} />
+        <p>{c.tempo2}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block vervolg">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">{c.onsKicker}</span>
+        <h2>{c.onsKop}</h2>
+      </div>
+      <div class="prose">
+        <p set:html={vul(c.ons1)} />
+      </div>
+      <div class="tabelwrap">
+        <table class="gitabel">
+          <thead><tr><th>{c.onsKolInstrument}</th><th>{c.onsKolSpelers}</th></tr></thead>
+          <tbody>
+            {ONZE_BEZETTING.map((r) => (
+              <tr>
+                <td><a href={`#${r.sleutel}`}>{c.instrumenten[r.sleutel].naam}</a></td>
+                <td>{r.aantal}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="prose">
+        <p set:html={vul(c.ons2)} />
+        <p set:html={vul(c.ons3)} />
+      </div>
+    </div>
+  </section>
+
+  <Vragen kicker={c.vragenKicker} titel={c.vragenKop} vragen={c.vragen} />
+
+  <VerderLezen taal={taal} naar={['wat-is-gamelan', 'de-gamelan-groep', 'gamelancursus']} />
+</Base>
+
+<style>
+  .instrumenten { margin: 10px 0 0; max-width: 780px; }
+  .instrument {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+    scroll-margin-top: 90px;
+  }
+  .instrument:last-child { border-bottom: 0; }
+  .instrument dt {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin: 0 0 7px;
+  }
+  .instrument dd { margin: 0; }
+  .instrument .wat,
+  .instrument .doet { display: block; }
+  .instrument .wat {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 300;
+    font-size: 14.5px;
+    color: var(--gray);
+    margin-bottom: 6px;
+  }
+  .instrument .doet { font-size: 16px; line-height: 1.6; }
+
+  .tabelwrap { overflow-x: auto; margin-top: 8px; }
+  .gitabel { border-collapse: collapse; width: 100%; max-width: 420px; font-size: 15px; }
+  .gitabel th, .gitabel td {
+    text-align: left; padding: 11px 16px 11px 0; border-bottom: 1px solid var(--line);
+  }
+  .gitabel th {
+    font-weight: 600; font-size: 13px; letter-spacing: .04em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .gitabel td:last-child, .gitabel th:last-child { text-align: right; padding-right: 0; }
+  .prose .kicker { margin-bottom: 6px; }
+</style>
