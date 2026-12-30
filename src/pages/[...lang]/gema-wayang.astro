@@ -42,10 +42,13 @@ const jsonld = {
     address: { '@type': 'PostalAddress', streetAddress: 'Sophialaan 10', addressLocality: 'Den Haag', addressCountry: 'NL' },
   },
   organizer: { '@type': 'Organization', name: 'Stichting Gema Rasa', url: 'https://www.stichtinggemarasa.com' },
+  /* availability hoort erbij: zonder dat veld meldt Search Console de
+     evenement-opmaak als onvolledig. InStock betekent "los het maar": is
+     een kaartsoort uitverkocht, zet die regel dan op SoldOut. */
   offers: [
-    { '@type': 'Offer', name: 'Meedoen, volwassene', price: '25.00', priceCurrency: 'EUR', url: TICKETS },
-    { '@type': 'Offer', name: 'Meedoen, kind t/m 12 jaar', price: '15.00', priceCurrency: 'EUR', url: TICKETS },
-    { '@type': 'Offer', name: 'Kijken', price: '7.50', priceCurrency: 'EUR', url: TICKETS },
+    { '@type': 'Offer', name: 'Meedoen, volwassene', price: '25.00', priceCurrency: 'EUR', url: TICKETS, availability: 'https://schema.org/InStock' },
+    { '@type': 'Offer', name: 'Meedoen, kind t/m 12 jaar', price: '15.00', priceCurrency: 'EUR', url: TICKETS, availability: 'https://schema.org/InStock' },
+    { '@type': 'Offer', name: 'Kijken', price: '7.50', priceCurrency: 'EUR', url: TICKETS, availability: 'https://schema.org/InStock' },
   ],
 };
 ---
